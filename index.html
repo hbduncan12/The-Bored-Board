@@ -56,6 +56,17 @@
   .layout{display:grid;grid-template-columns:280px 1fr;gap:22px;margin:18px 0 40px;align-items:start}
   aside{position:sticky;top:12px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);max-height:calc(100vh - 24px);overflow:auto}
   .fgroup{margin-bottom:16px}
+  .fgroup.coll{margin-bottom:0;border-top:1px solid var(--line)}
+  .fgroup.coll:last-of-type{border-bottom:1px solid var(--line);margin-bottom:14px}
+  .fhead{width:100%;display:flex;align-items:center;gap:8px;background:none;border:0;padding:11px 2px;text-align:left;
+    font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:800}
+  .fhead:hover{color:var(--ink)}
+  .fhead .plus{margin-left:auto;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--bg);
+    font-size:18px;line-height:1;font-weight:800;color:var(--ink);transition:transform .15s}
+  .fhead[aria-expanded="true"] .plus{transform:rotate(45deg)}
+  .fcount{background:var(--teal);color:#fff;border-radius:999px;font-size:11px;letter-spacing:0;padding:1px 7px}
+  .fcount:empty{display:none}
+  .fgroup.coll .chips{padding:0 0 12px}
   .fgroup h3{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 8px;font-weight:800}
   .chips{display:flex;flex-wrap:wrap;gap:6px}
   .chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;font-size:13px;font-weight:700;line-height:1.3}
@@ -117,6 +128,10 @@
   .steps li{background:var(--bg);border-radius:12px;padding:10px 12px}
   .steps li b{display:block;font-size:15px}
   .note{background:var(--sun-soft);border-radius:12px;padding:12px 14px}
+  .needs{margin:0 0 6px;padding-left:22px}
+  .needs li{margin:2px 0}
+  .needs li::marker{color:var(--accent)}
+  .needhead{font-size:15px;font-weight:800;margin:10px 0 2px;color:var(--ink)}
   .d-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
   .d-actions a,.d-actions button{font-weight:800;font-size:14px;border-radius:12px;padding:9px 14px;border:1.5px solid var(--line);background:#fff;text-decoration:none;color:var(--ink)}
 
@@ -206,12 +221,12 @@
           <span class="age-val" id="ageVal">Any age</span>
         </div>
       </div>
-      <div class="fgroup"><h3>Setup</h3><div class="chips" id="f-setup"></div></div>
-      <div class="fgroup"><h3>Activity type</h3><div class="chips" id="f-type"></div></div>
-      <div class="fgroup"><h3>How much help?</h3><div class="chips" id="f-ind"></div></div>
-      <div class="fgroup"><h3>Mess level</h3><div class="chips" id="f-mess"></div></div>
-      <div class="fgroup"><h3>Where</h3><div class="chips" id="f-where"></div></div>
-      <div class="fgroup"><h3>Tags</h3><div class="chips" id="f-tags"></div></div>
+      <div class="fgroup coll"><button type="button" class="fhead" data-fgroup="setup" aria-expanded="false" aria-controls="f-setup"><span>Setup</span><span class="fcount" id="c-setup"></span><span class="plus" aria-hidden="true">+</span></button><div class="chips" id="f-setup" hidden></div></div>
+      <div class="fgroup coll"><button type="button" class="fhead" data-fgroup="type" aria-expanded="false" aria-controls="f-type"><span>Activity type</span><span class="fcount" id="c-type"></span><span class="plus" aria-hidden="true">+</span></button><div class="chips" id="f-type" hidden></div></div>
+      <div class="fgroup coll"><button type="button" class="fhead" data-fgroup="ind" aria-expanded="false" aria-controls="f-ind"><span>How much help?</span><span class="fcount" id="c-ind"></span><span class="plus" aria-hidden="true">+</span></button><div class="chips" id="f-ind" hidden></div></div>
+      <div class="fgroup coll"><button type="button" class="fhead" data-fgroup="mess" aria-expanded="false" aria-controls="f-mess"><span>Mess level</span><span class="fcount" id="c-mess"></span><span class="plus" aria-hidden="true">+</span></button><div class="chips" id="f-mess" hidden></div></div>
+      <div class="fgroup coll"><button type="button" class="fhead" data-fgroup="where" aria-expanded="false" aria-controls="f-where"><span>Where</span><span class="fcount" id="c-where"></span><span class="plus" aria-hidden="true">+</span></button><div class="chips" id="f-where" hidden></div></div>
+      <div class="fgroup coll"><button type="button" class="fhead" data-fgroup="tags" aria-expanded="false" aria-controls="f-tags"><span>Tags</span><span class="fcount" id="c-tags"></span><span class="plus" aria-hidden="true">+</span></button><div class="chips" id="f-tags" hidden></div></div>
       <button class="linkbtn" id="clearAll">Clear all filters</button>
     </aside>
 
@@ -332,7 +347,7 @@ let ACTIVITIES = [
     mess:"Low Mess", types:["Fine Motor","Educational"], where:["Indoor"],
     tags:["Fine Motor","Colors","Hand-Eye Coordination","Concentration"],
     blurb:"Roll colorful balls across the table and have them trap only the color you call under a clear cup.",
-    need:"Colorful ball pit balls, a clear plastic cup, a table.",
+    need:"Colorful ball pit balls\nA clear plastic cup\nA table",
     steps:[
       "Sit across the table from your child.",
       "Roll a few balls toward them and call out one color.",
@@ -372,7 +387,7 @@ let ACTIVITIES = [
     mess:"Low Mess", types:["Fine Motor","Pretend Play","Quiet"], where:["Outdoor"],
     tags:["Fine Motor","Pretend Play","Calm-Down","Scissor Skills"],
     blurb:"Your child is the barber and the lawn is the customer — snip, comb and tidy a patch of grass.",
-    need:"Kid-safe scissors (blunt tip), a patch of lawn. Optional: a small bowl or bag to collect the clippings, and a toy comb.",
+    need:"Kid-safe scissors (blunt tip)\nA patch of lawn\nOptional:\nA small bowl or bag for the clippings\nA toy comb",
     steps:[
       "Pick a small “customer” patch of grass, and mark it with a hula hoop or sticks if you want.",
       "Tell your child the grass needs a haircut and they're the barber.",
@@ -391,7 +406,7 @@ let ACTIVITIES = [
     mess:"Low Mess", types:["Gross Motor","Science"], where:["Indoor"],
     tags:["Active","Hand-Eye Coordination","Gross Motor","Rainy Day","Science"],
     blurb:"Float a ball on a hair dryer's airstream and let them knock it out of the park.",
-    need:"A hair dryer, ball pit balls (or ping pong balls), and a soft bat — a pool noodle, paper towel tube, rolled-up newspaper, or plastic toy bat all work.",
+    need:"A hair dryer\nBall pit balls (or ping pong balls)\nSomething to swing (any of these):\nPool noodle\nPaper towel tube\nRolled-up newspaper\nPlastic toy bat",
     steps:[
       "Turn the hair dryer to the cool setting and point it straight up.",
       "Set a ball in the airstream so it floats a few inches above the nozzle.",
@@ -410,7 +425,7 @@ let ACTIVITIES = [
     mess:"No Mess", types:["Gross Motor","Fine Motor"], where:["Indoor","Outdoor"],
     tags:["Active","Crossing Midline","Coordination","Kindergarten Readiness","Brain Break","Rainy Day"],
     blurb:"13 copy-me moves that build coordination, crossing the midline and body awareness.",
-    need:"Open space.",
+    need:"Open space",
     steps:[
       "Do each move together for about 30 seconds, or 5–10 reps.",
       ["Windmills","Feet wide. Touch your hand to the opposite toe, then switch sides. Look up, then down."],
@@ -457,7 +472,7 @@ let ACTIVITIES = [
     mess:"Messy", types:["Sensory","Pretend Play","Fine Motor"], where:["Indoor","Outdoor"],
     tags:["Winter","Make Together","Rainy Day","Creative"],
     blurb:"Two-ingredient fluffy, moldable “snow” for building snowmen, plowing roads and digging out toys.",
-    need:"2 cups shaving cream (plain white foam, not gel), 2 cups baking soda, a large bin, tray, or baking sheet.",
+    need:"2 cups shaving cream (plain white foam, not gel)\n2 cups baking soda\nSomething to play in (any of these):\nLarge bin\nTray\nBaking sheet",
     steps:[
       "Mix the shaving cream and baking soda with your hands until it feels like fluffy, moldable snow. Then let your child play. Ideas using things you already have:",
       ["Build a snowman","Use buttons, beans, or bits of paper for the face."],
@@ -478,7 +493,7 @@ let ACTIVITIES = [
     mess:"Low Mess", types:["Educational","Language & Reading","Fine Motor","Quiet"], where:["Indoor"],
     tags:["Sight Words","Reading","Kindergarten Readiness","Christmas","Holiday","Colors"],
     blurb:"Read each word on a strand of paper Christmas lights and dot the bulb with its color code.",
-    need:"Paper, a black marker, and dot markers (or crayons, markers, or see-through stickers).",
+    need:"Paper\nA black marker\nFor dotting (any of these):\nDot markers\nCrayons or markers\nSee-through stickers",
     steps:[
       "At the top of the paper, write “Read the word and dot by code,” then list each sight word with a color next to it (for example: *and* = yellow, *you* = green, *are* = blue, *she* = red).",
       "Draw a long curly line across the page like a strand of Christmas lights, with small light-bulb caps along it.",
@@ -498,7 +513,7 @@ let ACTIVITIES = [
     mess:"No Mess", types:["Gross Motor"], where:["Indoor","Outdoor"],
     tags:["Active","Balance","Coordination","Crossing Midline","Brain Break","Rainy Day","Reusable"],
     blurb:"One line of painter's tape becomes a circus tightrope with four balance “tricks.”",
-    need:"Painter's tape (it won't damage floors) and a long stretch of floor.",
+    need:"Painter's tape (won't damage floors)\nA long stretch of floor",
     steps:[
       "Put down a long straight line of painter's tape. Your child does each “trick” down the line and back:",
       ["Tightrope Walk","Walk heel-to-toe on the line like a circus tightrope walker."],
@@ -517,7 +532,7 @@ let ACTIVITIES = [
     mess:"Messy", types:["Sensory","Science","Pretend Play","Fine Motor"], where:["Indoor","Outdoor"],
     tags:["Animals","Make Together","Ocean"],
     blurb:"Make a bin of stretchy colored water slime and rescue sea shells and sea animals from it.",
-    need:"3 cups warm water, food coloring, 1½ tsp guar gum, 1½ tsp baking soda, 1 tbsp saline solution, a strainer, a large bin or bowl, sea shells or toy water animals.",
+    need:"For the slime:\n3 cups warm water\nFood coloring\n1½ tsp guar gum\n1½ tsp baking soda\n1 tbsp saline solution\nA strainer\nFor playing:\nA large bin or bowl\nSea shells or toy water animals",
     steps:[
       "Mix food coloring into 3 cups of warm water.",
       "Add 1½ tsp guar gum and mix quickly. Strain out any lumps.",
@@ -536,7 +551,7 @@ let ACTIVITIES = [
     mess:"Low Mess", types:["Fine Motor","Educational","Quiet"], where:["Indoor"],
     tags:["Reusable","Colors","Matching","Problem Solving","Pre-Writing","Kindergarten Readiness"],
     blurb:"Thread matching pipe cleaners through beads glued to cardboard — make once, grab anytime.",
-    need:"Large-hole beads, pipe cleaners in the same colors as the beads, cardboard, strong glue (hot glue or tacky glue).",
+    need:"Large-hole beads\nPipe cleaners in the same colors as the beads\nCardboard\nStrong glue (hot glue or tacky glue)",
     steps:[
       "Glue the beads in a straight line on the cardboard, with the holes facing sideways so a pipe cleaner can slide through. Use a color pattern or random colors.",
       "Let the glue dry completely.",
@@ -703,6 +718,8 @@ function render(){
   $("#favGrid").innerHTML = favList.length ? favList.map(cardHTML).join("") :
     `<div class="empty" style="grid-column:1/-1"><div style="font-size:34px">⭐</div><p><b>No favorites yet.</b><br>Tap the star on any activity card to save it here.</p></div>`;
 
+  // how many options are picked in each collapsed group
+  ["setup","type","ind","mess","where","tags"].forEach(k=>{ const c = $("#c-"+k); if(c) c.textContent = state[k].length || ""; });
   // chip states
   document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on", state[c.dataset.k].includes(c.dataset.v)));
   document.querySelectorAll(".qp").forEach(b=>b.classList.toggle("on", b.dataset.q===state.quick));
@@ -722,6 +739,39 @@ function clearAll(){
   $("#q").value=""; $("#age").value=0; render();
 }
 window.clearAll = clearAll;
+
+/* "What you need" → bullet lists. One item per line; a line ending in ":" is a
+   bold mini-heading over the items below it. Older one-line entries are split on commas. */
+function splitTopLevel(text){
+  const out = []; let depth = 0, cur = "";
+  for(const ch of text){
+    if(ch === "(") depth++; if(ch === ")") depth = Math.max(0, depth-1);
+    if((ch === "," || ch === ";") && depth === 0){ out.push(cur); cur = ""; } else cur += ch;
+  }
+  out.push(cur); return out;
+}
+function needsHTML(text){
+  text = String(text || "").trim();
+  if(!text || text === "—") return "<p>—</p>";
+  let lines = text.split(/\n+/).map(l=>l.trim()).filter(Boolean);
+  if(lines.length === 1 && !/:$/.test(lines[0])){
+    lines = lines[0].split(/\.\s+(?=[A-Z])/).flatMap(sentence => {
+      const m = sentence.match(/^([A-Z][^:,]{0,40}):\s*(.+)$/);
+      return m ? [m[1] + ":", ...splitTopLevel(m[2])] : splitTopLevel(sentence);
+    });
+  }
+  const clean = l => l.trim().replace(/^[-•*]\s*/, "").replace(/^(and|or)\s+/i, "").replace(/\.$/, "").trim();
+  const groups = []; let cur = {head:"", items:[]};
+  lines.map(clean).filter(Boolean).forEach(l => {
+    if(/:$/.test(l)){ if(cur.head || cur.items.length) groups.push(cur); cur = {head:l.slice(0,-1), items:[]}; }
+    else cur.items.push(l.charAt(0).toUpperCase() + l.slice(1));
+  });
+  groups.push(cur);
+  return groups.filter(g=>g.head || g.items.length).map(g =>
+    (g.head ? `<h6 class="needhead">${md(g.head)}</h6>` : "") +
+    (g.items.length ? `<ul class="needs">${g.items.map(i=>`<li>${md(i)}</li>`).join("")}</ul>` : "")
+  ).join("");
+}
 
 function stepHTML(s){
   return Array.isArray(s) ? `<li><b>${md(s[0])}</b>${md(s[1])}</li>` : `<li>${md(s)}</li>`;
@@ -744,7 +794,7 @@ function openDetail(id){
     </div>
     <div class="d-body">
       <h5>How much help</h5><p>${md(a.indText||a.independence)}</p>
-      <h5>What you need</h5><p>${md(a.need)}</p>
+      <h5>What you need</h5>${needsHTML(a.need)}
       <h5>What to do</h5><ol class="steps">${a.steps.map(stepHTML).join("")}</ol>
       ${a.easier?`<h5>Make it easier</h5><p>${md(a.easier)}</p>`:""}
       ${a.harder?`<h5>Make it harder</h5><p>${md(a.harder)}</p>`:""}
@@ -904,6 +954,12 @@ document.addEventListener("click", e=>{
   if(t.dataset.fav){ e.stopPropagation(); return toggleFav(t.dataset.fav); }
   if(t.dataset.open) return openDetail(t.dataset.open);
   if(t.hasAttribute("data-close")) return $("#detail").close();
+  if(t.dataset.fgroup){
+    const open = t.getAttribute("aria-expanded") !== "true";
+    t.setAttribute("aria-expanded", String(open));
+    $("#f-"+t.dataset.fgroup).hidden = !open;
+    return;
+  }
   if(t.classList.contains("chip")){
     const {k,v} = t.dataset; const arr = state[k];
     state[k] = arr.includes(v) ? arr.filter(x=>x!==v) : [...arr,v];
