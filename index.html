@@ -25,10 +25,11 @@
 
   /* Header */
   header{padding:28px 0 8px}
-  .brand{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .brand{display:flex;flex-direction:column;align-items:center;text-align:center}
   .logo{width:52px;height:52px;border-radius:14px;background:var(--accent);display:grid;place-items:center;color:#fff;font-size:28px;box-shadow:var(--shadow)}
-  h1{font-family:Fraunces,Georgia,serif;font-weight:800;font-size:clamp(28px,4.5vw,42px);margin:0;letter-spacing:-.01em}
-  .tagline{color:var(--muted);margin:2px 0 0;font-weight:600}
+  h1{margin:0;line-height:0}
+  h1 img{width:min(440px,86vw);height:auto}
+  .tagline{color:var(--muted);margin:8px 0 0;font-weight:600}
   nav.tabs{display:flex;gap:6px;margin:20px 0 0;flex-wrap:wrap}
   nav.tabs button{border:1.5px solid var(--line);background:#fff;padding:8px 14px;border-radius:999px;font-weight:700;font-size:14px}
   nav.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
@@ -171,9 +172,8 @@
 
 <header class="wrap">
   <div class="brand">
-    <div class="logo" aria-hidden="true">🪁</div>
     <div>
-      <h1>The Bored Board</h1>
+      <h1><img src="logo.webp" alt="The Bored Board" width="1000" height="646"></h1>
       <p class="tagline">Find something to do in under a minute — filter by age, setup, mess and more.</p>
     </div>
   </div>
