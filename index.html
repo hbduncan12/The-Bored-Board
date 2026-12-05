@@ -130,6 +130,25 @@
   .result.win{color:var(--ink);font-family:Fraunces,Georgia,serif;font-size:clamp(20px,3.4vw,26px);animation:pop .4s ease}
   @keyframes pop{0%{transform:scale(.85);opacity:0}100%{transform:scale(1);opacity:1}}
   .places li.picked{background:var(--accent-soft);outline:2px solid var(--accent)}
+  .acct{margin-left:auto;background:var(--teal)!important;color:#fff!important;border-color:var(--teal)!important}
+  .acct.in{background:#fff!important;color:var(--ink)!important;border-color:var(--line)!important}
+  #authDlg{max-width:420px}
+  .auth{padding:26px 24px 22px;position:relative}
+  .auth h2{font-family:Fraunces,Georgia,serif;margin:0 40px 4px 0;font-size:26px}
+  .auth .sub{color:var(--muted);margin:0 0 16px}
+  .seg{display:grid;grid-template-columns:1fr 1fr;background:var(--bg);border-radius:12px;padding:4px;margin-bottom:14px}
+  .seg button{border:0;background:transparent;padding:8px;border-radius:9px;font-weight:800;font-size:14px;color:var(--muted)}
+  .seg button.on{background:#fff;color:var(--ink);box-shadow:var(--shadow)}
+  .fld{display:block;font-weight:700;font-size:14px;margin-bottom:12px}
+  .fld input{display:block;width:100%;margin-top:5px;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;font:inherit;font-weight:400}
+  .fld input:focus{outline:none;border-color:var(--accent)}
+  .err{color:#b3261e;font-weight:700;font-size:14px;min-height:1em;margin:0 0 10px}
+  .btn.wide{width:100%;padding:13px}
+  .btn:disabled{opacity:.6;cursor:default}
+  .fine{color:var(--muted);font-size:13px;text-align:center;margin:12px 0 0}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 18px;border-radius:12px;font-weight:700;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.25);z-index:50;max-width:calc(100% - 32px)}
+  .signin-cta{background:var(--teal-soft);border-radius:12px;padding:10px 14px;margin-top:12px;font-weight:700;color:#13595a;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .signin-cta button{border:0;background:var(--teal);color:#fff;border-radius:10px;padding:7px 12px;font-weight:800;font-size:13px}
   footer{color:var(--muted);text-align:center;font-size:13px;padding:10px 0 40px}
   [hidden]{display:none!important}
 
@@ -157,6 +176,7 @@
     <button data-view="favorites">⭐ Favorites <span id="favCount"></span></button>
     <button data-view="places">📍 Cheap Places to Go</button>
     <button data-view="skills">✏️ Skills by Age</button>
+    <button id="acctBtn" class="acct" hidden>👤 Sign in</button>
   </nav>
 </header>
 
@@ -211,7 +231,7 @@
 <section id="view-favorites" hidden>
   <div class="panel" style="margin-bottom:14px">
     <h2>⭐ Favorites</h2>
-    <p class="sub" style="margin:0">Tap the star on any activity to save it here. Favorites are saved in this browser.</p>
+    <p class="sub" style="margin:0" id="favNote">Tap the star on any activity to save it here.</p>
   </div>
   <div class="grid" id="favGrid"></div>
 </section>
@@ -248,8 +268,34 @@
 
 <dialog id="detail" aria-labelledby="dTitle"></dialog>
 
+<dialog id="authDlg" aria-labelledby="authTitle">
+  <form class="auth" id="authForm" novalidate>
+    <button type="button" class="close" aria-label="Close" data-authclose>✕</button>
+    <h2 id="authTitle">Sign in</h2>
+    <p class="sub" id="authSub">Sign in to save your favorite activities to your account.</p>
+    <div class="seg" role="tablist">
+      <button type="button" data-mode="signin" class="on">Sign in</button>
+      <button type="button" data-mode="signup">Create account</button>
+    </div>
+    <label class="fld" id="nameFld" hidden>Your name<input id="aName" autocomplete="name" placeholder="e.g. Grandma Sue"></label>
+    <label class="fld">Email<input id="aEmail" type="email" autocomplete="email" required></label>
+    <label class="fld">Password<input id="aPass" type="password" autocomplete="current-password" minlength="6" required></label>
+    <p class="err" id="authErr" role="alert"></p>
+    <button class="btn wide" id="authSubmit" type="submit">Sign in</button>
+    <p class="fine" id="authFine">Forgot your password? Ask whoever shared The Bored Board with you to reset it.</p>
+  </form>
+  <div class="auth" id="acctView" hidden>
+    <button type="button" class="close" aria-label="Close" data-authclose>✕</button>
+    <h2>👋 Hi, <span id="acctName"></span></h2>
+    <p class="sub">Signed in as <b id="acctEmail"></b>. Your favorites are saved to your account and show up on any device you sign in on.</p>
+    <button class="btn wide" id="signOut" type="button" style="background:#fff;color:var(--ink);border:1.5px solid var(--line)">Sign out</button>
+  </div>
+</dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+
 <footer>Made with love for our kids</footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 /* =====================================================================
    HOW TO ADD AN ACTIVITY
@@ -270,6 +316,12 @@
    The site loads activities and places from this Google Sheet.
    Leave SHEET_ID empty to use only the backup list below.
    ===================================================================== */
+/* Supabase: user accounts + saved favorites. The key below is the PUBLIC
+   (anon/publishable) key — it's safe in a web page because database security
+   rules only let each person read and change their own favorites. */
+const SUPABASE_URL = "https://qerrttafuxobxjsuqjfl.supabase.co";
+const SUPABASE_KEY = "sb_publishable_6vZ8Mm6jreCVBoVVBGW7hQ_r9Emjz8K";
+
 const SHEET_ID = "1pXj8_WMcgu9WGZQ7bkc0usU2Df_34OBEScauW31RGmo";
 
 /* Backup copy of the activities, used only if the sheet can't be reached. */
@@ -498,6 +550,9 @@ let ACTIVITIES = [
   }
 ];
 
+// IDs come from the title (same rule the sheet loader uses), so favorites match either way
+ACTIVITIES.forEach(a=>a.id=a.title.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""));
+
 let PLACES = [
   ["Hardware store","The hardware store"],
   ["Garden center","A local garden center or greenhouse"],
@@ -596,7 +651,7 @@ function matches(a){
   if(state.type.length && !state.type.every(t=>a.types.includes(t))) return false;
   if(state.where.length && !state.where.some(w=>a.where.includes(w))) return false;
   if(state.tags.length && !state.tags.every(t=>a.tags.includes(t))) return false;
-  if(state.fav.length && !favs.has(a.id)) return false;
+  if(state.fav.length && !isFav(a)) return false;
   if(state.q){
     const hay = plain([a.title,a.blurb,a.need,a.harder,a.easier||"",a.notes,a.types.join(" "),a.tags.join(" "),a.where.join(" "),a.setup,a.independence,a.mess,
       a.steps.map(s=>Array.isArray(s)?s.join(" "):s).join(" ")].join(" ")).toLowerCase();
@@ -618,7 +673,7 @@ function cardHTML(a){
   return `<article class="card">
     <div class="card-top">
       <h4>${a.emoji||""} ${esc(a.title)}</h4>
-      <button class="fav ${favs.has(a.id)?"on":""}" data-fav="${a.id}" aria-label="Save to favorites" title="Save to favorites">⭐</button>
+      <button class="fav ${isFav(a)?"on":""}" data-fav="${a.id}" aria-label="Save to favorites" title="Save to favorites">⭐</button>
     </div>
     <div class="meta">
       <span class="m age">${ageLabel(a)}</span>
@@ -639,7 +694,7 @@ function render(){
     `<div class="empty" style="grid-column:1/-1"><div style="font-size:34px">🤷</div><p><b>No activities match all of those.</b><br>Try removing a filter or two.</p><button class="btn" onclick="clearAll()">Clear filters</button></div>`;
 
   // favorites tab
-  const favList = ACTIVITIES.filter(a=>favs.has(a.id)).sort((a,b)=>a.title.localeCompare(b.title));
+  const favList = ACTIVITIES.filter(isFav).sort((a,b)=>a.title.localeCompare(b.title));
   $("#favCount").textContent = favList.length ? `(${favList.length})` : "";
   $("#favGrid").innerHTML = favList.length ? favList.map(cardHTML).join("") :
     `<div class="empty" style="grid-column:1/-1"><div style="font-size:34px">⭐</div><p><b>No favorites yet.</b><br>Tap the star on any activity card to save it here.</p></div>`;
@@ -692,7 +747,7 @@ function openDetail(id){
       ${a.notes?`<h5>Good to know</h5><div class="note">${md(a.notes)}</div>`:""}
       <h5>Tags</h5><div class="types">${uniq([...a.types,...a.where,...a.tags]).map(t=>`<span class="t">${esc(t)}</span>`).join("")}</div>
       <div class="d-actions">
-        <button data-fav="${a.id}">${favs.has(a.id)?"⭐ Saved":"☆ Save to favorites"}</button>
+        <button data-fav="${a.id}">${isFav(a)?"⭐ Saved":"☆ Save to favorites"}</button>
         ${src}
       </div>
     </div>`;
@@ -701,16 +756,130 @@ function openDetail(id){
   try{ history.replaceState(null,"","#"+a.id); }catch(e){}
 }
 
-function toggleFav(id){
-  favs.has(id) ? favs.delete(id) : favs.add(id);
-  store.set("kwb-favs",[...favs]);
+/* A favorite matches an activity by its permanent ID, or by its title-based
+   "alias" (older favorites were saved that way). */
+function isFav(a){ return favs.has(a.id) || (!!a.alias && favs.has(a.alias)); }
+function migrateFavs(){
+  // Swap any title-based favorites over to the activity's permanent ID
+  const moves = ACTIVITIES.filter(a => a.alias && favs.has(a.alias) && a.alias !== a.id);
+  if(!moves.length) return;
+  moves.forEach(a => { favs.delete(a.alias); favs.add(a.id); });
+  if(user){
+    sb.from("favorites").upsert(moves.map(a=>({user_id:user.id, activity_id:a.id})), {onConflict:"user_id,activity_id", ignoreDuplicates:true})
+      .then(({error}) => { if(!error) sb.from("favorites").delete().eq("user_id", user.id).in("activity_id", moves.map(a=>a.alias)).then(()=>{}); });
+  } else store.set("kwb-favs", [...favs]);
   render();
-  if($("#detail").open) openDetail(id);
 }
+function toggleFav(id){
+  const a = ACTIVITIES.find(x=>x.id===id) || {id};
+  const ids = [a.id, a.alias].filter(Boolean);
+  const adding = !isFav(a);
+  const before = new Set(favs);
+  adding ? favs.add(a.id) : ids.forEach(x=>favs.delete(x));
+  afterFavChange(id);
+  if(user){
+    const q = adding
+      ? sb.from("favorites").upsert({user_id:user.id, activity_id:a.id}, {onConflict:"user_id,activity_id"})
+      : sb.from("favorites").delete().eq("user_id", user.id).in("activity_id", ids);
+    q.then(({error})=>{
+      if(error){ favs = before; afterFavChange(id); toast("Couldn't save that — check your connection and try again."); }
+    });
+  } else {
+    store.set("kwb-favs",[...favs]);
+    if(adding && sb && !store.get("kwb-nudged", false)){ store.set("kwb-nudged", true); toast("Saved on this device. Sign in to keep favorites on every device."); }
+  }
+}
+function afterFavChange(id){
+  render();
+  if($("#detail").open && id) openDetail(id);
+}
+
+/* ---------- Accounts (Supabase) ---------- */
+const sb = (SUPABASE_URL && SUPABASE_KEY && window.supabase) ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
+let user = null, authMode = "signin";
+function toast(msg){
+  const t = $("#toast"); t.textContent = msg; t.hidden = false;
+  clearTimeout(toast._t); toast._t = setTimeout(()=>t.hidden = true, 3500);
+}
+function displayName(u){ return (u.user_metadata && u.user_metadata.full_name) || u.email.split("@")[0]; }
+function updateAccountUI(){
+  const b = $("#acctBtn"); if(!sb){ b.hidden = true; return; }
+  b.hidden = false;
+  b.classList.toggle("in", !!user);
+  b.textContent = user ? `👋 ${displayName(user)}` : "👤 Sign in";
+  $("#favNote").innerHTML = user
+    ? "Tap the star on any activity to save it here. Your favorites are saved to your account."
+    : `Tap the star on any activity to save it here. Right now favorites are only saved on this device.<span class="signin-cta">Sign in to keep them on every device <button type="button" data-signin>Sign in</button></span>`;
+}
+function setAuthMode(m){
+  authMode = m;
+  document.querySelectorAll(".seg button").forEach(b=>b.classList.toggle("on", b.dataset.mode===m));
+  $("#nameFld").hidden = m !== "signup";
+  $("#authTitle").textContent = m === "signup" ? "Create an account" : "Sign in";
+  $("#authSubmit").textContent = m === "signup" ? "Create account" : "Sign in";
+  $("#aPass").autocomplete = m === "signup" ? "new-password" : "current-password";
+  $("#authErr").textContent = "";
+}
+function openAuth(mode){
+  $("#authForm").hidden = !!user; $("#acctView").hidden = !user;
+  if(user){ $("#acctName").textContent = displayName(user); $("#acctEmail").textContent = user.email; }
+  else setAuthMode(mode || "signin");
+  $("#authDlg").showModal();
+}
+function friendlyError(e){
+  const m = (e && e.message || "").toLowerCase();
+  if(m.includes("invalid login")) return "That email and password don't match. Try again, or create an account.";
+  if(m.includes("already registered") || m.includes("already been registered")) return "There's already an account with that email — try signing in.";
+  if(m.includes("password")) return "Passwords need at least 6 characters.";
+  if(m.includes("email")) return "Please enter a valid email address.";
+  return e.message || "Something went wrong. Please try again.";
+}
+async function loadAccountFavs(){
+  // Move anything starred on this device into the account, then use the account's list
+  const local = store.get("kwb-favs", []);
+  if(local.length){
+    const { error } = await sb.from("favorites").upsert(local.map(id=>({user_id:user.id, activity_id:id})), {onConflict:"user_id,activity_id", ignoreDuplicates:true});
+    if(!error) store.set("kwb-favs", []);
+  }
+  const { data, error } = await sb.from("favorites").select("activity_id");
+  if(error){ toast("Couldn't load your favorites. Try refreshing."); return; }
+  favs = new Set(data.map(r=>r.activity_id));
+  render(); migrateFavs();
+}
+if(sb){
+  sb.auth.onAuthStateChange((event, session)=>{
+    const was = user && user.id;
+    user = session ? session.user : null;
+    updateAccountUI();
+    if(user && user.id !== was){ setTimeout(loadAccountFavs, 0); }
+    if(!user && was){ favs = new Set(store.get("kwb-favs", [])); render(); }
+  });
+  $("#authForm").addEventListener("submit", async e=>{
+    e.preventDefault();
+    const email = $("#aEmail").value.trim(), password = $("#aPass").value, name = $("#aName").value.trim();
+    if(authMode==="signup" && !name){ $("#authErr").textContent = "Please add your name."; return; }
+    const btn = $("#authSubmit"); btn.disabled = true; $("#authErr").textContent = "";
+    try{
+      const res = authMode === "signup"
+        ? await sb.auth.signUp({ email, password, options:{ data:{ full_name:name } } })
+        : await sb.auth.signInWithPassword({ email, password });
+      if(res.error) throw res.error;
+      if(authMode === "signup" && !res.data.session){ $("#authErr").textContent = "Account created — please check your email to confirm it, then sign in."; return; }
+      $("#authDlg").close(); $("#aPass").value = "";
+      toast(authMode === "signup" ? `Welcome, ${name}! Your favorites will be saved to your account.` : `Welcome back, ${displayName(res.data.user)}!`);
+    }catch(err){ $("#authErr").textContent = friendlyError(err); }
+    finally{ btn.disabled = false; }
+  });
+  $("#signOut").addEventListener("click", async ()=>{ await sb.auth.signOut(); $("#authDlg").close(); toast("Signed out."); });
+}
+updateAccountUI();
 
 /* events */
 document.addEventListener("click", e=>{
   const t = e.target.closest("button"); if(!t) return;
+  if(t.id === "acctBtn" || t.hasAttribute("data-signin")) return openAuth();
+  if(t.dataset.mode) return setAuthMode(t.dataset.mode);
+  if(t.hasAttribute("data-authclose")) return $("#authDlg").close();
   if(t.dataset.fav){ e.stopPropagation(); return toggleFav(t.dataset.fav); }
   if(t.dataset.open) return openDetail(t.dataset.open);
   if(t.hasAttribute("data-close")) return $("#detail").close();
@@ -738,6 +907,7 @@ document.addEventListener("click", e=>{
     ["activities","favorites","places","skills"].forEach(v=>$("#view-"+v).hidden = v!==t.dataset.view);
   }
 });
+$("#authDlg").addEventListener("click", e=>{ if(e.target===e.currentTarget) e.currentTarget.close(); });
 $("#detail").addEventListener("click", e=>{ if(e.target===e.currentTarget) e.currentTarget.close(); });
 $("#detail").addEventListener("close", ()=>{ try{ history.replaceState(null,"",location.pathname+location.search); }catch(e){} });
 $("#q").addEventListener("input", e=>{ state.q=e.target.value.trim(); render(); });
@@ -841,6 +1011,13 @@ function pickFrom(val, options, fallback){
   const v = (val||"").toLowerCase();
   return options.find(o => v.startsWith(o.toLowerCase().split(" ")[0])) || fallback;
 }
+/* Permanent ID: the sheet's ID column if filled in; for form entries, the
+   submission time; otherwise the title. Renaming never changes the first two. */
+function permanentId(r, title){
+  if(r["ID"]) return slug(r["ID"]);
+  if(r["Timestamp"]) return "f" + r["Timestamp"].replace(/\D/g,"");
+  return slug(title);
+}
 function rowToActivity(r){
   const title = r["Title"]; if(!title) return null;
   const setup = pickFrom(r["Setup"], ORDER.setup, "Quick Setup");
@@ -854,7 +1031,7 @@ function rowToActivity(r){
     return (m && m[1].trim().split(/\s+/).length <= 6) ? [m[1].trim(), m[2]] : line;
   });
   return {
-    id: slug(title), title, emoji: r["Emoji"] || "✨",
+    id: permanentId(r, title), alias: slug(title), title, emoji: r["Emoji"] || "✨",
     ageMin, ageMax: Math.max(ageMin, ageMax),
     setup, setupMin: isNaN(firstNum) ? {"No Prep":0,"Quick Setup":5,"Bigger Setup":15}[setup] : firstNum,
     setupText: setupText || setup, time: r["Activity Time"] || "—",
@@ -886,7 +1063,7 @@ async function loadFromSheet(){
     ]);
     if(newActs.length) ACTIVITIES = newActs;
     if(newPlaces.length) PLACES = newPlaces;
-    initFilters(); render(); renderPlaces(); drawWheel();
+    initFilters(); render(); renderPlaces(); drawWheel(); migrateFavs();
     if(location.hash.length>1 && !$("#detail").open) openDetail(location.hash.slice(1));
   }catch(e){
     console.warn("Couldn't load the Google Sheet, using the backup list.", e);
