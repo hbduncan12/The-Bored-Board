@@ -116,9 +116,6 @@
   .panel .sub{color:var(--muted);margin:0 0 14px}
   .places{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px;list-style:none;padding:0;margin:0}
   .places li{background:var(--bg);border-radius:12px;padding:10px 12px;font-weight:700}
-  .timeline{list-style:none;padding:0;margin:0;display:grid;gap:8px}
-  .timeline li{display:grid;grid-template-columns:120px 1fr;gap:12px;background:var(--bg);border-radius:12px;padding:10px 12px}
-  .timeline b{color:var(--accent)}
   .wheel-panel{text-align:center}
   .wheel-wrap{position:relative;width:min(440px,100%);margin:10px auto 4px;aspect-ratio:1}
   #wheel{width:100%;height:100%;display:block;filter:drop-shadow(0 6px 16px rgba(43,42,51,.15))}
@@ -175,7 +172,6 @@
     <button data-view="activities" class="on">🎲 Activities</button>
     <button data-view="favorites">⭐ Favorites <span id="favCount"></span></button>
     <button data-view="places">📍 Cheap Places to Go</button>
-    <button data-view="skills">✏️ Skills by Age</button>
     <button id="acctBtn" class="acct" hidden>👤 Sign in</button>
   </nav>
 </header>
@@ -252,15 +248,6 @@
     <h2>All the places</h2>
     <p class="sub">Browse the full list.</p>
     <ul class="places" id="placesList"></ul>
-  </div>
-</section>
-
-<!-- ===================== SKILLS VIEW ===================== -->
-<section id="view-skills" hidden>
-  <div class="panel">
-    <h2>✏️ Stages of early writing skills</h2>
-    <p class="sub">Roughly what pre-writing looks like at each age. <a id="skillsLink" target="_blank" rel="noopener">Source</a></p>
-    <ul class="timeline" id="skillsList"></ul>
   </div>
 </section>
 
@@ -571,17 +558,6 @@ let PLACES = [
   ["The mall","The mall, with absolutely no intention of buying anything"],
   ["Throw rocks","A lake or pond to throw rocks in"]
 ];
-
-const SKILLS = {
-  source:"https://www.instagram.com/reel/DgN3BZeScBT/",
-  stages:[
-    ["12–18 months","Scribbling → controlled scribbling inside a box"],
-    ["2–3 years","Connecting dots in different directions"],
-    ["3–4 years","Drawing straight lines"],
-    ["4–5 years","Copying and completing patterns (squiggly lines)"],
-    ["Next","Writing letters"]
-  ]
-};
 
 /* Quick picks: one-tap combos of filters */
 const QUICK = [
@@ -904,7 +880,7 @@ document.addEventListener("click", e=>{
   }
   if(t.dataset.view){
     document.querySelectorAll("nav.tabs button").forEach(b=>b.classList.toggle("on",b===t));
-    ["activities","favorites","places","skills"].forEach(v=>$("#view-"+v).hidden = v!==t.dataset.view);
+    ["activities","favorites","places"].forEach(v=>$("#view-"+v).hidden = v!==t.dataset.view);
   }
 });
 $("#authDlg").addEventListener("click", e=>{ if(e.target===e.currentTarget) e.currentTarget.close(); });
@@ -975,8 +951,6 @@ function spinWheel(){
 $("#spin").addEventListener("click", spinWheel);
 drawWheel();
 if(document.fonts) document.fonts.ready.then(drawWheel);
-$("#skillsList").innerHTML = SKILLS.stages.map(([a,s])=>`<li><b>${esc(a)}</b><span>${esc(s)}</span></li>`).join("");
-$("#skillsLink").href = SKILLS.source;
 
 initFilters();
 render();
