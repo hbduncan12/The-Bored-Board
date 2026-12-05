@@ -128,6 +128,30 @@
   .steps li{background:var(--bg);border-radius:12px;padding:10px 12px}
   .steps li b{display:block;font-size:15px}
   .note{background:var(--sun-soft);border-radius:12px;padding:12px 14px}
+  .mygrid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0}
+  .mygrid .panel{margin:0}
+  @media (max-width:760px){ .mygrid{grid-template-columns:1fr} }
+  .myplaces{list-style:none;padding:0;margin:0 0 12px;display:grid;gap:8px}
+  .myplaces li{display:flex;align-items:center;gap:8px;background:var(--bg);border-radius:12px;padding:8px 8px 8px 12px}
+  .myplaces a{flex:1;color:var(--ink);font-weight:700;text-decoration:none;min-width:0;overflow-wrap:anywhere}
+  .myplaces a:hover{text-decoration:underline}
+  .myplaces a .pin{margin-right:6px}
+  .iconbtn{border:0;background:#fff;border-radius:9px;padding:6px 8px;font-size:13px;font-weight:800;line-height:1;white-space:nowrap}
+  .iconbtn:hover{background:var(--teal-soft)}
+  .iconbtn.done{background:var(--leaf-soft);color:#2f6a2b}
+  .myempty{color:var(--muted);margin:0 0 12px;font-weight:600}
+  .addbtn{border:1.5px dashed var(--teal);background:#fff;color:var(--teal);border-radius:12px;padding:9px 14px;font-weight:800;font-size:14px;width:100%}
+  .addbtn:hover{background:var(--teal-soft)}
+  .placeform{background:var(--bg);border-radius:14px;padding:14px;display:grid;gap:10px}
+  .placeform label{font-weight:700;font-size:14px}
+  .placeform input{display:block;width:100%;margin-top:4px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;font:inherit;font-weight:400;background:#fff}
+  .placeform input:focus{outline:none;border-color:var(--accent)}
+  .placeform .hint{font-weight:600;color:var(--muted);font-size:12.5px;display:block;margin-top:4px}
+  .placeform .row{display:flex;gap:8px;justify-content:flex-end}
+  .placeform .row button{border:0;border-radius:10px;padding:9px 16px;font-weight:800;font-size:14px}
+  .placeform .save{background:var(--teal);color:#fff}
+  .placeform .cancel{background:#fff;border:1.5px solid var(--line)!important}
+  .placeform .perr{color:#b3261e;font-weight:700;font-size:13.5px;margin:0}
   .needs{margin:0 0 6px;padding-left:22px}
   .needs li{margin:2px 0}
   .needs li::marker{color:var(--accent)}
@@ -270,6 +294,18 @@
       <button class="hub" id="spin" aria-label="Spin the wheel">SPIN</button>
     </div>
     <div class="result" id="placeResult" aria-live="polite">Tap <b>SPIN</b> to pick a place</div>
+  </div>
+  <div class="mygrid" id="myPlaces" hidden>
+    <div class="panel mylist">
+      <h2>💛 Favorite Bored Places</h2>
+      <p class="sub">Your go-to spots. Tap one to open it in Google Maps.</p>
+      <div id="list-favorite"></div>
+    </div>
+    <div class="panel mylist">
+      <h2>🪣 Bored Bucket List</h2>
+      <p class="sub">Places you haven't been yet but want to try.</p>
+      <div id="list-bucket"></div>
+    </div>
   </div>
   <div class="panel">
     <h2>All the places</h2>
@@ -905,8 +941,9 @@ if(sb){
     const was = user && user.id;
     user = session ? session.user : null;
     updateAccountUI();
-    if(user && user.id !== was){ setTimeout(loadAccountFavs, 0); }
-    if(!user && was){ favs = new Set(store.get("kwb-favs", [])); render(); }
+    if(user && user.id !== was){ setTimeout(()=>{ loadAccountFavs(); loadMyPlaces(); }, 0); }
+    if(!user && was){ favs = new Set(store.get("kwb-favs", [])); render(); myPlaces = []; }
+    if(typeof renderMyPlaces === "function") renderMyPlaces();
   });
   $("#authForm").addEventListener("submit", async e=>{
     e.preventDefault();
@@ -927,6 +964,97 @@ if(sb){
   $("#signOut").addEventListener("click", async ()=>{ await sb.auth.signOut(); $("#authDlg").close(); toast("Signed out."); });
 }
 updateAccountUI();
+
+/* ---------- Favorite Bored Places & Bored Bucket List (saved per account) ---------- */
+let myPlaces = [], editing = {favorite:null, bucket:null}, adding = {favorite:false, bucket:false};
+const LISTS = {
+  favorite: {empty:"No favorite places yet. Add the spots you love going to.", add:"＋ Add a favorite place"},
+  bucket:   {empty:"Nothing on the bucket list yet. Add places you want to try.", add:"＋ Add to bucket list"}
+};
+function placeLink(p){
+  return p.url || ("https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(p.title));
+}
+function cleanUrl(u){
+  u = (u||"").trim();
+  if(!u) return "";
+  if(!/^https?:\/\//i.test(u) && /^[\w-]+(\.[\w-]+)+(\/|$)/.test(u)) u = "https://" + u;   // pasted without https://
+  return /^https?:\/\/\S+$/i.test(u) ? u : null;
+}
+function placeFormHTML(list, p){
+  return `<form class="placeform" data-list="${list}" data-id="${p ? p.id : ""}">
+    <label>Name<input name="title" maxlength="120" required value="${p ? esc(p.title) : ""}" placeholder="e.g. Grandma's favorite park"></label>
+    <label>Google Maps link <span style="font-weight:600;color:var(--muted)">(optional)</span>
+      <input name="url" inputmode="url" value="${p && p.url ? esc(p.url) : ""}" placeholder="Paste a Google Maps link">
+      <span class="hint">In Google Maps, open the place → tap <b>Share</b> → <b>Copy link</b>, then paste it here. Leave blank to search Maps by name.</span></label>
+    <p class="perr" hidden></p>
+    <div class="row"><button type="button" class="cancel" data-act="cancel">Cancel</button><button type="submit" class="save">${p ? "Save changes" : "Add"}</button></div>
+  </form>`;
+}
+function renderMyPlaces(){
+  const wrap = $("#myPlaces"); if(!wrap) return;
+  wrap.hidden = !sb;
+  if(!sb) return;
+  ["favorite","bucket"].forEach(list=>{
+    const box = $("#list-"+list);
+    if(!user){
+      box.innerHTML = `<p class="myempty">Sign in to build your own list. It's saved to your account so it's on every device.</p><button class="addbtn" data-signin>👤 Sign in</button>`;
+      return;
+    }
+    const items = myPlaces.filter(p=>p.list===list);
+    const lis = items.map(p => editing[list] === p.id ? `<li style="display:block;padding:0">${placeFormHTML(list,p)}</li>` : `
+      <li>
+        <a href="${esc(placeLink(p))}" target="_blank" rel="noopener" title="Open in Google Maps"><span class="pin">📍</span>${esc(p.title)}</a>
+        ${list==="bucket" ? `<button class="iconbtn done" data-act="visited" data-id="${p.id}" title="Move to Favorite Bored Places">✓ Been there</button>` : ""}
+        <button class="iconbtn" data-act="edit" data-id="${p.id}" aria-label="Edit ${esc(p.title)}" title="Edit">✏️</button>
+        <button class="iconbtn" data-act="delete" data-id="${p.id}" aria-label="Remove ${esc(p.title)}" title="Remove">🗑️</button>
+      </li>`).join("");
+    box.innerHTML = (items.length ? `<ul class="myplaces">${lis}</ul>` : `<p class="myempty">${LISTS[list].empty}</p>`) +
+      (adding[list] ? placeFormHTML(list, null) : `<button class="addbtn" data-act="add" data-list="${list}">${LISTS[list].add}</button>`);
+    const f = box.querySelector(".placeform input[name=title]"); if(f && (adding[list] || editing[list])) f.focus();
+  });
+}
+async function loadMyPlaces(){
+  if(!user) { myPlaces = []; renderMyPlaces(); return; }
+  const { data, error } = await sb.from("saved_places").select("id,list,title,url,created_at").order("created_at", {ascending:true});
+  if(error){ toast("Couldn't load your places. Try refreshing."); return; }
+  myPlaces = data; renderMyPlaces();
+}
+$("#myPlaces").addEventListener("click", async e=>{
+  const b = e.target.closest("button[data-act]"); if(!b) return;
+  const act = b.dataset.act, id = b.dataset.id, p = myPlaces.find(x=>x.id===id);
+  if(act === "add"){ adding[b.dataset.list] = true; editing[b.dataset.list] = null; return renderMyPlaces(); }
+  if(act === "cancel"){ const l = b.closest("form").dataset.list; adding[l] = false; editing[l] = null; return renderMyPlaces(); }
+  if(act === "edit"){ editing[p.list] = p.id; adding[p.list] = false; return renderMyPlaces(); }
+  if(act === "delete"){
+    if(!confirm(`Remove "${p.title}"?`)) return;
+    const { error } = await sb.from("saved_places").delete().eq("id", p.id);
+    if(error) return toast("Couldn't remove that. Try again.");
+    myPlaces = myPlaces.filter(x=>x.id!==p.id); renderMyPlaces(); toast("Removed.");
+  }
+  if(act === "visited"){
+    const { error } = await sb.from("saved_places").update({list:"favorite"}).eq("id", p.id);
+    if(error) return toast("Couldn't move that. Try again.");
+    p.list = "favorite"; renderMyPlaces(); toast(`🎉 Nice! "${p.title}" moved to your Favorite Bored Places.`);
+  }
+});
+$("#myPlaces").addEventListener("submit", async e=>{
+  e.preventDefault();
+  const form = e.target, list = form.dataset.list, id = form.dataset.id;
+  const title = form.title.value.trim(), url = cleanUrl(form.url.value), err = form.querySelector(".perr");
+  const fail = m => { err.textContent = m; err.hidden = false; };
+  if(!title) return fail("Please give the place a name.");
+  if(url === null) return fail("That link doesn't look right. Paste the full link that starts with https://");
+  const btn = form.querySelector(".save"); btn.disabled = true;
+  const row = { title, url: url || null };
+  const res = id
+    ? await sb.from("saved_places").update(row).eq("id", id).select().single()
+    : await sb.from("saved_places").insert({ ...row, list, user_id: user.id }).select().single();
+  btn.disabled = false;
+  if(res.error) return fail("Couldn't save. Check your connection and try again.");
+  if(id) myPlaces = myPlaces.map(x => x.id===id ? res.data : x); else myPlaces.push(res.data);
+  adding[list] = false; editing[list] = null; renderMyPlaces();
+});
+renderMyPlaces();
 
 /* ---------- Pages (Activities / Favorites / Places) ---------- */
 const VIEWS = ["activities","favorites","places"];
