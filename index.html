@@ -195,7 +195,15 @@
   .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 18px;border-radius:12px;font-weight:700;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.25);z-index:50;max-width:calc(100% - 32px)}
   .signin-cta{background:var(--teal-soft);border-radius:12px;padding:10px 14px;margin-top:12px;font-weight:700;color:#13595a;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
   .signin-cta button{border:0;background:var(--teal);color:#fff;border-radius:10px;padding:7px 12px;font-weight:800;font-size:13px}
-  footer{color:var(--muted);text-align:center;font-size:13px;padding:10px 0 40px}
+  footer{color:var(--muted);font-size:13px;padding:10px 0 40px;border-top:1px solid var(--line);margin-top:10px}
+  .legal{max-width:900px}
+  .legal .safety{background:var(--sun-soft);border-radius:12px;padding:12px 14px;color:var(--ink);font-size:13.5px;margin:16px 0 10px}
+  .legal details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+  .legal summary{cursor:pointer;font-weight:800;color:var(--ink)}
+  .legal-body{font-size:12.5px;line-height:1.55;color:#4d4a57;margin-top:8px}
+  .legal-body h4{font-size:14px;margin:6px 0 2px;color:var(--ink)}
+  .legal-body p{margin:0 0 9px}
+  .madewith{text-align:center;margin:14px 0 0}
   [hidden]{display:none!important}
 
   @media (max-width:860px){
@@ -343,7 +351,41 @@
 </dialog>
 <div class="toast" id="toast" role="status" hidden></div>
 
-<footer>Made with love for our kids</footer>
+<footer>
+  <div class="wrap legal">
+    <p class="safety"><b>⚠️ Adult supervision is recommended for all activities.</b> Activities and outings on The Bored Board are provided for general informational and entertainment purposes only and are undertaken entirely at your own risk. By using this site, you agree to the Disclaimer below.</p>
+    <details>
+      <summary>Read the full Disclaimer &amp; Assumption of Risk</summary>
+      <div class="legal-body">
+        <h4>Disclaimer, Assumption of Risk, and Limitation of Liability</h4>
+        <p><i>Last updated: December 4, 2026</i></p>
+
+        <p><b>1. General information only.</b> All content on The Bored Board (the "Site"), including activities, instructions, materials lists, age ranges, developmental notes, recipes, outing ideas, map links, and any content submitted by users, is provided for general informational and entertainment purposes only. Nothing on the Site constitutes medical, developmental, therapeutic, educational, safety, or other professional advice. Consult a qualified professional regarding your child's specific needs, abilities, health, allergies, or development.</p>
+
+        <p><b>2. Adult supervision recommended.</b> Adult supervision is recommended for every activity and outing on the Site. Labels such as "Independent" or "Some help" describe how much hands-on help a typical child may need once an activity is set up; they do not mean an activity is safe to do without an adult nearby, and they are not a substitute for an adult's judgment. A responsible adult should set up each activity, check that it is appropriate, and remain available to supervise and step in as needed. The parent, guardian, or supervising adult is solely responsible for deciding whether an activity, material, tool, or location is safe and appropriate for each child, considering that child's age, size, abilities, health, behavior, and the surrounding environment. Suggested age ranges are general guidance only and are not a guarantee of safety or suitability.</p>
+
+        <p><b>3. Known hazards.</b> Activities may involve risks including, but not limited to: choking and suffocation (small parts, beads, balls, balloons, and food items, especially for children under 3); sharp objects such as scissors and pipe cleaners; electrical appliances such as hair dryers; burns from heat sources; slips, trips, falls, and collisions; allergic reactions, skin irritation, or eye irritation from foods, soaps, shaving cream, slime ingredients, food coloring, saline or borate solutions, plants, grass, or other materials; ingestion of non-food items; staining of clothing, furniture, or surfaces; and damage to property. Always read and follow manufacturers' labels, warnings, and age recommendations, keep hazardous items out of reach of young children, and stop any activity immediately if it becomes unsafe.</p>
+
+        <p><b>4. Outings and third-party locations.</b> Places suggested on the Site, including spin-the-wheel results, Google Maps searches, and places saved by users, are general ideas only. We do not own, operate, inspect, endorse, or control any location, business, event, or property, and we make no representation about its safety, accessibility, hours, availability, cost, permission to enter, or suitability for children. Always obey posted rules, private-property boundaries, traffic and water-safety precautions, and the instructions of on-site staff, and use your own judgment before visiting any location.</p>
+
+        <p><b>5. Assumption of risk.</b> By using the Site or carrying out any activity or outing described on it, you acknowledge that these activities involve inherent risks, and you voluntarily assume all risks of injury, illness, death, property damage, or other loss to yourself, to any child in your care, and to any other person, whether those risks are known or unknown.</p>
+
+        <p><b>6. No warranties.</b> The Site and all of its content are provided "as is" and "as available," without warranties of any kind, express or implied, including any warranties of accuracy, completeness, reliability, safety, fitness for a particular purpose, or non-infringement. Content may contain errors or omissions and may be changed or removed at any time without notice.</p>
+
+        <p><b>7. Limitation of liability.</b> To the fullest extent permitted by applicable law, The Bored Board and its creators, owners, contributors, family members, and affiliates shall not be liable for any injury, illness, death, accident, property damage, or any direct, indirect, incidental, consequential, special, or punitive damages of any kind arising out of or related to the use of, reliance on, or inability to use the Site or any activity, material, outing, location, or link referenced on it, whether based in contract, tort (including negligence), strict liability, or any other legal theory, even if advised of the possibility of such damages.</p>
+
+        <p><b>8. Release and indemnification.</b> To the fullest extent permitted by law, you release The Bored Board and its creators, owners, contributors, family members, and affiliates from any and all claims, demands, and causes of action arising from your use of the Site or participation in any activity or outing described on it, and you agree to indemnify and hold them harmless from any claims, losses, or expenses (including reasonable attorneys' fees) brought by you, any child in your care, or any third party arising from that use or participation.</p>
+
+        <p><b>9. Third-party links and content.</b> The Site links to third-party websites and services, including Google Maps, Instagram, and Facebook, and may display content submitted by users. We do not control and are not responsible for third-party content, products, services, privacy practices, or availability. Credit to original creators is provided for reference; all third-party trademarks and content belong to their respective owners, and no endorsement or affiliation is implied.</p>
+
+        <p><b>10. Accounts and saved information.</b> Accounts, saved favorites, and saved places are provided as a convenience without any guarantee of availability, security, or preservation. Do not store sensitive personal information on the Site.</p>
+
+        <p><b>11. Applicability.</b> Some jurisdictions do not allow certain exclusions or limitations of liability; in those jurisdictions, our liability is limited to the smallest extent permitted by law. If any part of this Disclaimer is found unenforceable, the remaining parts remain in full force and effect. Your continued use of the Site constitutes acceptance of this Disclaimer as updated from time to time. If you do not agree, please do not use the Site.</p>
+      </div>
+    </details>
+    <p class="madewith">Made with love for our kids · © 2026 The Bored Board</p>
+  </div>
+</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
