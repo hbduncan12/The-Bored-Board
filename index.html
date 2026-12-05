@@ -24,11 +24,12 @@
   .wrap{max-width:1180px;margin:0 auto;padding:0 18px}
 
   /* Header */
-  header{padding:28px 0 8px}
+  header{padding:10px 0 8px}
   .brand{display:flex;flex-direction:column;align-items:center;text-align:center}
   .logo{width:52px;height:52px;border-radius:14px;background:var(--accent);display:grid;place-items:center;color:#fff;font-size:28px;box-shadow:var(--shadow)}
+  .banner{background:linear-gradient(180deg,#fff7e3 0%,#fdebc4 100%);border-bottom:3px solid #f1d49a;padding:10px 12px;text-align:center;box-shadow:0 2px 10px rgba(120,80,0,.08)}
   h1{margin:0;line-height:0}
-  h1 img{width:min(440px,86vw);height:auto}
+  .banner h1 img{height:clamp(96px,15vw,170px);width:auto;max-width:100%;object-fit:contain}
   .tagline{color:var(--muted);margin:8px 0 0;font-weight:600}
   nav.tabs{display:flex;gap:6px;margin:20px 0 0;flex-wrap:wrap}
   nav.tabs button{border:1.5px solid var(--line);background:#fff;padding:8px 14px;border-radius:999px;font-weight:700;font-size:14px}
@@ -284,10 +285,12 @@
 </head>
 <body>
 
+<div class="banner">
+  <h1><img src="banner.webp" alt="The Bored Board" width="1600" height="508"></h1>
+</div>
 <header class="wrap">
   <div class="brand">
     <div>
-      <h1><img src="logo.webp" alt="The Bored Board" width="1000" height="646"></h1>
       <p class="tagline">Find something to do in under a minute — filter by age, setup, mess and more.</p>
     </div>
   </div>
@@ -937,6 +940,29 @@ function buildSections(){
       </div>
     </div>`;
   }).join("");
+  // Put back any search/age/sort remembered from before a refresh
+  Object.keys(SECTIONS).forEach(k=>{
+    const st = secState[k];
+    $(`[data-secq="${k}"]`).value = st.q; $(`[data-secage="${k}"]`).value = String(st.age); $(`[data-secsort="${k}"]`).value = st.sort;
+  });
+}
+/* Keep filters through a page refresh (for this browser tab) */
+const FILTER_KEY = "kwb-filters";
+function saveFilters(){
+  try{ sessionStorage.setItem(FILTER_KEY, JSON.stringify({ state, secState })); }catch(e){}
+}
+function restoreFilters(){
+  let saved; try{ saved = JSON.parse(sessionStorage.getItem(FILTER_KEY) || "null"); }catch(e){}
+  if(!saved) return;
+  const fix = (target, src) => { if(!src) return; Object.keys(target).forEach(key => {
+    const v = src[key], cur = target[key];
+    if(Array.isArray(cur)){ if(Array.isArray(v)) target[key] = v.filter(x => typeof x === "string"); }
+    else if(typeof cur === "number"){ if(Number.isFinite(v)) target[key] = Math.max(0, Math.min(AGE_STOPS.length-1, v)); }
+    else if(typeof v === "string" || v === null) target[key] = v;
+  }); };
+  fix(state, saved.state);
+  if(saved.secState) Object.keys(secState).forEach(k => fix(secState[k], saved.secState[k]));
+  $("#q").value = state.q; $("#age").value = state.age; if(state.sort) $("#sort").value = state.sort;
 }
 function countIn(list, fn){ const m = new Map(); list.forEach(a => fn(a).forEach(v => m.set(v,(m.get(v)||0)+1))); return m; }
 function sectionChips(k, list){
@@ -957,6 +983,7 @@ function sectionChips(k, list){
   });
 }
 function renderSections(){
+  saveFilters();
   if(!$("#mySections").children.length) buildSections();
   Object.entries(SECTIONS).forEach(([k,S])=>{
     const st = secState[k];
@@ -1032,6 +1059,7 @@ function render(){
 
 function clearAll(){
   Object.assign(state,{q:"",age:0,setup:[],type:[],ind:[],mess:[],where:[],tags:[],fav:[],quick:null});
+  try{ sessionStorage.removeItem(FILTER_KEY); }catch(e){}
   $("#q").value=""; $("#age").value=0; render();
 }
 window.clearAll = clearAll;
@@ -1752,6 +1780,7 @@ drawWheel();
 if(document.fonts) document.fonts.ready.then(drawWheel);
 
 initFilters();
+restoreFilters();
 render();
 /* Show/hide the "What should we do?" buttons (remembered on this device) */
 function setQuickHidden(h){
