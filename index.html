@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Bored Board</title>
+<meta name="description" content="A searchable library of kids' activities by age, setup time, type and tags.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fbf6ee; --card:#fff; --ink:#2b2a33; --muted:#6c6878; --line:#ebe3d6;
+    --accent:#e2603b; --accent-soft:#fde5dc; --teal:#1f8a8a; --teal-soft:#d9f1ef;
+    --sun:#f2b632; --sun-soft:#fdf1cf; --plum:#7a4fa3; --plum-soft:#eee4f7;
+    --leaf:#4f9a4a; --leaf-soft:#e2f2df; --radius:16px;
+    --shadow:0 1px 2px rgba(43,42,51,.06),0 4px 14px rgba(43,42,51,.06);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif;font-size:16px;line-height:1.5}
+  button{font:inherit;color:inherit;cursor:pointer}
+  a{color:var(--teal)}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+
+  /* Header */
+  header{padding:28px 0 8px}
+  .brand{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .logo{width:52px;height:52px;border-radius:14px;background:var(--accent);display:grid;place-items:center;color:#fff;font-size:28px;box-shadow:var(--shadow)}
+  h1{font-family:Fraunces,Georgia,serif;font-weight:800;font-size:clamp(28px,4.5vw,42px);margin:0;letter-spacing:-.01em}
+  .tagline{color:var(--muted);margin:2px 0 0;font-weight:600}
+  nav.tabs{display:flex;gap:6px;margin:20px 0 0;flex-wrap:wrap}
+  nav.tabs button{border:1.5px solid var(--line);background:#fff;padding:8px 14px;border-radius:999px;font-weight:700;font-size:14px}
+  nav.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+  /* Quick picks */
+  .quick{margin:22px 0 6px}
+  .quick h2{font-family:Fraunces,Georgia,serif;font-size:20px;margin:0 0 10px}
+  .quick-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+  .qp{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:12px 12px;text-align:left;display:flex;gap:10px;align-items:center;font-weight:700;font-size:14px;transition:transform .12s,border-color .12s}
+  .qp:hover{transform:translateY(-1px);border-color:#d8cbb6}
+  .qp.on{border-color:var(--accent);background:var(--accent-soft)}
+  .qp .e{font-size:22px}
+
+  /* Layout */
+  .layout{display:grid;grid-template-columns:280px 1fr;gap:22px;margin:18px 0 40px;align-items:start}
+  aside{position:sticky;top:12px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);max-height:calc(100vh - 24px);overflow:auto}
+  .fgroup{margin-bottom:16px}
+  .fgroup h3{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 8px;font-weight:800}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;font-size:13px;font-weight:700;line-height:1.3}
+  .chip:hover{border-color:#d3c4ad}
+  .chip.on{background:var(--teal);border-color:var(--teal);color:#fff}
+  .chip .n{opacity:.55;font-weight:600;margin-left:3px}
+  .age-row{display:flex;align-items:center;gap:10px}
+  .age-row input[type=range]{flex:1;accent-color:var(--accent)}
+  .age-val{min-width:72px;text-align:right;font-weight:800;color:var(--accent)}
+  .linkbtn{background:none;border:0;padding:0;color:var(--teal);font-weight:700;font-size:13px;text-decoration:underline}
+  .showfilters{display:none}
+
+  /* Toolbar */
+  .toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+  .search{flex:1;min-width:220px;position:relative}
+  .search input{width:100%;padding:12px 14px 12px 40px;border-radius:14px;border:1.5px solid var(--line);font:inherit;background:#fff;box-shadow:var(--shadow)}
+  .search input:focus{outline:none;border-color:var(--accent)}
+  .search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);opacity:.5}
+  select{font:inherit;font-weight:700;font-size:14px;padding:11px 12px;border-radius:14px;border:1.5px solid var(--line);background:#fff}
+  .btn{border:0;border-radius:14px;padding:11px 16px;font-weight:800;font-size:14px;background:var(--sun);color:#3a2b00;box-shadow:var(--shadow)}
+  .btn:hover{filter:brightness(.97)}
+  .summary{color:var(--muted);font-weight:600;font-size:14px;margin:0 0 12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .active-pill{background:var(--teal-soft);color:#13595a;border-radius:999px;padding:2px 10px;font-weight:700;font-size:13px;border:0}
+  .active-pill:after{content:" ✕";opacity:.6}
+
+  /* Cards */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;display:flex;flex-direction:column;gap:10px;text-align:left;transition:transform .12s, box-shadow .12s;position:relative}
+  .card:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(43,42,51,.06),0 10px 24px rgba(43,42,51,.09)}
+  .card-top{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+  .card h4{font-family:Fraunces,Georgia,serif;font-size:19px;line-height:1.2;margin:0}
+  .fav{background:none;border:0;font-size:20px;line-height:1;padding:2px;opacity:.35}
+  .fav.on{opacity:1}
+  .meta{display:flex;flex-wrap:wrap;gap:6px}
+  .m{font-size:12.5px;font-weight:800;border-radius:8px;padding:3px 8px;white-space:nowrap}
+  .m.age{background:var(--accent-soft);color:#9a3417}
+  .m.setup{background:var(--sun-soft);color:#7a5700}
+  .m.time{background:var(--plum-soft);color:#5a3480}
+  .m.ind{background:var(--teal-soft);color:#13595a}
+  .m.mess{background:var(--leaf-soft);color:#2f6a2b}
+  .blurb{color:var(--muted);font-size:14.5px;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .types{display:flex;flex-wrap:wrap;gap:5px;margin-top:auto}
+  .t{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 8px;font-weight:700}
+  .open{position:absolute;inset:0;border:0;background:transparent;border-radius:var(--radius)}
+  .card .fav{position:relative;z-index:2}
+  .empty{background:#fff;border:1.5px dashed var(--line);border-radius:var(--radius);padding:30px;text-align:center;color:var(--muted)}
+
+  /* Modal */
+  dialog{border:0;padding:0;border-radius:20px;max-width:760px;width:calc(100% - 24px);max-height:calc(100vh - 24px);box-shadow:0 20px 60px rgba(0,0,0,.25);color:var(--ink)}
+  dialog::backdrop{background:rgba(30,25,40,.45)}
+  .d-head{padding:22px 24px 14px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:1}
+  .d-head h2{font-family:Fraunces,Georgia,serif;margin:0 40px 10px 0;font-size:26px;line-height:1.15}
+  .close{position:absolute;right:14px;top:14px;border:0;background:var(--bg);width:36px;height:36px;border-radius:50%;font-size:18px}
+  .d-body{padding:18px 24px 26px}
+  .d-body h5{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin:18px 0 6px;font-weight:800}
+  .d-body h5:first-child{margin-top:0}
+  .d-body p{margin:0 0 8px}
+  .steps{margin:0;padding-left:0;list-style:none;display:grid;gap:8px}
+  .steps li{background:var(--bg);border-radius:12px;padding:10px 12px}
+  .steps li b{display:block;font-size:15px}
+  .note{background:var(--sun-soft);border-radius:12px;padding:12px 14px}
+  .d-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+  .d-actions a,.d-actions button{font-weight:800;font-size:14px;border-radius:12px;padding:9px 14px;border:1.5px solid var(--line);background:#fff;text-decoration:none;color:var(--ink)}
+
+  /* Extras */
+  .panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 22px;margin:18px 0}
+  .panel h2{font-family:Fraunces,Georgia,serif;margin:0 0 4px}
+  .panel .sub{color:var(--muted);margin:0 0 14px}
+  .places{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:8px;list-style:none;padding:0;margin:0}
+  .places li{background:var(--bg);border-radius:12px;padding:10px 12px;font-weight:700}
+  .timeline{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+  .timeline li{display:grid;grid-template-columns:120px 1fr;gap:12px;background:var(--bg);border-radius:12px;padding:10px 12px}
+  .timeline b{color:var(--accent)}
+  .addlink{margin-left:auto;border:0;background:var(--accent);color:#fff;padding:8px 14px;border-radius:999px;font-weight:800;font-size:14px;text-decoration:none;align-self:center}
+  .addlink:hover{filter:brightness(.95)}
+  .wheel-panel{text-align:center}
+  .wheel-wrap{position:relative;width:min(440px,100%);margin:10px auto 4px;aspect-ratio:1}
+  #wheel{width:100%;height:100%;display:block;filter:drop-shadow(0 6px 16px rgba(43,42,51,.15))}
+  .pointer{position:absolute;top:-6px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:18px solid transparent;border-right:18px solid transparent;border-top:34px solid var(--ink);z-index:2;filter:drop-shadow(0 2px 2px rgba(0,0,0,.2))}
+  .hub{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:23%;aspect-ratio:1;border-radius:50%;border:5px solid #fff;background:var(--ink);color:#fff;font-weight:800;font-size:clamp(14px,3.6vw,18px);letter-spacing:.06em;box-shadow:0 4px 12px rgba(0,0,0,.25);transition:transform .12s}
+  .hub:hover:not(:disabled){transform:translate(-50%,-50%) scale(1.05)}
+  .hub:disabled{cursor:default;opacity:.85}
+  .result{margin:14px auto 4px;font-size:18px;font-weight:700;min-height:56px;color:var(--muted)}
+  .result.win{color:var(--ink);font-family:Fraunces,Georgia,serif;font-size:clamp(20px,3.4vw,26px);animation:pop .4s ease}
+  @keyframes pop{0%{transform:scale(.85);opacity:0}100%{transform:scale(1);opacity:1}}
+  .places li.picked{background:var(--accent-soft);outline:2px solid var(--accent)}
+  footer{color:var(--muted);text-align:center;font-size:13px;padding:10px 0 40px}
+  [hidden]{display:none!important}
+
+  @media (max-width:860px){
+    .layout{grid-template-columns:1fr}
+    aside{position:static;max-height:none;display:none}
+    aside.open-mobile{display:block}
+    .showfilters{display:inline-block}
+  }
+  @media print{ header nav, .quick, aside, .toolbar{display:none} }
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">🪁</div>
+    <div>
+      <h1>The Bored Board</h1>
+      <p class="tagline">Find something to do in under a minute — filter by age, setup, mess and more.</p>
+    </div>
+  </div>
+  <nav class="tabs" aria-label="Sections">
+    <button data-view="activities" class="on">🎲 Activities</button>
+    <button data-view="favorites">⭐ Favorites <span id="favCount"></span></button>
+    <button data-view="places">📍 Cheap Places to Go</button>
+    <button data-view="skills">✏️ Skills by Age</button>
+    <a id="addLink" class="addlink" target="_blank" rel="noopener" hidden>＋ Add an idea</a>
+  </nav>
+</header>
+
+<main class="wrap">
+
+<!-- ===================== ACTIVITIES VIEW ===================== -->
+<section id="view-activities">
+  <div class="quick">
+    <h2>What should we do?</h2>
+    <div class="quick-grid" id="quickPicks"></div>
+  </div>
+
+  <div class="layout">
+    <aside id="filters" aria-label="Filters">
+      <div class="fgroup">
+        <h3>Child's age</h3>
+        <div class="age-row">
+          <input type="range" id="age" min="0" max="12" step="1" value="0" aria-label="Child's age">
+          <span class="age-val" id="ageVal">Any age</span>
+        </div>
+      </div>
+      <div class="fgroup"><h3>Setup</h3><div class="chips" id="f-setup"></div></div>
+      <div class="fgroup"><h3>Activity type</h3><div class="chips" id="f-type"></div></div>
+      <div class="fgroup"><h3>How much help?</h3><div class="chips" id="f-ind"></div></div>
+      <div class="fgroup"><h3>Mess level</h3><div class="chips" id="f-mess"></div></div>
+      <div class="fgroup"><h3>Where</h3><div class="chips" id="f-where"></div></div>
+      <div class="fgroup"><h3>Tags</h3><div class="chips" id="f-tags"></div></div>
+      <button class="linkbtn" id="clearAll">Clear all filters</button>
+    </aside>
+
+    <div>
+      <div class="toolbar">
+        <label class="search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="q" type="search" placeholder="Search: snow, sight words, car, scissors…" autocomplete="off">
+        </label>
+        <select id="sort" aria-label="Sort">
+          <option value="setup">Quickest setup</option>
+          <option value="age">Youngest first</option>
+          <option value="az">A → Z</option>
+        </select>
+        <button class="btn" id="surprise">🎲 Surprise me</button>
+        <button class="btn showfilters" id="toggleFilters" style="background:#fff;color:var(--ink)">⚙️ Filters</button>
+      </div>
+      <div class="summary" id="summary"></div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FAVORITES VIEW ===================== -->
+<section id="view-favorites" hidden>
+  <div class="panel" style="margin-bottom:14px">
+    <h2>⭐ Favorites</h2>
+    <p class="sub" style="margin:0">Tap the star on any activity to save it here. Favorites are saved in this browser.</p>
+  </div>
+  <div class="grid" id="favGrid"></div>
+</section>
+
+<!-- ===================== PLACES VIEW ===================== -->
+<section id="view-places" hidden>
+  <div class="panel wheel-panel">
+    <h2>📍 Where should we go?</h2>
+    <p class="sub">Free or almost-free outings when you need to get out of the house. Spin the wheel and let it decide!</p>
+    <div class="wheel-wrap">
+      <div class="pointer" aria-hidden="true"></div>
+      <canvas id="wheel" width="560" height="560" aria-label="Spinning wheel of places"></canvas>
+      <button class="hub" id="spin" aria-label="Spin the wheel">SPIN</button>
+    </div>
+    <div class="result" id="placeResult" aria-live="polite">Tap <b>SPIN</b> to pick a place</div>
+  </div>
+  <div class="panel">
+    <h2>All the places</h2>
+    <p class="sub">Browse the full list.</p>
+    <ul class="places" id="placesList"></ul>
+  </div>
+</section>
+
+<!-- ===================== SKILLS VIEW ===================== -->
+<section id="view-skills" hidden>
+  <div class="panel">
+    <h2>✏️ Stages of early writing skills</h2>
+    <p class="sub">Roughly what pre-writing looks like at each age. <a id="skillsLink" target="_blank" rel="noopener">Source</a></p>
+    <ul class="timeline" id="skillsList"></ul>
+  </div>
+</section>
+
+</main>
+
+<dialog id="detail" aria-labelledby="dTitle"></dialog>
+
+<footer>Made with love for our kids · <a href="https://docs.google.com/forms/d/e/1FAIpQLSdeNFBeKYxkfCtZwviZ84K7Qw5NY0kV1DeVHZBqq3wlUNhm-w/viewform" target="_blank" rel="noopener">Add an activity or place</a></footer>
+
+<script>
+/* =====================================================================
+   HOW TO ADD AN ACTIVITY
+   Copy one { ... } block below, paste it at the end of the list, and edit.
+   - ageMin / ageMax: numbers (use 12 for "and up")
+   - setup: "No Prep" | "Quick Setup" | "Bigger Setup"
+   - setupMin: setup minutes as a number (used for sorting)
+   - independence: "Adult-led" | "Some help" | "Independent"
+   - mess: "No Mess" | "Low Mess" | "Messy"
+   - types: main categories (Fine Motor, Gross Motor, Educational, Sensory,
+            Language & Reading, Science, Pretend Play, Quiet)
+   - where: any of "Indoor", "Outdoor", "On the Go"
+   - steps: plain strings, or ["Heading", "text"] pairs
+   - **bold** and *italic* work inside text
+   ===================================================================== */
+/* =====================================================================
+   GOOGLE SHEET CONNECTION
+   The site loads activities and places from this Google Sheet.
+   Leave SHEET_ID empty to use only the backup list below.
+   ===================================================================== */
+const SHEET_ID = "1pXj8_WMcgu9WGZQ7bkc0usU2Df_34OBEScauW31RGmo";
+const FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdeNFBeKYxkfCtZwviZ84K7Qw5NY0kV1DeVHZBqq3wlUNhm-w/viewform";
+
+/* Backup copy of the activities, used only if the sheet can't be reached. */
+let ACTIVITIES = [
+  {
+    id:"cup-catch", title:"Cup Catch", emoji:"🥤",
+    ageMin:2, ageMax:6, setup:"No Prep", setupMin:2, setupText:"1–2 min", time:"5–15 min",
+    independence:"Adult-led", indText:"Needs an adult or older sibling to roll the balls and call colors",
+    mess:"Low Mess", types:["Fine Motor","Educational"], where:["Indoor"],
+    tags:["Fine Motor","Colors","Hand-Eye Coordination","Concentration"],
+    blurb:"Roll colorful balls across the table and have them trap only the color you call under a clear cup.",
+    need:"Colorful ball pit balls, a clear plastic cup, a table.",
+    steps:[
+      "Sit across the table from your child.",
+      "Roll a few balls toward them and call out one color.",
+      "They catch only that ball by trapping it under the upside-down cup, then lift the cup and set the ball aside.",
+      "Keep going until they've caught them all.",
+      "For younger toddlers, start with the balls sitting still, then try one slow roll at a time."
+    ],
+    harder:"Roll more balls at once, or roll them faster. Call out two colors in a row (“Catch red, then blue!”). Have them use their non-dominant hand. Use a smaller cup, or swap the balls for marbles or pom-poms (older kids only). Let your child be the roller and caller while you catch.",
+    notes:"It builds hand-eye coordination, visual tracking, motor planning, spatial awareness, fine motor control, concentration, and color recognition. A clear cup helps because kids can see the ball they caught. If the balls keep flying off the table, put a towel or pillows around the edges, or play on the floor. Ball pit balls are a choking-safe size for toddlers, but don't swap in smaller items for the under-3 crowd.",
+    source:"https://www.instagram.com/reel/Df7OnYSR_ZU/"
+  },
+  {
+    id:"brain-games", title:"Brain Games on the Go", emoji:"🧠",
+    ageMin:4, ageMax:10, setup:"No Prep", setupMin:0, setupText:"0 min", time:"2–20 min",
+    independence:"Adult-led", indText:"Needs an adult or sibling",
+    mess:"No Mess", types:["Educational","Language & Reading","Quiet"], where:["On the Go","Indoor"],
+    tags:["Car","Waiting","Restaurant","Dinner Table","Self-Control","Memory","Language","All Ages"],
+    blurb:"Six no-supply word and thinking games for car rides, waiting rooms and the dinner table.",
+    need:"Nothing!",
+    steps:[
+      ["Edible or Not?","Say a word. If you can eat it, your child claps. If not, they stay quiet. (Apple = clap, Boot = quiet.) *Builds: pausing before reacting.*"],
+      ["Three in Five","“Name three red fruits!” Count to five while they answer. *Builds: quick thinking and vocabulary.*"],
+      ["The Suitcase Game","“I'm packing a ball.” The next person repeats the list and adds one: “A ball and a bunny.” Forget one and you're out. *Builds: memory.*"],
+      ["Wrong Answers Only","Ask an easy question, and they have to give a wrong answer. (“What color is the sky?” “Green!”) *Builds: self-control.*"],
+      ["No Yes or No","Ask quick questions. They can't say “yes” or “no.” (“Do you like ice cream?” “Absolutely!”) *Builds: thinking before speaking.*"],
+      ["Take-Turns Story","Each person adds one sentence to a silly story. *Builds: imagination and storytelling.*"]
+    ],
+    harder:"**Edible or Not:** speed up, or switch the rule (clap for animals instead). **Three in Five:** use trickier categories (“three things that are cold”) or count to three. **Suitcase:** go in ABC order (apple, ball, cat…). **Wrong Answers / No Yes or No:** ask faster, or ask questions that make “yes” really tempting. **Story:** add a rule, like every sentence has to include a color.",
+    easier:"Give younger kids more time, or let them name just one or two things. In the Suitcase Game, stop at 3–4 items.",
+    notes:"These games build impulse control, memory, quick thinking, and language — the “executive function” skills kids use to pay attention, follow rules, and plan. Take turns being the one asking. Kids love catching grown-ups saying “yes” by accident. The quick ones (Edible or Not, Three in Five) work for short waits; Suitcase and Story are good for long car rides.",
+    source:"https://www.instagram.com/reel/Df8fW33AslL/"
+  },
+  {
+    id:"grass-haircut", title:"Give the Grass a Haircut", emoji:"✂️",
+    ageMin:3, ageMax:8, setup:"No Prep", setupMin:1, setupText:"1 min", time:"10–20 min",
+    independence:"Some help", indText:"Close supervision for younger kids, independent for 6+",
+    mess:"Low Mess", types:["Fine Motor","Pretend Play","Quiet"], where:["Outdoor"],
+    tags:["Fine Motor","Pretend Play","Calm-Down","Scissor Skills"],
+    blurb:"Your child is the barber and the lawn is the customer — snip, comb and tidy a patch of grass.",
+    need:"Kid-safe scissors (blunt tip), a patch of lawn. Optional: a small bowl or bag to collect the clippings, and a toy comb.",
+    steps:[
+      "Pick a small “customer” patch of grass, and mark it with a hula hoop or sticks if you want.",
+      "Tell your child the grass needs a haircut and they're the barber.",
+      "Show them how to hold a few blades together and snip.",
+      "Let them trim, “comb,” and tidy the patch however they like, and collect the clippings in a bowl if they want.",
+      "Or just let them go at the whole lawn until they get bored."
+    ],
+    harder:"Give a specific “style” request: “Just a trim on the sides,” “Short on top,” or “Cut it all to one finger tall.” Have them cut a shape or letter into the grass. Use a ruler and have them measure and cut to an exact height. Have them sort the clippings by length or make a picture with them.",
+    notes:"Practice scissor safety rules first: cut away from your body, walk with scissors pointing down, and only cut the grass. Use old or cheap scissors, because grass dulls blades. This works well while you garden or do yard work, and doubles as a calm-down activity since snipping is repetitive and soothing. Best on dry grass. Some kids get itchy skin from grass, so a blanket to kneel on helps.",
+    source:"Instagram"
+  },
+  {
+    id:"floating-tball", title:"Floating Ball T-Ball", emoji:"⚾",
+    ageMin:3, ageMax:8, setup:"No Prep", setupMin:2, setupText:"2 min", time:"5–15 min",
+    independence:"Adult-led", indText:"Adult runs the hair dryer the whole time",
+    mess:"Low Mess", types:["Gross Motor","Science"], where:["Indoor"],
+    tags:["Active","Hand-Eye Coordination","Gross Motor","Rainy Day","Science"],
+    blurb:"Float a ball on a hair dryer's airstream and let them knock it out of the park.",
+    need:"A hair dryer, ball pit balls (or ping pong balls), and a soft bat — a pool noodle, paper towel tube, rolled-up newspaper, or plastic toy bat all work.",
+    steps:[
+      "Turn the hair dryer to the cool setting and point it straight up.",
+      "Set a ball in the airstream so it floats a few inches above the nozzle.",
+      "Hold the dryer at your child's chest or waist height.",
+      "Your child swings and tries to knock the floating ball away.",
+      "Grab the ball, float it again, and repeat."
+    ],
+    harder:"Slowly move the dryer side to side or up and down so the ball becomes a moving target. Use a thinner bat, like a wooden spoon or a ruler. Aim for a target, like a laundry basket or a spot on the wall. Switch to a ping pong ball, which is smaller and bobs around more. Have them call out the ball's color or count their hits as they go.",
+    notes:"It builds hand-eye coordination, visual tracking, timing, and gross motor skills. Use the cool setting so nobody gets burned and the dryer doesn't overheat. Keep the cord out of the swing path and tripping zone, and stand to the side so the bat can't hit your hand. Clear breakables from the area. Older kids get a mini science lesson: fast-moving air holds the ball in place (the Bernoulli principle). Let them try floating the ball themselves, too.",
+    source:"https://www.facebook.com/share/r/1A8e6hk1Bj/"
+  },
+  {
+    id:"k-moves", title:"Ready for Kindergarten Moves", emoji:"🤸",
+    ageMin:3, ageMax:6, setup:"No Prep", setupMin:0, setupText:"0 min", time:"10–15 min",
+    independence:"Adult-led", indText:"Copy an adult",
+    mess:"No Mess", types:["Gross Motor","Fine Motor"], where:["Indoor","Outdoor"],
+    tags:["Active","Crossing Midline","Coordination","Kindergarten Readiness","Brain Break","Rainy Day"],
+    blurb:"13 copy-me moves that build coordination, crossing the midline and body awareness.",
+    need:"Open space.",
+    steps:[
+      "Do each move together for about 30 seconds, or 5–10 reps.",
+      ["Windmills","Feet wide. Touch your hand to the opposite toe, then switch sides. Look up, then down."],
+      ["Knee Knockers","Hands on your head. Lift a knee and bring the opposite elbow down to touch it. Switch sides."],
+      ["Cross Country Skis","Swing your opposite arm and leg forward at the same time, like skiing."],
+      ["Duck Walk","Toes point out. Arms stay still at your sides."],
+      ["Pigeon Walk","Toes point in. Arms stay still at your sides."],
+      ["Skipping","Step-hop, step-hop, switching feet."],
+      ["Galloping","Gallop with one foot in front, then switch so the other foot leads."],
+      ["Finger Touches","Touch your thumb to each finger in order, then go back. Do it with both hands."],
+      ["Push and Pull","Push hard against a wall, then clasp hands and play tug-of-war with your hands."],
+      ["Tongue Clicks","Click your tongue like a horse trotting."],
+      ["Tongue in Cheek","Push your tongue into one cheek, then the other."],
+      ["Cheek Puffs","Puff up your cheeks, then move the air from one side to the other."],
+      ["Infinity Loops","Trace a sideways 8 in the air and follow your finger with your eyes. Do it with each hand, then both together, going both directions."]
+    ],
+    harder:"Go faster, or move to music. Call the moves in a random order. Have your child lead and call out the moves. Do the infinity loops without moving your head, only your eyes.",
+    notes:"It builds crossing the midline, coordination, balance, body awareness, hand strength, and mouth muscle control (which helps with speech and eating). Kids don't need to do every move every time — pick 4–5 for a quick brain break. Notice any move your child finds really hard and give it extra practice.",
+    source:"https://www.instagram.com/reel/DgOyp6VxS7O/"
+  },
+  {
+    id:"sound-spy", title:"Sound Spy (I Spy for Phonemic Awareness)", emoji:"👂",
+    ageMin:4, ageMax:5, setup:"No Prep", setupMin:0, setupText:"0 min", time:"5–15 min",
+    independence:"Adult-led", indText:"Played with an adult or older sibling",
+    mess:"No Mess", types:["Educational","Language & Reading","Quiet"], where:["On the Go","Indoor"],
+    tags:["Car","Waiting","Dinner Table","Phonemic Awareness","Kindergarten Readiness","Pre-Reading"],
+    blurb:"“I spy” with sounds instead of colors — rhyming, first sounds and blending.",
+    need:"Nothing!",
+    steps:[
+      "Pick an object you can both see and say, “I spy with my little eye…” Then use one of these versions:",
+      ["Rhyming","“…something that rhymes with hat.” If they guess, stretch out the ending sounds together to check. If they say *car*: “Ooh, let's check! Hat — at, at. Car — ar, ar. Do those have the same sounds at the end? Nope! They don't rhyme.” If they say *cat*: “Yes! That rhymes! Hat — at, at. Cat — at, at.”"],
+      ["First Sound","“…something that starts with the sound /c/.” Use the letter's sound, not its name. They look for things like a car, cup, or comb."],
+      ["Blending","“…a c-a-t. What do I see?” Say each sound slowly, and they put the sounds together to say “Cat!”"]
+    ],
+    harder:"**Rhyming:** when they find a correct rhyme, say “Yes, that rhymes, but it's not the one I'm thinking of,” so they keep looking. **First Sound:** use the ending sound instead (“…something that ends with /t/”). **Blending:** use longer words (l-a-m-p, s-o-ck). Let your child be the spy and give the clues.",
+    easier:"**Blending:** break the word into two parts instead of three (c-at instead of c-a-t). **First Sound:** choose sounds that are easy to hear and hold, like /m/, /s/, or /f/.",
+    notes:"Phonemic awareness is the ability to hear and play with the sounds in words, and it's one of the strongest building blocks for learning to read. Focus on the sounds, not the spelling — *car* and *kite* both start with /k/, even though they start with different letters. Keep it light and stop while it's still fun.",
+    source:"https://www.instagram.com/reel/DgBU7r4hHdk/"
+  },
+  {
+    id:"sensory-snow", title:"Sensory Snow", emoji:"⛄",
+    ageMin:2, ageMax:8, setup:"Quick Setup", setupMin:5, setupText:"5 min", time:"15–20 min",
+    independence:"Independent", indText:"Supervise closely for 3 and under, otherwise mostly independent",
+    mess:"Messy", types:["Sensory","Pretend Play","Fine Motor"], where:["Indoor","Outdoor"],
+    tags:["Winter","Make Together","Rainy Day","Creative"],
+    blurb:"Two-ingredient fluffy, moldable “snow” for building snowmen, plowing roads and digging out toys.",
+    need:"2 cups shaving cream (plain white foam, not gel), 2 cups baking soda, a large bin, tray, or baking sheet.",
+    steps:[
+      "Mix the shaving cream and baking soda with your hands until it feels like fluffy, moldable snow. Then let your child play. Ideas using things you already have:",
+      ["Build a snowman","Use buttons, beans, or bits of paper for the face."],
+      ["Snow construction site","Push toy cars and trucks through the snow, plow roads, and make piles."],
+      ["Arctic rescue","Hide small toys or animals in the snow and have them dig them out."],
+      ["Snow bakery","Scoop it with cups and measuring spoons, and press it into muffin tins or cookie cutters."],
+      ["Footprints","Press toy animals' feet or blocks into it to make tracks and shapes."],
+      ["Snowball count","Make snowballs and count them, or line them up from smallest to biggest."]
+    ],
+    harder:"Give them instructions to follow (“Build a snowman with 3 balls and 2 buttons”). Have them practice writing letters or numbers in a flattened layer of snow. Make a volcano: add a little vinegar at the end and watch it fizz — this doubles as the cleanup trick. Let them measure and mix the snow themselves.",
+    notes:"It builds sensory exploration, fine motor skills, creativity, and pretend play. Chill the baking soda in the fridge first and the snow feels cold. Shaving cream stings if it gets in the eyes, so remind kids to keep their hands away from their faces, and watch little ones who put things in their mouths. Wash hands when you're done. Put a towel or a cheap shower curtain under the bin for easy cleanup. Add more baking soda if it's too sticky, or more shaving cream if it's crumbly.",
+    source:"https://www.instagram.com/reel/Dfq3S9pRn1z/"
+  },
+  {
+    id:"sight-word-lights", title:"Sight Word String Lights", emoji:"🎄",
+    ageMin:4, ageMax:6, setup:"Quick Setup", setupMin:10, setupText:"5–10 min", time:"10–15 min",
+    independence:"Independent", indText:"Mostly independent once the code is explained",
+    mess:"Low Mess", types:["Educational","Language & Reading","Fine Motor","Quiet"], where:["Indoor"],
+    tags:["Sight Words","Reading","Kindergarten Readiness","Christmas","Holiday","Colors"],
+    blurb:"Read each word on a strand of paper Christmas lights and dot the bulb with its color code.",
+    need:"Paper, a black marker, and dot markers (or crayons, markers, or see-through stickers).",
+    steps:[
+      "At the top of the paper, write “Read the word and dot by code,” then list each sight word with a color next to it (for example: *and* = yellow, *you* = green, *are* = blue, *she* = red).",
+      "Draw a long curly line across the page like a strand of Christmas lights, with small light-bulb caps along it.",
+      "Write one of the sight words below each cap, mixing them up.",
+      "Your child reads each word, checks the code, and dots the bulb with the matching color.",
+      ["Sight word ideas (pick 3–6 per page)","**Starter:** a, I, the, and, is, it, in, to, at, see · **People:** he, she, we, me, you, my, they · **Action:** go, can, run, look, play, said, like, come, make, help · **Describing:** big, little, red, blue, up, down, here, there · **Next level:** are, was, have, for, with, this, what, where, said, all · **Christmas “challenge words”:** red, green, Santa, snow, tree, gift, star, elf"]
+    ],
+    harder:"Use more words and colors on one page. Use similar-looking words (*was/saw*, *on/no*, *the/she*). Have them say a sentence using each word after they dot it. Have them write the word below the bulb after dotting it.",
+    easier:"Use only 2–3 words. Write each word on the code in its matching color.",
+    notes:"It builds sight word recognition, reading, color matching, and fine motor skills. Match the words to what your child is learning at school, or the list their teacher sends home. Dot markers can bleed through thin paper, so put a scrap sheet underneath. Make it year-round by changing the theme: balloons on a string for birthdays, eggs for Easter, or pumpkins on a vine for fall.",
+    source:"https://www.instagram.com/reel/Dgcr39VRDq0/"
+  },
+  {
+    id:"tape-trapeze", title:"Tape Trapeze", emoji:"🎪",
+    ageMin:3, ageMax:7, setup:"Quick Setup", setupMin:2, setupText:"2 min", time:"5–15 min",
+    independence:"Independent", indText:"Independent once they know the moves",
+    mess:"No Mess", types:["Gross Motor"], where:["Indoor","Outdoor"],
+    tags:["Active","Balance","Coordination","Crossing Midline","Brain Break","Rainy Day","Reusable"],
+    blurb:"One line of painter's tape becomes a circus tightrope with four balance “tricks.”",
+    need:"Painter's tape (it won't damage floors) and a long stretch of floor.",
+    steps:[
+      "Put down a long straight line of painter's tape. Your child does each “trick” down the line and back:",
+      ["Tightrope Walk","Walk heel-to-toe on the line like a circus tightrope walker."],
+      ["Criss-Cross Walk","Walk back, crossing each foot over the line so your legs make an X with every step."],
+      ["Zigzag Jumps","With feet together, jump side to side over the line, moving forward to the end."],
+      ["Crab Slide","Slide sideways along the tape without lifting your feet, arms out for balance. Then slide back so the other leg leads, with hands up like crab claws."]
+    ],
+    harder:"Go backward on the tightrope walk. Balance a beanbag or stuffed animal on their head. Hold a one-foot balance for 5 seconds at the end of each trick. Make the line curvy or zigzag instead of straight. Call out the tricks in a random order.",
+    notes:"It builds balance, coordination, crossing the midline, body awareness, and leg strength. Socks can slide on wood floors, so go barefoot or wear grippy socks. For younger kids, hold their hand at first or use two parallel lines to make a wider “bridge.” Painter's tape peels off cleanly, so you can leave the line down for a few days to repeat it.",
+    source:"https://www.instagram.com/reel/DgdGFJDSrvQ/"
+  },
+  {
+    id:"water-slime", title:"Water Slime Rescue", emoji:"🐠",
+    ageMin:3, ageMax:8, setup:"Quick Setup", setupMin:10, setupText:"10 min", time:"15–30 min",
+    independence:"Independent", indText:"Supervise closely at 3–4, otherwise mostly independent",
+    mess:"Messy", types:["Sensory","Science","Pretend Play","Fine Motor"], where:["Indoor","Outdoor"],
+    tags:["Animals","Make Together","Ocean"],
+    blurb:"Make a bin of stretchy colored water slime and rescue sea shells and sea animals from it.",
+    need:"3 cups warm water, food coloring, 1½ tsp guar gum, 1½ tsp baking soda, 1 tbsp saline solution, a strainer, a large bin or bowl, sea shells or toy water animals.",
+    steps:[
+      "Mix food coloring into 3 cups of warm water.",
+      "Add 1½ tsp guar gum and mix quickly. Strain out any lumps.",
+      "Mix in 1½ tsp baking soda.",
+      "Add 1 tbsp saline solution and mix until it's as thick as you want.",
+      "Drop in the shells or animals, then let your child reach in and rescue them."
+    ],
+    harder:"Have them use tongs, a scoop, or a slotted spoon instead of their hands. Call out which animal to rescue next, by color or name. Have them sort the rescued items into groups (shells vs. animals, or by color). Let your child measure, pour, and mix the slime themselves. Talk about the science: the saline makes the slime thicken and stretch.",
+    notes:"It builds sensory exploration, fine motor skills, and pretend play, and kids practice measuring when they help make it. Saline solution contains boric acid or sodium borate, so watch little ones who put things in their mouths, and have everyone wash hands afterward. Skip tiny shells if you're worried about choking. Food coloring can stain hands and clothes, so use a smock, set a towel under the bin, or play outside. Store the slime in a sealed container for a few days, and toss it if it smells or gets moldy.",
+    source:"https://www.instagram.com/reel/DfHwLWYK_Rb/"
+  },
+  {
+    id:"bead-board", title:"Color Match Bead Board", emoji:"🟣",
+    ageMin:2.5, ageMax:5, setup:"Bigger Setup", setupMin:15, setupText:"10–15 min + glue drying (reusable)", time:"10–20 min",
+    independence:"Independent", indText:"Mostly independent once they get it",
+    mess:"Low Mess", types:["Fine Motor","Educational","Quiet"], where:["Indoor"],
+    tags:["Reusable","Colors","Matching","Problem Solving","Pre-Writing","Kindergarten Readiness"],
+    blurb:"Thread matching pipe cleaners through beads glued to cardboard — make once, grab anytime.",
+    need:"Large-hole beads, pipe cleaners in the same colors as the beads, cardboard, strong glue (hot glue or tacky glue).",
+    steps:[
+      "Glue the beads in a straight line on the cardboard, with the holes facing sideways so a pipe cleaner can slide through. Use a color pattern or random colors.",
+      "Let the glue dry completely.",
+      "Give your child the pipe cleaners. They match each pipe cleaner to a bead of the same color and thread it through the hole.",
+      "Pull the pipe cleaners out and play again."
+    ],
+    harder:"Use smaller beads or thinner pipe cleaners. Glue the beads in more than one row, or in a zigzag or curve. Call out the order of colors to thread (“red, then blue, then yellow”). Have them say the color pattern out loud, then figure out what comes next. Have them thread one pipe cleaner through several beads of the same color.",
+    notes:"It builds fine motor skills, color matching, problem solving, and hand-eye coordination. Threading strengthens the small hand muscles and pincer grasp kids need before holding a pencil. Fold over the sharp ends of the pipe cleaners. Check that every bead is glued down tight, since loose beads are a choking hazard for little ones. Store the board and pipe cleaners in a zip bag so it's ready to grab anytime.",
+    source:"https://www.instagram.com/reel/DgOrxPwxa_U/"
+  }
+];
+
+let PLACES = [
+  ["Hardware store","The hardware store"],
+  ["Garden center","A local garden center or greenhouse"],
+  ["Pet store","The pet store (basically a free zoo)"],
+  ["Watch airplanes","Somewhere to watch airplanes take off and land"],
+  ["Construction site","That construction site down the road"],
+  ["Nature center","A nature center"],
+  ["New library","A library you've never been to"],
+  ["Sporting event","A local high school or community sporting event"],
+  ["Walking trail","A walking trail or boardwalk"],
+  ["Watch boats","Somewhere to watch boats come and go"],
+  ["Farmers market","A farmers market"],
+  ["College campus","A college campus to walk around"],
+  ["Fire station","A fire station open house"],
+  ["Local museum","A small local museum or historical site"],
+  ["The mall","The mall, with absolutely no intention of buying anything"],
+  ["Throw rocks","A lake or pond to throw rocks in"]
+];
+
+const SKILLS = {
+  source:"https://www.instagram.com/reel/DgN3BZeScBT/",
+  stages:[
+    ["12–18 months","Scribbling → controlled scribbling inside a box"],
+    ["2–3 years","Connecting dots in different directions"],
+    ["3–4 years","Drawing straight lines"],
+    ["4–5 years","Copying and completing patterns (squiggly lines)"],
+    ["Next","Writing letters"]
+  ]
+};
+
+/* Quick picks: one-tap combos of filters */
+const QUICK = [
+  {id:"now", e:"⚡", label:"Right now, no prep", f:{setup:["No Prep"]}},
+  {id:"car", e:"🚗", label:"Car / waiting in line", f:{where:["On the Go"]}},
+  {id:"energy", e:"🏃", label:"Burn some energy", f:{type:["Gross Motor"]}},
+  {id:"quiet", e:"🤫", label:"Quiet & calm", f:{type:["Quiet"]}},
+  {id:"learn", e:"🧠", label:"Something educational", f:{type:["Educational"]}},
+  {id:"solo", e:"🙋", label:"They can do it alone", f:{ind:["Independent"]}},
+  {id:"clean", e:"🧼", label:"No mess, please", f:{mess:["No Mess"]}},
+  {id:"rain", e:"🌧️", label:"Rainy day", f:{tags:["Rainy Day"]}},
+  {id:"outside", e:"🌳", label:"Get outside", f:{where:["Outdoor"]}},
+  {id:"kinder", e:"🎒", label:"Kindergarten prep", f:{tags:["Kindergarten Readiness"]}}
+];
+
+/* ------------------------- App ------------------------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const md = s => esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/\*(.+?)\*/g,"<i>$1</i>");
+const plain = s => String(s).replace(/\*+/g,"");
+
+const store = {
+  get(k,d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
+  set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+let favs = new Set(store.get("kwb-favs", []));
+
+const state = { q:"", age:0, setup:[], type:[], ind:[], mess:[], where:[], tags:[], fav:[], sort:"setup", quick:null };
+
+const ORDER = {
+  setup:["No Prep","Quick Setup","Bigger Setup"],
+  ind:["Adult-led","Some help","Independent"],
+  mess:["No Mess","Low Mess","Messy"],
+  where:["Indoor","Outdoor","On the Go"]
+};
+const LABEL = { "Quick Setup":"Quick Setup (5–10 min)", "Bigger Setup":"Bigger Setup (10+ min)", "No Prep":"No Prep" };
+const ageLabel = a => a.ageMax >= 12 ? `Ages ${a.ageMin}+` : `Ages ${a.ageMin}–${a.ageMax}`;
+const SKIP_TAGS = new Set(); // tags that duplicate other filters get hidden below
+
+function uniq(list){ return [...new Set(list)]; }
+function countBy(fn){ const m = new Map(); ACTIVITIES.forEach(a => fn(a).forEach(v => m.set(v,(m.get(v)||0)+1))); return m; }
+
+function buildChips(el, key, values, counts){
+  el.innerHTML = values.map(v => `<button class="chip" data-k="${key}" data-v="${esc(v)}">${esc(LABEL[v]||v)}<span class="n">${counts.get(v)||0}</span></button>`).join("");
+}
+
+function initFilters(){
+  buildChips($("#f-setup"),"setup",ORDER.setup,countBy(a=>[a.setup]));
+  const types = countBy(a=>a.types);
+  buildChips($("#f-type"),"type",[...types.keys()].sort((a,b)=>types.get(b)-types.get(a)),types);
+  buildChips($("#f-ind"),"ind",ORDER.ind,countBy(a=>[a.independence]));
+  buildChips($("#f-mess"),"mess",ORDER.mess,countBy(a=>[a.mess]));
+  buildChips($("#f-where"),"where",ORDER.where,countBy(a=>a.where));
+  // tags, minus ones already covered by other filters
+  const covered = new Set([...types.keys(),"Active","Fine Motor","Gross Motor","Pretend Play","Science","Quiet","Educational"].map(s=>s.toLowerCase()));
+  const tags = countBy(a=>a.tags.filter(t=>!covered.has(t.toLowerCase())));
+  buildChips($("#f-tags"),"tags",[...tags.keys()].sort((a,b)=>tags.get(b)-tags.get(a)||a.localeCompare(b)),tags);
+
+  $("#quickPicks").innerHTML = QUICK.map(q=>`<button class="qp" data-q="${q.id}"><span class="e">${q.e}</span>${esc(q.label)}</button>`).join("");
+}
+
+function matches(a){
+  if(state.age && (state.age < Math.floor(a.ageMin) || state.age > a.ageMax)) return false;
+  if(state.setup.length && !state.setup.includes(a.setup)) return false;
+  if(state.ind.length && !state.ind.includes(a.independence)) return false;
+  if(state.mess.length && !state.mess.includes(a.mess)) return false;
+  if(state.type.length && !state.type.every(t=>a.types.includes(t))) return false;
+  if(state.where.length && !state.where.some(w=>a.where.includes(w))) return false;
+  if(state.tags.length && !state.tags.every(t=>a.tags.includes(t))) return false;
+  if(state.fav.length && !favs.has(a.id)) return false;
+  if(state.q){
+    const hay = plain([a.title,a.blurb,a.need,a.harder,a.easier||"",a.notes,a.types.join(" "),a.tags.join(" "),a.where.join(" "),a.setup,a.independence,a.mess,
+      a.steps.map(s=>Array.isArray(s)?s.join(" "):s).join(" ")].join(" ")).toLowerCase();
+    if(!state.q.toLowerCase().split(/\s+/).filter(Boolean).every(w=>hay.includes(w))) return false;
+  }
+  return true;
+}
+
+function sorted(list){
+  const by = {
+    setup:(a,b)=>a.setupMin-b.setupMin||a.title.localeCompare(b.title),
+    age:(a,b)=>a.ageMin-b.ageMin||a.ageMax-b.ageMax,
+    az:(a,b)=>a.title.localeCompare(b.title)
+  }[state.sort];
+  return [...list].sort(by);
+}
+
+function cardHTML(a){
+  return `<article class="card">
+    <div class="card-top">
+      <h4>${a.emoji||""} ${esc(a.title)}</h4>
+      <button class="fav ${favs.has(a.id)?"on":""}" data-fav="${a.id}" aria-label="Save to favorites" title="Save to favorites">⭐</button>
+    </div>
+    <div class="meta">
+      <span class="m age">${ageLabel(a)}</span>
+      <span class="m setup">⏱ ${esc(a.setup)}</span>
+      <span class="m time">${esc(a.time)}</span>
+      <span class="m ind">${esc(a.independence)}</span>
+      <span class="m mess">${esc(a.mess)}</span>
+    </div>
+    <p class="blurb">${md(a.blurb)}</p>
+    <div class="types">${a.types.map(t=>`<span class="t">${esc(t)}</span>`).join("")}${a.where.map(t=>`<span class="t">${esc(t)}</span>`).join("")}</div>
+    <button class="open" data-open="${a.id}" aria-label="Open ${esc(a.title)}"></button>
+  </article>`;
+}
+
+function render(){
+  const list = sorted(ACTIVITIES.filter(matches));
+  $("#grid").innerHTML = list.length ? list.map(cardHTML).join("") :
+    `<div class="empty" style="grid-column:1/-1"><div style="font-size:34px">🤷</div><p><b>No activities match all of those.</b><br>Try removing a filter or two.</p><button class="btn" onclick="clearAll()">Clear filters</button></div>`;
+
+  // favorites tab
+  const favList = ACTIVITIES.filter(a=>favs.has(a.id)).sort((a,b)=>a.title.localeCompare(b.title));
+  $("#favCount").textContent = favList.length ? `(${favList.length})` : "";
+  $("#favGrid").innerHTML = favList.length ? favList.map(cardHTML).join("") :
+    `<div class="empty" style="grid-column:1/-1"><div style="font-size:34px">⭐</div><p><b>No favorites yet.</b><br>Tap the star on any activity card to save it here.</p></div>`;
+
+  // chip states
+  document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on", state[c.dataset.k].includes(c.dataset.v)));
+  document.querySelectorAll(".qp").forEach(b=>b.classList.toggle("on", b.dataset.q===state.quick));
+  $("#ageVal").textContent = state.age ? `Age ${state.age}` : "Any age";
+
+  // summary + removable pills
+  const pills = [];
+  if(state.age) pills.push(["age",state.age,`Age ${state.age}`]);
+  ["setup","type","ind","mess","where","tags"].forEach(k=>state[k].forEach(v=>pills.push([k,v,LABEL[v]||v])));
+  if(state.q) pills.push(["q","",`“${state.q}”`]);
+  $("#summary").innerHTML = `<span>${list.length} of ${ACTIVITIES.length} activities</span>` +
+    pills.map(([k,v,l])=>`<button class="active-pill" data-rm="${k}" data-v="${esc(v)}">${esc(l)}</button>`).join("");
+}
+
+function clearAll(){
+  Object.assign(state,{q:"",age:0,setup:[],type:[],ind:[],mess:[],where:[],tags:[],fav:[],quick:null});
+  $("#q").value=""; $("#age").value=0; render();
+}
+window.clearAll = clearAll;
+
+function stepHTML(s){
+  return Array.isArray(s) ? `<li><b>${md(s[0])}</b>${md(s[1])}</li>` : `<li>${md(s)}</li>`;
+}
+
+function openDetail(id){
+  const a = ACTIVITIES.find(x=>x.id===id); if(!a) return;
+  const src = /^https?:/.test(a.source) ? `<a href="${esc(a.source)}" target="_blank" rel="noopener">▶ Watch the original video</a>` : (a.source?`<span style="color:var(--muted);align-self:center">Source: ${esc(a.source)}</span>`:"");
+  const d = $("#detail");
+  d.innerHTML = `
+    <div class="d-head">
+      <button class="close" aria-label="Close" data-close>✕</button>
+      <h2 id="dTitle">${a.emoji||""} ${esc(a.title)}</h2>
+      <div class="meta">
+        <span class="m age">${ageLabel(a)}</span>
+        <span class="m setup">⏱ Setup: ${esc(a.setupText)}</span>
+        <span class="m time">Play: ${esc(a.time)}</span>
+        <span class="m mess">${esc(a.mess)}</span>
+      </div>
+    </div>
+    <div class="d-body">
+      <h5>How much help</h5><p>${md(a.indText||a.independence)}</p>
+      <h5>What you need</h5><p>${md(a.need)}</p>
+      <h5>What to do</h5><ol class="steps">${a.steps.map(stepHTML).join("")}</ol>
+      ${a.easier?`<h5>Make it easier</h5><p>${md(a.easier)}</p>`:""}
+      ${a.harder?`<h5>Make it harder</h5><p>${md(a.harder)}</p>`:""}
+      ${a.notes?`<h5>Good to know</h5><div class="note">${md(a.notes)}</div>`:""}
+      <h5>Tags</h5><div class="types">${uniq([...a.types,...a.where,...a.tags]).map(t=>`<span class="t">${esc(t)}</span>`).join("")}</div>
+      <div class="d-actions">
+        <button data-fav="${a.id}">${favs.has(a.id)?"⭐ Saved":"☆ Save to favorites"}</button>
+        ${src}
+      </div>
+    </div>`;
+  if(!d.open) d.showModal();
+  d.scrollTop = 0;
+  try{ history.replaceState(null,"","#"+a.id); }catch(e){}
+}
+
+function toggleFav(id){
+  favs.has(id) ? favs.delete(id) : favs.add(id);
+  store.set("kwb-favs",[...favs]);
+  render();
+  if($("#detail").open) openDetail(id);
+}
+
+/* events */
+document.addEventListener("click", e=>{
+  const t = e.target.closest("button"); if(!t) return;
+  if(t.dataset.fav){ e.stopPropagation(); return toggleFav(t.dataset.fav); }
+  if(t.dataset.open) return openDetail(t.dataset.open);
+  if(t.hasAttribute("data-close")) return $("#detail").close();
+  if(t.classList.contains("chip")){
+    const {k,v} = t.dataset; const arr = state[k];
+    state[k] = arr.includes(v) ? arr.filter(x=>x!==v) : [...arr,v];
+    state.quick = null; return render();
+  }
+  if(t.dataset.q){
+    const q = QUICK.find(x=>x.id===t.dataset.q);
+    const was = state.quick===q.id;
+    Object.assign(state,{setup:[],type:[],ind:[],mess:[],where:[],tags:[],fav:[],quick:null});
+    if(!was){ Object.assign(state,q.f); state.quick=q.id; }
+    render(); $("#grid").scrollIntoView({behavior:"smooth",block:"start"}); return;
+  }
+  if(t.dataset.rm){
+    const {rm,v} = t.dataset;
+    if(rm==="age"){ state.age=0; $("#age").value=0; }
+    else if(rm==="q"){ state.q=""; $("#q").value=""; }
+    else state[rm] = state[rm].filter(x=>x!==v);
+    state.quick=null; return render();
+  }
+  if(t.dataset.view){
+    document.querySelectorAll("nav.tabs button").forEach(b=>b.classList.toggle("on",b===t));
+    ["activities","favorites","places","skills"].forEach(v=>$("#view-"+v).hidden = v!==t.dataset.view);
+  }
+});
+$("#detail").addEventListener("click", e=>{ if(e.target===e.currentTarget) e.currentTarget.close(); });
+$("#detail").addEventListener("close", ()=>{ try{ history.replaceState(null,"",location.pathname+location.search); }catch(e){} });
+$("#q").addEventListener("input", e=>{ state.q=e.target.value.trim(); render(); });
+$("#age").addEventListener("input", e=>{ state.age=+e.target.value; state.quick=null; render(); });
+$("#sort").addEventListener("change", e=>{ state.sort=e.target.value; render(); });
+$("#clearAll").addEventListener("click", clearAll);
+$("#toggleFilters").addEventListener("click", ()=>$("#filters").classList.toggle("open-mobile"));
+$("#surprise").addEventListener("click", ()=>{
+  const pool = ACTIVITIES.filter(matches); const list = pool.length?pool:ACTIVITIES;
+  openDetail(list[Math.floor(Math.random()*list.length)].id);
+});
+
+/* extras */
+function renderPlaces(){ $("#placesList").innerHTML = PLACES.map((p,i)=>`<li data-i="${i}">${esc(p[1])}</li>`).join(""); }
+renderPlaces();
+
+/* ---------- Spin wheel ---------- */
+const WHEEL_COLORS = ["#e2603b","#f2b632","#1f8a8a","#7a4fa3","#4f9a4a","#e98aa8","#3b7dd8","#f08a2c"];
+const wheel = $("#wheel"), wctx = wheel.getContext("2d");
+let wheelAngle = 0, spinning = false;
+function drawWheel(){
+  const n = PLACES.length, size = wheel.width, c = size/2, rad = c - 6, seg = 2*Math.PI/n;
+  wctx.clearRect(0,0,size,size);
+  wctx.save(); wctx.translate(c,c); wctx.rotate(wheelAngle);
+  for(let i=0;i<n;i++){
+    const a0 = -Math.PI/2 + i*seg;
+    wctx.beginPath(); wctx.moveTo(0,0); wctx.arc(0,0,rad,a0,a0+seg); wctx.closePath();
+    wctx.fillStyle = WHEEL_COLORS[i % WHEEL_COLORS.length]; wctx.fill();
+    wctx.strokeStyle = "#fff"; wctx.lineWidth = 3; wctx.stroke();
+    wctx.save(); wctx.rotate(a0 + seg/2);
+    wctx.fillStyle = "#fff"; wctx.font = "800 17px Nunito, sans-serif";
+    wctx.textAlign = "right"; wctx.textBaseline = "middle";
+    wctx.shadowColor = "rgba(0,0,0,.25)"; wctx.shadowBlur = 3;
+    wctx.fillText(PLACES[i][0], rad - 26, 0);
+    wctx.restore();
+  }
+  wctx.beginPath(); wctx.arc(0,0,rad,0,2*Math.PI); wctx.lineWidth = 8; wctx.strokeStyle = "#fff"; wctx.stroke();
+  wctx.restore();
+}
+function spinWheel(){
+  if(spinning) return;
+  spinning = true; $("#spin").disabled = true;
+  const res = $("#placeResult"); res.className = "result"; res.textContent = "Spinning…";
+  document.querySelectorAll("#placesList li").forEach(li=>li.classList.remove("picked"));
+  const n = PLACES.length, seg = 2*Math.PI/n;
+  const pick = Math.floor(Math.random()*n);
+  // angle that puts the middle of segment `pick` under the top pointer (with a little wobble)
+  const jitter = (Math.random()-.5) * seg * 0.7;
+  const target = -(pick*seg + seg/2) + jitter;
+  const start = wheelAngle;
+  const base = target - (start % (2*Math.PI));
+  const end = start + ((base % (2*Math.PI)) + 2*Math.PI) % (2*Math.PI) + 2*Math.PI*(5 + Math.floor(Math.random()*3));
+  const dur = 4200, t0 = performance.now();
+  const ease = t => 1 - Math.pow(1-t, 4);
+  (function frame(now){
+    const t = Math.min(1,(now-t0)/dur);
+    wheelAngle = start + (end-start)*ease(t); drawWheel();
+    if(t<1) return requestAnimationFrame(frame);
+    wheelAngle = end % (2*Math.PI);
+    spinning = false; $("#spin").disabled = false;
+    res.className = "result win"; res.innerHTML = `🎉 ${esc(PLACES[pick][1])}!`;
+    document.querySelector(`#placesList li[data-i="${pick}"]`).classList.add("picked");
+  })(t0);
+}
+$("#spin").addEventListener("click", spinWheel);
+drawWheel();
+if(document.fonts) document.fonts.ready.then(drawWheel);
+$("#skillsList").innerHTML = SKILLS.stages.map(([a,s])=>`<li><b>${esc(a)}</b><span>${esc(s)}</span></li>`).join("");
+$("#skillsLink").href = SKILLS.source;
+
+initFilters();
+render();
+if(location.hash.length>1) openDetail(location.hash.slice(1));
+if(FORM_URL){ $("#addLink").href = FORM_URL; $("#addLink").hidden = false; }
+
+/* ---------- Load from Google Sheet ---------- */
+function parseCSV(text){
+  const rows = []; let row = [], cell = "", q = false;
+  for(let i=0;i<text.length;i++){
+    const ch = text[i];
+    if(q){
+      if(ch === '"'){ if(text[i+1] === '"'){ cell += '"'; i++; } else q = false; }
+      else cell += ch;
+    } else if(ch === '"') q = true;
+    else if(ch === ','){ row.push(cell); cell = ""; }
+    else if(ch === '\n'){ row.push(cell); rows.push(row); row = []; cell = ""; }
+    else if(ch !== '\r') cell += ch;
+  }
+  if(cell !== "" || row.length){ row.push(cell); rows.push(row); }
+  const head = (rows.shift() || []).map(h=>h.trim());
+  return rows.filter(r=>r.some(c=>c.trim())).map(r=>Object.fromEntries(head.map((h,i)=>[h,(r[i]||"").trim()])));
+}
+async function loadTab(name){
+  const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&headers=1&sheet=${encodeURIComponent(name)}&_=${Date.now()}`;
+  const res = await fetch(url);
+  if(!res.ok) throw new Error(name+" "+res.status);
+  return parseCSV(await res.text());
+}
+const list = s => (s||"").split(/[,;]/).map(x=>x.trim()).filter(Boolean);
+const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+function pickFrom(val, options, fallback){
+  const v = (val||"").toLowerCase();
+  return options.find(o => v.startsWith(o.toLowerCase().split(" ")[0])) || fallback;
+}
+function rowToActivity(r){
+  const title = r["Title"]; if(!title) return null;
+  const setup = pickFrom(r["Setup"], ORDER.setup, "Quick Setup");
+  const setupText = r["Setup Time"] || "";
+  const firstNum = parseFloat((setupText.match(/[\d.]+/g)||[]).pop());
+  const ageMin = parseFloat(r["Age Min"]) || 1, ageMax = parseFloat(r["Age Max"]) || 12;
+  const steps = (r["What To Do"]||"").split(/\n+/).map(x=>x.trim()).filter(Boolean).map(line=>{
+    const m = line.match(/^([^:“"*]{1,45}):\s+(.+)$/);
+    return (m && m[1].trim().split(/\s+/).length <= 6) ? [m[1].trim(), m[2]] : line;
+  });
+  return {
+    id: slug(title), title, emoji: r["Emoji"] || "✨",
+    ageMin, ageMax: Math.max(ageMin, ageMax),
+    setup, setupMin: isNaN(firstNum) ? {"No Prep":0,"Quick Setup":5,"Bigger Setup":15}[setup] : firstNum,
+    setupText: setupText || setup, time: r["Activity Time"] || "—",
+    independence: pickFrom(r["Help Needed"], ORDER.ind, "Some help"), indText: r["Help Details"] || "",
+    mess: pickFrom(r["Mess"], ORDER.mess, "Low Mess"),
+    types: list(r["Activity Type"]), where: list(r["Where"]), tags: list(r["Tags"]),
+    blurb: r["Short Description"] || plain(typeof steps[0]==="string" ? steps[0] : (steps[0]||[]).join(" ")).slice(0,140),
+    need: r["What You Need"] || "—", steps: steps.length ? steps : ["—"],
+    easier: r["Make It Easier"], harder: r["Make It Harder"], notes: r["Notes"], source: r["Source Link"]
+  };
+}
+async function loadFromSheet(){
+  if(!SHEET_ID) return;
+  try{
+    const [acts, places, form] = await Promise.all([
+      loadTab("Activities"), loadTab("Places"), loadTab("New From Form").catch(()=>[])
+    ]);
+    const formActs = form.filter(r=>(r["What are you adding?"]||"").startsWith("Activity"));
+    const formPlaces = form.filter(r=>(r["What are you adding?"]||"").startsWith("Place"));
+    const seen = new Set();
+    const newActs = [...acts, ...formActs].map(rowToActivity).filter(a=>{
+      if(!a) return false;
+      while(seen.has(a.id)) a.id += "-2";
+      seen.add(a.id); return true;
+    });
+    const newPlaces = [...places, ...formPlaces].filter(r=>r["Place"]).map(r=>[
+      r["Short Label"] || r["Place"].replace(/^(the|a|an|that|somewhere to)\s+/i,"").split(/\s+/).slice(0,2).join(" ").replace(/[(),]/g,"").replace(/^./,c=>c.toUpperCase()),
+      r["Place"]
+    ]);
+    if(newActs.length) ACTIVITIES = newActs;
+    if(newPlaces.length) PLACES = newPlaces;
+    initFilters(); render(); renderPlaces(); drawWheel();
+    if(location.hash.length>1 && !$("#detail").open) openDetail(location.hash.slice(1));
+  }catch(e){
+    console.warn("Couldn't load the Google Sheet, using the backup list.", e);
+  }
+}
+loadFromSheet();
+</script>
+</body>
+</html>
