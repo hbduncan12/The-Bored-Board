@@ -56,6 +56,20 @@
   .layout{display:grid;grid-template-columns:280px 1fr;gap:22px;margin:18px 0 40px;align-items:start}
   aside{position:sticky;top:12px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);max-height:calc(100vh - 24px);overflow:auto}
   .fgroup{margin-bottom:16px}
+  .card-btns{display:flex;gap:2px;align-items:center;position:relative;z-index:2}
+  .donebtn{background:none;border:1.5px solid var(--line);border-radius:999px;width:28px;height:28px;font-size:14px;font-weight:900;line-height:1;color:#b9b2a6;padding:0}
+  .donebtn.on{background:var(--leaf);border-color:var(--leaf);color:#fff}
+  .card.is-done{background:linear-gradient(0deg,#fff 70%,var(--leaf-soft))}
+  .m.done{background:var(--leaf);color:#fff}
+  .mysec{margin:0 0 16px}
+  .mysec-head{display:flex;align-items:center;gap:12px}
+  .mysec-head h2{margin:0}
+  .mycount{font-size:15px;color:var(--muted);font-family:Nunito,sans-serif;font-weight:800}
+  .mysec-body{margin-top:14px}
+  .mysec .toolbar{margin-bottom:10px}
+  .btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line);box-shadow:none}
+  .secfilters{border:1px solid var(--line);border-radius:14px;padding:4px 14px 10px;margin-bottom:12px;background:#fff}
+  .secfilters .fgroup.coll:last-of-type{margin-bottom:8px}
   .fgroup.coll{margin-bottom:0;border-top:1px solid var(--line)}
   .fgroup.coll:last-of-type{border-bottom:1px solid var(--line);margin-bottom:14px}
   .fhead{width:100%;display:flex;align-items:center;gap:8px;background:none;border:0;padding:11px 2px;text-align:left;
@@ -152,6 +166,59 @@
   .placeform .save{background:var(--teal);color:#fff}
   .placeform .cancel{background:#fff;border:1.5px solid var(--line)!important}
   .placeform .perr{color:#b3261e;font-weight:700;font-size:13.5px;margin:0}
+  .d-actions.top{margin-top:12px}
+  .contact{text-align:center;margin:18px 0 4px;font-size:15px;color:var(--ink)}
+  .contact a{color:var(--teal);font-weight:800;text-decoration:underline;word-break:break-all}
+  .pend{display:inline-block;min-width:20px;padding:1px 6px;margin-left:4px;border-radius:999px;background:var(--accent);color:#fff;font-size:12px;font-weight:800}
+  .rv-badge.wait{background:var(--sun-soft);color:#7a5700}
+  .rv-badge.no{background:#fde2df;color:#9b2c22}
+  .ap-card{background:#fff;border-radius:18px;padding:16px 18px;box-shadow:0 2px 10px rgba(0,0,0,.05);margin-bottom:12px}
+  .ap-card h3{margin:0 0 6px;font-size:18px}
+  .ap-card h3 button{all:unset;cursor:pointer;color:var(--teal);text-decoration:underline}
+  .ap-btns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+  .ap-btns button{border:0;border-radius:10px;padding:9px 16px;font-weight:800;font-size:14px}
+  .ap-btns .yes{background:var(--teal);color:#fff}
+  .ap-btns .no{background:#fff;border:1.5px solid var(--line)}
+  .ap-sub{font-size:15px;margin:22px 4px 10px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+  .m.rate{background:#fff4d6;color:#8a5a00}
+  .rv-title{margin-top:26px!important;padding-top:16px;border-top:2px dashed var(--line)}
+  .reviews{display:grid;gap:12px}
+  .rv-muted{color:var(--muted);margin:0}
+  .rv-summary{font-weight:800;color:var(--ink)}
+  .rv-summary .stars{color:#f2a900;letter-spacing:1px}
+  .rv{background:var(--bg);border-radius:14px;padding:12px 14px}
+  .rv.mine{background:#fff;border:1.5px solid var(--teal)}
+  .rv-head{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-bottom:4px}
+  .rv-name{font-weight:800}
+  .rv-date{color:var(--muted);font-size:13px}
+  .rv-stars{color:#f2a900;letter-spacing:1px}
+  .rv-badge{font-size:12px;font-weight:800;border-radius:999px;padding:2px 8px;background:var(--teal-soft);color:#13595a}
+  .rv-badge.priv{background:#eee;color:#555}
+  .rv-body{margin:4px 0 0;white-space:pre-wrap}
+  .rv-photos{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .rv-photos img{width:88px;height:88px;object-fit:cover;border-radius:10px;display:block;background:#ddd}
+  .rv-ph{position:relative}
+  .rv-ph button{position:absolute;top:-6px;right:-6px;width:24px;height:24px;border-radius:50%;border:0;background:var(--ink);color:#fff;font-size:12px;line-height:1}
+  .rv-actions{display:flex;gap:8px;margin-top:8px}
+  .rv-actions button{border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:6px 12px;font-weight:800;font-size:13px}
+  .rv-form{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:12px}
+  .rv-form label.lbl{font-weight:800;font-size:14px;display:block;margin-bottom:4px}
+  .rv-stars-in button{border:0;background:none;font-size:28px;line-height:1;padding:0 2px;color:#d9d2c5}
+  .rv-stars-in button.on{color:#f2a900}
+  .rv-form textarea{width:100%;min-height:96px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;font:inherit;resize:vertical}
+  .rv-form textarea:focus{outline:none;border-color:var(--accent)}
+  .rv-add{display:inline-flex;align-items:center;gap:6px;border:1.5px dashed var(--teal);color:var(--teal);border-radius:12px;padding:8px 12px;font-weight:800;font-size:14px;cursor:pointer;background:#fff}
+  .rv-add input{display:none}
+  .rv-vis{display:grid;gap:6px}
+  .rv-vis label{display:flex;gap:8px;align-items:flex-start;font-size:14px;cursor:pointer;background:var(--bg);border-radius:10px;padding:8px 10px}
+  .rv-vis input{margin-top:3px;accent-color:var(--teal)}
+  .rv-warn{font-size:13px;color:#7a5700;background:var(--sun-soft);border-radius:10px;padding:8px 10px;margin:0}
+  .rv-err{color:#b3261e;font-weight:700;font-size:14px;margin:0}
+  .rv-submit{display:flex;gap:8px;justify-content:flex-end}
+  .rv-submit button{border:0;border-radius:10px;padding:10px 16px;font-weight:800;font-size:14px}
+  .rv-submit .post{background:var(--teal);color:#fff}
+  .rv-submit .post:disabled{opacity:.6}
+  .rv-submit .cancel{background:#fff;border:1.5px solid var(--line)}
   .needs{margin:0 0 6px;padding-left:22px}
   .needs li{margin:2px 0}
   .needs li::marker{color:var(--accent)}
@@ -226,8 +293,9 @@
   </div>
   <nav class="tabs" aria-label="Sections">
     <button data-view="activities" class="on">🎲 Activities</button>
-    <button data-view="favorites">⭐ Favorites <span id="favCount"></span></button>
+    <button data-view="yours">📋 Your Activities</button>
     <button data-view="places">📍 Cheap Places to Go</button>
+    <button data-view="approve" id="approveTab" hidden>🛡️ Approve Reviews <span class="pend" id="pendCount" hidden></span></button>
     <button id="acctBtn" class="acct" hidden>👤 Sign in</button>
   </nav>
 </header>
@@ -249,7 +317,7 @@
       <div class="fgroup">
         <h3>Child's age</h3>
         <div class="age-row">
-          <input type="range" id="age" min="0" max="12" step="1" value="0" aria-label="Child's age">
+          <input type="range" id="age" min="0" max="15" step="1" value="0" aria-label="Child's age">
           <span class="age-val" id="ageVal">Any age</span>
         </div>
       </div>
@@ -282,13 +350,22 @@
   </div>
 </section>
 
-<!-- ===================== FAVORITES VIEW ===================== -->
-<section id="view-favorites" hidden>
+<!-- ===================== YOUR ACTIVITIES VIEW ===================== -->
+<section id="view-yours" hidden>
   <div class="panel" style="margin-bottom:14px">
-    <h2>⭐ Favorites</h2>
-    <p class="sub" style="margin:0" id="favNote">Tap the star on any activity to save it here.</p>
+    <h2>📋 Your Activities</h2>
+    <p class="sub" style="margin:0" id="favNote">Tap ⭐ to save an activity to your favorites, and ✓ to mark it as completed.</p>
   </div>
-  <div class="grid" id="favGrid"></div>
+  <div id="mySections"></div>
+</section>
+
+<!-- ===================== APPROVE REVIEWS (approvers only) ===================== -->
+<section id="view-approve" hidden>
+  <div class="panel" style="margin-bottom:14px">
+    <h2>🛡️ Approve Reviews</h2>
+    <p class="sub" style="margin:0">Public reviews wait here until one of you approves them. Private reviews never show up here.</p>
+  </div>
+  <div id="approveList"></div>
 </section>
 
 <!-- ===================== PLACES VIEW ===================== -->
@@ -383,6 +460,7 @@
         <p><b>11. Applicability.</b> Some jurisdictions do not allow certain exclusions or limitations of liability; in those jurisdictions, our liability is limited to the smallest extent permitted by law. If any part of this Disclaimer is found unenforceable, the remaining parts remain in full force and effect. Your continued use of the Site constitutes acceptance of this Disclaimer as updated from time to time. If you do not agree, please do not use the Site.</p>
       </div>
     </details>
+    <p class="contact">Questions, ideas, or something not working? Email us at <a href="mailto:support@theboredboard.site">support@theboredboard.site</a></p>
     <p class="madewith">Made with love for our kids · © 2026 The Bored Board</p>
   </div>
 </footer>
@@ -433,7 +511,7 @@ let ACTIVITIES = [
       "Keep going until they've caught them all.",
       "For younger toddlers, start with the balls sitting still, then try one slow roll at a time."
     ],
-    harder:"Roll more balls at once, or roll them faster. Call out two colors in a row (“Catch red, then blue!”). Have them use their non-dominant hand. Use a smaller cup, or swap the balls for marbles or pom-poms (older kids only). Let your child be the roller and caller while you catch.",
+    harder:"Roll more balls at once, or roll them faster\nCall out two colors in a row (“Catch red, then blue!”)\nHave them use their non-dominant hand\nUse a smaller cup, or swap the balls for marbles or pom-poms (older kids only)\nLet your child be the roller and caller while you catch",
     notes:"It builds hand-eye coordination, visual tracking, motor planning, spatial awareness, fine motor control, concentration, and color recognition. A clear cup helps because kids can see the ball they caught. If the balls keep flying off the table, put a towel or pillows around the edges, or play on the floor. Ball pit balls are a choking-safe size for toddlers, but don't swap in smaller items for the under-3 crowd.",
     source:"https://www.instagram.com/reel/Df7OnYSR_ZU/"
   },
@@ -453,8 +531,8 @@ let ACTIVITIES = [
       ["No Yes or No","Ask quick questions. They can't say “yes” or “no.” (“Do you like ice cream?” “Absolutely!”) *Builds: thinking before speaking.*"],
       ["Take-Turns Story","Each person adds one sentence to a silly story. *Builds: imagination and storytelling.*"]
     ],
-    harder:"**Edible or Not:** speed up, or switch the rule (clap for animals instead). **Three in Five:** use trickier categories (“three things that are cold”) or count to three. **Suitcase:** go in ABC order (apple, ball, cat…). **Wrong Answers / No Yes or No:** ask faster, or ask questions that make “yes” really tempting. **Story:** add a rule, like every sentence has to include a color.",
-    easier:"Give younger kids more time, or let them name just one or two things. In the Suitcase Game, stop at 3–4 items.",
+    harder:"Edible or Not:\nSpeed up\nSwitch the rule (clap for animals instead)\nThree in Five:\nUse trickier categories (“three things that are cold”)\nCount to three instead of five\nSuitcase Game:\nGo in ABC order (apple, ball, cat…)\nWrong Answers Only / No Yes or No:\nAsk faster\nAsk questions that make “yes” really tempting\nTake-Turns Story:\nAdd a rule, like every sentence has to include a color",
+    easier:"Give younger kids more time\nLet them name just one or two things\nIn the Suitcase Game, stop at 3–4 items",
     notes:"These games build impulse control, memory, quick thinking, and language — the “executive function” skills kids use to pay attention, follow rules, and plan. Take turns being the one asking. Kids love catching grown-ups saying “yes” by accident. The quick ones (Edible or Not, Three in Five) work for short waits; Suitcase and Story are good for long car rides.",
     source:"https://www.instagram.com/reel/Df8fW33AslL/"
   },
@@ -473,7 +551,7 @@ let ACTIVITIES = [
       "Let them trim, “comb,” and tidy the patch however they like, and collect the clippings in a bowl if they want.",
       "Or just let them go at the whole lawn until they get bored."
     ],
-    harder:"Give a specific “style” request: “Just a trim on the sides,” “Short on top,” or “Cut it all to one finger tall.” Have them cut a shape or letter into the grass. Use a ruler and have them measure and cut to an exact height. Have them sort the clippings by length or make a picture with them.",
+    harder:"Give a specific “style” request, like “Just a trim on the sides,” “Short on top,” or “Cut it all to one finger tall”\nHave them cut a shape or letter into the grass\nUse a ruler and have them measure and cut to an exact height\nHave them sort the clippings by length or make a picture with them",
     notes:"Practice scissor safety rules first: cut away from your body, walk with scissors pointing down, and only cut the grass. Use old or cheap scissors, because grass dulls blades. This works well while you garden or do yard work, and doubles as a calm-down activity since snipping is repetitive and soothing. Best on dry grass. Some kids get itchy skin from grass, so a blanket to kneel on helps.",
     source:"Instagram"
   },
@@ -492,7 +570,7 @@ let ACTIVITIES = [
       "Your child swings and tries to knock the floating ball away.",
       "Grab the ball, float it again, and repeat."
     ],
-    harder:"Slowly move the dryer side to side or up and down so the ball becomes a moving target. Use a thinner bat, like a wooden spoon or a ruler. Aim for a target, like a laundry basket or a spot on the wall. Switch to a ping pong ball, which is smaller and bobs around more. Have them call out the ball's color or count their hits as they go.",
+    harder:"Slowly move the dryer side to side or up and down so the ball becomes a moving target\nUse a thinner bat, like a wooden spoon or a ruler\nAim for a target, like a laundry basket or a spot on the wall\nSwitch to a ping pong ball, which is smaller and bobs around more\nHave them call out the ball's color or count their hits as they go",
     notes:"It builds hand-eye coordination, visual tracking, timing, and gross motor skills. Use the cool setting so nobody gets burned and the dryer doesn't overheat. Keep the cord out of the swing path and tripping zone, and stand to the side so the bat can't hit your hand. Clear breakables from the area. Older kids get a mini science lesson: fast-moving air holds the ball in place (the Bernoulli principle). Let them try floating the ball themselves, too.",
     source:"https://www.facebook.com/share/r/1A8e6hk1Bj/"
   },
@@ -520,7 +598,7 @@ let ACTIVITIES = [
       ["Cheek Puffs","Puff up your cheeks, then move the air from one side to the other."],
       ["Infinity Loops","Trace a sideways 8 in the air and follow your finger with your eyes. Do it with each hand, then both together, going both directions."]
     ],
-    harder:"Go faster, or move to music. Call the moves in a random order. Have your child lead and call out the moves. Do the infinity loops without moving your head, only your eyes.",
+    harder:"Go faster, or move to music\nCall the moves in a random order\nHave your child lead and call out the moves\nDo the infinity loops without moving your head, only your eyes",
     notes:"It builds crossing the midline, coordination, balance, body awareness, hand strength, and mouth muscle control (which helps with speech and eating). Kids don't need to do every move every time — pick 4–5 for a quick brain break. Notice any move your child finds really hard and give it extra practice.",
     source:"https://www.instagram.com/reel/DgOyp6VxS7O/"
   },
@@ -538,8 +616,8 @@ let ACTIVITIES = [
       ["First Sound","“…something that starts with the sound /c/.” Use the letter's sound, not its name. They look for things like a car, cup, or comb."],
       ["Blending","“…a c-a-t. What do I see?” Say each sound slowly, and they put the sounds together to say “Cat!”"]
     ],
-    harder:"**Rhyming:** when they find a correct rhyme, say “Yes, that rhymes, but it's not the one I'm thinking of,” so they keep looking. **First Sound:** use the ending sound instead (“…something that ends with /t/”). **Blending:** use longer words (l-a-m-p, s-o-ck). Let your child be the spy and give the clues.",
-    easier:"**Blending:** break the word into two parts instead of three (c-at instead of c-a-t). **First Sound:** choose sounds that are easy to hear and hold, like /m/, /s/, or /f/.",
+    harder:"Rhyming:\nWhen they find a correct rhyme, say “Yes, that rhymes, but it's not the one I'm thinking of,” so they keep looking\nFirst Sound:\nUse the ending sound instead (“…something that ends with /t/”)\nBlending:\nUse longer words (l-a-m-p, s-o-ck)\nAny version:\nLet your child be the spy and give the clues",
+    easier:"Blending:\nBreak the word into two parts instead of three (c-at instead of c-a-t)\nFirst Sound:\nChoose sounds that are easy to hear and hold, like /m/, /s/, or /f/",
     notes:"Phonemic awareness is the ability to hear and play with the sounds in words, and it's one of the strongest building blocks for learning to read. Focus on the sounds, not the spelling — *car* and *kite* both start with /k/, even though they start with different letters. Keep it light and stop while it's still fun.",
     source:"https://www.instagram.com/reel/DgBU7r4hHdk/"
   },
@@ -560,7 +638,7 @@ let ACTIVITIES = [
       ["Footprints","Press toy animals' feet or blocks into it to make tracks and shapes."],
       ["Snowball count","Make snowballs and count them, or line them up from smallest to biggest."]
     ],
-    harder:"Give them instructions to follow (“Build a snowman with 3 balls and 2 buttons”). Have them practice writing letters or numbers in a flattened layer of snow. Make a volcano: add a little vinegar at the end and watch it fizz — this doubles as the cleanup trick. Let them measure and mix the snow themselves.",
+    harder:"Give them instructions to follow (“Build a snowman with 3 balls and 2 buttons”)\nHave them practice writing letters or numbers in a flattened layer of snow\nMake a volcano by adding a little vinegar at the end and watching it fizz (it doubles as the cleanup trick)\nLet them measure and mix the snow themselves",
     notes:"It builds sensory exploration, fine motor skills, creativity, and pretend play. Chill the baking soda in the fridge first and the snow feels cold. Shaving cream stings if it gets in the eyes, so remind kids to keep their hands away from their faces, and watch little ones who put things in their mouths. Wash hands when you're done. Put a towel or a cheap shower curtain under the bin for easy cleanup. Add more baking soda if it's too sticky, or more shaving cream if it's crumbly.",
     source:"https://www.instagram.com/reel/Dfq3S9pRn1z/"
   },
@@ -579,8 +657,8 @@ let ACTIVITIES = [
       "Your child reads each word, checks the code, and dots the bulb with the matching color.",
       ["Sight word ideas (pick 3–6 per page)","**Starter:** a, I, the, and, is, it, in, to, at, see · **People:** he, she, we, me, you, my, they · **Action:** go, can, run, look, play, said, like, come, make, help · **Describing:** big, little, red, blue, up, down, here, there · **Next level:** are, was, have, for, with, this, what, where, said, all · **Christmas “challenge words”:** red, green, Santa, snow, tree, gift, star, elf"]
     ],
-    harder:"Use more words and colors on one page. Use similar-looking words (*was/saw*, *on/no*, *the/she*). Have them say a sentence using each word after they dot it. Have them write the word below the bulb after dotting it.",
-    easier:"Use only 2–3 words. Write each word on the code in its matching color.",
+    harder:"Use more words and colors on one page\nUse similar-looking words (*was/saw*, *on/no*, *the/she*)\nHave them say a sentence using each word after they dot it\nHave them write the word below the bulb after dotting it",
+    easier:"Use only 2–3 words\nWrite each word on the code in its matching color",
     notes:"It builds sight word recognition, reading, color matching, and fine motor skills. Match the words to what your child is learning at school, or the list their teacher sends home. Dot markers can bleed through thin paper, so put a scrap sheet underneath. Make it year-round by changing the theme: balloons on a string for birthdays, eggs for Easter, or pumpkins on a vine for fall.",
     source:"https://www.instagram.com/reel/Dgcr39VRDq0/"
   },
@@ -599,7 +677,7 @@ let ACTIVITIES = [
       ["Zigzag Jumps","With feet together, jump side to side over the line, moving forward to the end."],
       ["Crab Slide","Slide sideways along the tape without lifting your feet, arms out for balance. Then slide back so the other leg leads, with hands up like crab claws."]
     ],
-    harder:"Go backward on the tightrope walk. Balance a beanbag or stuffed animal on their head. Hold a one-foot balance for 5 seconds at the end of each trick. Make the line curvy or zigzag instead of straight. Call out the tricks in a random order.",
+    harder:"Go backward on the tightrope walk\nBalance a beanbag or stuffed animal on their head\nHold a one-foot balance for 5 seconds at the end of each trick\nMake the line curvy or zigzag instead of straight\nCall out the tricks in a random order",
     notes:"It builds balance, coordination, crossing the midline, body awareness, and leg strength. Socks can slide on wood floors, so go barefoot or wear grippy socks. For younger kids, hold their hand at first or use two parallel lines to make a wider “bridge.” Painter's tape peels off cleanly, so you can leave the line down for a few days to repeat it.",
     source:"https://www.instagram.com/reel/DgdGFJDSrvQ/"
   },
@@ -618,7 +696,7 @@ let ACTIVITIES = [
       "Add 1 tbsp saline solution and mix until it's as thick as you want.",
       "Drop in the shells or animals, then let your child reach in and rescue them."
     ],
-    harder:"Have them use tongs, a scoop, or a slotted spoon instead of their hands. Call out which animal to rescue next, by color or name. Have them sort the rescued items into groups (shells vs. animals, or by color). Let your child measure, pour, and mix the slime themselves. Talk about the science: the saline makes the slime thicken and stretch.",
+    harder:"Have them use tongs, a scoop, or a slotted spoon instead of their hands\nCall out which animal to rescue next, by color or name\nHave them sort the rescued items into groups (shells vs. animals, or by color)\nLet your child measure, pour, and mix the slime themselves\nTalk about the science, since the saline makes the slime thicken and stretch",
     notes:"It builds sensory exploration, fine motor skills, and pretend play, and kids practice measuring when they help make it. Saline solution contains boric acid or sodium borate, so watch little ones who put things in their mouths, and have everyone wash hands afterward. Skip tiny shells if you're worried about choking. Food coloring can stain hands and clothes, so use a smock, set a towel under the bin, or play outside. Store the slime in a sealed container for a few days, and toss it if it smells or gets moldy.",
     source:"https://www.instagram.com/reel/DfHwLWYK_Rb/"
   },
@@ -636,7 +714,7 @@ let ACTIVITIES = [
       "Give your child the pipe cleaners. They match each pipe cleaner to a bead of the same color and thread it through the hole.",
       "Pull the pipe cleaners out and play again."
     ],
-    harder:"Use smaller beads or thinner pipe cleaners. Glue the beads in more than one row, or in a zigzag or curve. Call out the order of colors to thread (“red, then blue, then yellow”). Have them say the color pattern out loud, then figure out what comes next. Have them thread one pipe cleaner through several beads of the same color.",
+    harder:"Use smaller beads or thinner pipe cleaners\nGlue the beads in more than one row, or in a zigzag or curve\nCall out the order of colors to thread (“red, then blue, then yellow”)\nHave them say the color pattern out loud, then figure out what comes next\nHave them thread one pipe cleaner through several beads of the same color",
     notes:"It builds fine motor skills, color matching, problem solving, and hand-eye coordination. Threading strengthens the small hand muscles and pincer grasp kids need before holding a pencil. Fold over the sharp ends of the pipe cleaners. Check that every bead is glued down tight, since loose beads are a choking hazard for little ones. Store the board and pipe cleaners in a zip bag so it's ready to grab anytime.",
     source:"https://www.instagram.com/reel/DgOrxPwxa_U/"
   }
@@ -711,11 +789,32 @@ const state = { q:"", age:0, setup:[], type:[], ind:[], mess:[], where:[], tags:
 const ORDER = {
   setup:["No Prep","Quick Setup","Bigger Setup"],
   ind:["Adult-led","Some help","Independent"],
-  mess:["No Mess","Low Mess","Messy"],
+  mess:["No Mess","Low Mess","Medium Mess","Messy"],
   where:["Indoor","Outdoor","On the Go"]
 };
 const LABEL = { "Quick Setup":"Quick Setup (5–10 min)", "Bigger Setup":"Bigger Setup (10+ min)", "No Prep":"No Prep" };
-const ageLabel = a => a.ageMax >= 12 ? `Ages ${a.ageMin}+` : `Ages ${a.ageMin}–${a.ageMax}`;
+/* Ages are stored in years: Newborn = 0, 6 months = 0.5, 9 months = 0.75 */
+const AGE_STOPS = [null, 0, 0.5, 0.75, 1,2,3,4,5,6,7,8,9,10,11,12];   // slider positions (0 = any age)
+function parseAge(v, fallback){
+  const t = String(v ?? "").trim().toLowerCase();
+  if(!t) return fallback;
+  if(/newborn|birth|infant/.test(t)) return 0;
+  const n = parseFloat(t);
+  if(isNaN(n)) return fallback;
+  return /mo/.test(t) ? Math.round(n/12*100)/100 : n;
+}
+function fmtAge(y, plain){
+  if(y === 0) return "Newborn";
+  if(y < 1) return Math.round(y*12) + " mo";
+  return plain ? String(y) : String(y);
+}
+const ageLabel = a => {
+  const lo = fmtAge(a.ageMin), hi = fmtAge(a.ageMax);
+  if(a.ageMin < 1) return a.ageMax >= 12 ? `${lo}+` : (a.ageMax < 1 ? `${lo}–${hi}` : `${lo}–${hi} yrs`);
+  return a.ageMax >= 12 ? `Ages ${lo}+` : `Ages ${lo}–${hi}`;
+};
+const selectedAge = () => AGE_STOPS[state.age];
+const selectedAgeText = () => { const y = selectedAge(); return y === 0 ? "Newborn" : y < 1 ? `${Math.round(y*12)} months` : `Age ${y}`; };
 const SKIP_TAGS = new Set(); // tags that duplicate other filters get hidden below
 
 function uniq(list){ return [...new Set(list)]; }
@@ -740,37 +839,45 @@ function initFilters(){
   $("#quickPicks").innerHTML = QUICK.map(q=>`<button class="qp" data-q="${q.id}"><span class="e">${q.e}</span>${esc(q.label)}</button>`).join("");
 }
 
-function matches(a){
-  if(state.age && (state.age < Math.floor(a.ageMin) || state.age > a.ageMax)) return false;
-  if(state.setup.length && !state.setup.includes(a.setup)) return false;
-  if(state.ind.length && !state.ind.includes(a.independence)) return false;
-  if(state.mess.length && !state.mess.includes(a.mess)) return false;
-  if(state.type.length && !state.type.every(t=>a.types.includes(t))) return false;
-  if(state.where.length && !state.where.some(w=>a.where.includes(w))) return false;
-  if(state.tags.length && !state.tags.every(t=>a.tags.includes(t))) return false;
-  if(state.fav.length && !isFav(a)) return false;
-  if(state.q){
+function matches(a, st){
+  st = (st && typeof st === "object") ? st : state;
+  if(st.age){
+    const y = AGE_STOPS[st.age], lo = y >= 1 ? Math.floor(a.ageMin) : a.ageMin;
+    if(y < lo || y > a.ageMax) return false;
+  }
+  if(st.setup.length && !st.setup.includes(a.setup)) return false;
+  if(st.ind.length && !st.ind.includes(a.independence)) return false;
+  if(st.mess.length && !st.mess.includes(a.mess)) return false;
+  if(st.type.length && !st.type.every(t=>a.types.includes(t))) return false;
+  if(st.where.length && !st.where.some(w=>a.where.includes(w))) return false;
+  if(st.tags.length && !st.tags.every(t=>a.tags.includes(t))) return false;
+  if(st.fav && st.fav.length && !isFav(a)) return false;
+  if(st.q){
     const hay = plain([a.title,a.blurb,a.need,a.harder,a.easier||"",a.notes,a.types.join(" "),a.tags.join(" "),a.where.join(" "),a.setup,a.independence,a.mess,
       a.steps.map(s=>Array.isArray(s)?s.join(" "):s).join(" ")].join(" ")).toLowerCase();
-    if(!state.q.toLowerCase().split(/\s+/).filter(Boolean).every(w=>hay.includes(w))) return false;
+    if(!st.q.toLowerCase().split(/\s+/).filter(Boolean).every(w=>hay.includes(w))) return false;
   }
   return true;
 }
 
-function sorted(list){
+function sorted(list, st){
+  st = (st && typeof st === "object") ? st : state;
   const by = {
     setup:(a,b)=>a.setupMin-b.setupMin||a.title.localeCompare(b.title),
     age:(a,b)=>a.ageMin-b.ageMin||a.ageMax-b.ageMax,
     az:(a,b)=>a.title.localeCompare(b.title)
-  }[state.sort];
+  }[st.sort];
   return [...list].sort(by);
 }
 
 function cardHTML(a){
-  return `<article class="card">
+  return `<article class="card ${isDone(a)?"is-done":""}">
     <div class="card-top">
       <h4>${a.emoji||""} ${esc(a.title)}</h4>
-      <button class="fav ${isFav(a)?"on":""}" data-fav="${a.id}" aria-label="Save to favorites" title="Save to favorites">⭐</button>
+      <div class="card-btns">
+        <button class="donebtn ${isDone(a)?"on":""}" data-done="${a.id}" aria-label="${isDone(a)?"Completed":"Mark as completed"}" title="${isDone(a)?"Completed! Tap to undo":"Mark as completed"}">✓</button>
+        <button class="fav ${isFav(a)?"on":""}" data-fav="${a.id}" aria-label="Save to favorites" title="Save to favorites">⭐</button>
+      </div>
     </div>
     <div class="meta">
       <span class="m age">${ageLabel(a)}</span>
@@ -778,6 +885,7 @@ function cardHTML(a){
       <span class="m time">${esc(a.time)}</span>
       <span class="m ind">${esc(a.independence)}</span>
       <span class="m mess">${esc(a.mess)}</span>
+      ${ratingBadge(a)}
     </div>
     <p class="blurb">${md(a.blurb)}</p>
     <div class="types">${a.types.map(t=>`<span class="t">${esc(t)}</span>`).join("")}${a.where.map(t=>`<span class="t">${esc(t)}</span>`).join("")}</div>
@@ -785,27 +893,137 @@ function cardHTML(a){
   </article>`;
 }
 
+/* ---------- Your Activities: Favorites + Completed sections ---------- */
+let done = new Set(store.get("kwb-done", []));
+function isDone(a){ return done.has(a.id) || (!!a.alias && done.has(a.alias)); }
+const blankState = () => ({ q:"", age:0, setup:[], type:[], ind:[], mess:[], where:[], tags:[], sort:"az" });
+const SECTIONS = {
+  fav:  { title:"⭐ Favorites", noun:"favorites", test: a => isFav(a),
+          empty:"No favorites yet. Tap the ⭐ on any activity to save it here." },
+  done: { title:"✅ Completed", noun:"completed activities", test: a => isDone(a),
+          empty:"Nothing marked as completed yet. Tap the ✓ on any activity you've done." }
+};
+const secState = { fav: blankState(), done: blankState() };
+const FILTER_GROUPS = [["setup","Setup"],["type","Activity type"],["ind","How much help?"],["mess","Mess level"],["where","Where"],["tags","Tags"]];
+function ageOptions(){
+  return AGE_STOPS.map((y,i)=>`<option value="${i}">${i===0?"Any age":y===0?"Newborn":y<1?Math.round(y*12)+" months":"Age "+y}</option>`).join("");
+}
+function buildSections(){
+  $("#mySections").innerHTML = Object.entries(SECTIONS).map(([k,S]) => {
+    const hidden = store.get("kwb-hide-"+k, false);
+    return `<div class="panel mysec" id="sec-${k}">
+      <div class="mysec-head">
+        <h2>${S.title} <span class="mycount" id="cnt-${k}"></span></h2>
+        <button class="hidebtn" data-sechide="${k}" aria-expanded="${!hidden}">${hidden?"Show ▾":"Hide ▴"}</button>
+      </div>
+      <div class="mysec-body" id="body-${k}" ${hidden?"hidden":""}>
+        <div class="toolbar">
+          <label class="search">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input type="search" data-secq="${k}" placeholder="Search your ${S.noun}…" autocomplete="off">
+          </label>
+          <select data-secage="${k}" aria-label="Child's age">${ageOptions()}</select>
+          <select data-secsort="${k}" aria-label="Sort">
+            <option value="az">A → Z</option><option value="setup">Quickest setup</option><option value="age">Youngest first</option>
+          </select>
+          <button class="btn ghost" data-secfilters="${k}" aria-expanded="false">⚙️ Filters <span class="fcount" id="fc-${k}"></span></button>
+        </div>
+        <div class="secfilters" id="sf-${k}" hidden>
+          ${FILTER_GROUPS.map(([g,label])=>`<div class="fgroup coll"><button type="button" class="fhead" data-fgroup="${k}-${g}" aria-expanded="false"><span>${label}</span><span class="fcount" id="c-${k}-${g}"></span><span class="plus" aria-hidden="true">+</span></button><div class="chips" id="f-${k}-${g}" hidden></div></div>`).join("")}
+          <button class="linkbtn" data-secclear="${k}">Clear these filters</button>
+        </div>
+        <div class="summary" id="sum-${k}"></div>
+        <div class="grid" id="grid-${k}"></div>
+      </div>
+    </div>`;
+  }).join("");
+}
+function countIn(list, fn){ const m = new Map(); list.forEach(a => fn(a).forEach(v => m.set(v,(m.get(v)||0)+1))); return m; }
+function sectionChips(k, list){
+  const opts = {
+    setup:[ORDER.setup, countIn(list,a=>[a.setup])],
+    ind:[ORDER.ind, countIn(list,a=>[a.independence])],
+    mess:[ORDER.mess, countIn(list,a=>[a.mess])],
+    where:[ORDER.where, countIn(list,a=>a.where)]
+  };
+  const types = countIn(list,a=>a.types); opts.type = [[...types.keys()].sort((a,b)=>types.get(b)-types.get(a)), types];
+  const tags = countIn(list,a=>a.tags); opts.tags = [[...tags.keys()].sort((a,b)=>tags.get(b)-tags.get(a)||a.localeCompare(b)), tags];
+  FILTER_GROUPS.forEach(([g])=>{
+    const [vals, counts] = opts[g], st = secState[k];
+    const shown = uniq([...vals.filter(v=>counts.get(v)), ...st[g]]);   // only options that exist in this list (plus any already picked)
+    $(`#f-${k}-${g}`).innerHTML = shown.length ? shown.map(v=>`<button class="chip ${st[g].includes(v)?"on":""}" data-sec="${k}" data-k="${g}" data-v="${esc(v)}">${esc(LABEL[v]||v)}<span class="n">${counts.get(v)||0}</span></button>`).join("")
+      : `<span style="color:var(--muted);font-size:13px">Nothing to filter yet</span>`;
+    $(`#c-${k}-${g}`).textContent = st[g].length || "";
+  });
+}
+function renderSections(){
+  if(!$("#mySections").children.length) buildSections();
+  Object.entries(SECTIONS).forEach(([k,S])=>{
+    const st = secState[k];
+    const all = ACTIVITIES.filter(S.test);
+    const list = sorted(all.filter(a=>matches(a, st)), st);
+    sectionChips(k, all);
+    const nFilters = FILTER_GROUPS.reduce((n,[g])=>n+st[g].length,0);
+    $("#cnt-"+k).textContent = all.length ? `(${all.length})` : "";
+    $("#fc-"+k).textContent = nFilters || "";
+    const filtering = st.q || st.age || nFilters;
+    $("#sum-"+k).innerHTML = all.length && filtering ? `<span>Showing ${list.length} of ${all.length}</span>` : "";
+    $("#grid-"+k).innerHTML = !all.length
+      ? `<div class="empty" style="grid-column:1/-1"><p>${S.empty}</p></div>`
+      : list.length ? list.map(cardHTML).join("")
+      : `<div class="empty" style="grid-column:1/-1"><div style="font-size:30px">🤷</div><p><b>Nothing here matches.</b></p><button class="btn" data-secclear="${k}">Clear search &amp; filters</button></div>`;
+  });
+}
+function clearSection(k){
+  secState[k] = { ...blankState(), sort: secState[k].sort };
+  const body = $("#body-"+k);
+  body.querySelector("[data-secq]").value = ""; body.querySelector("[data-secage]").value = "0";
+  renderSections();
+}
+document.addEventListener("input", e=>{
+  const t = e.target;
+  if(t.dataset.secq){ secState[t.dataset.secq].q = t.value.trim(); renderSections(); }
+});
+document.addEventListener("change", e=>{
+  const t = e.target;
+  if(t.dataset.secage){ secState[t.dataset.secage].age = +t.value; renderSections(); }
+  if(t.dataset.secsort){ secState[t.dataset.secsort].sort = t.value; renderSections(); }
+});
+function toggleDone(id){
+  const a = ACTIVITIES.find(x=>x.id===id) || {id};
+  const ids = [a.id, a.alias].filter(Boolean);
+  const adding = !isDone(a);
+  const before = new Set(done);
+  adding ? done.add(a.id) : ids.forEach(x=>done.delete(x));
+  afterFavChange(id);
+  if(adding) toast(`✅ Nice! "${a.title || "Activity"}" marked as completed.`);
+  if(user){
+    const q = adding
+      ? sb.from("completed").upsert({user_id:user.id, activity_id:a.id}, {onConflict:"user_id,activity_id"})
+      : sb.from("completed").delete().eq("user_id", user.id).in("activity_id", ids);
+    q.then(({error})=>{
+      if(error){ done = before; afterFavChange(id); toast("Couldn't save that — check your connection and try again."); }
+    });
+  } else store.set("kwb-done",[...done]);
+}
+
 function render(){
-  const list = sorted(ACTIVITIES.filter(matches));
+  const list = sorted(ACTIVITIES.filter(a=>matches(a)));
   $("#grid").innerHTML = list.length ? list.map(cardHTML).join("") :
     `<div class="empty" style="grid-column:1/-1"><div style="font-size:34px">🤷</div><p><b>No activities match all of those.</b><br>Try removing a filter or two.</p><button class="btn" onclick="clearAll()">Clear filters</button></div>`;
 
-  // favorites tab
-  const favList = ACTIVITIES.filter(isFav).sort((a,b)=>a.title.localeCompare(b.title));
-  $("#favCount").textContent = favList.length ? `(${favList.length})` : "";
-  $("#favGrid").innerHTML = favList.length ? favList.map(cardHTML).join("") :
-    `<div class="empty" style="grid-column:1/-1"><div style="font-size:34px">⭐</div><p><b>No favorites yet.</b><br>Tap the star on any activity card to save it here.</p></div>`;
+  renderSections();
 
   // how many options are picked in each collapsed group
   ["setup","type","ind","mess","where","tags"].forEach(k=>{ const c = $("#c-"+k); if(c) c.textContent = state[k].length || ""; });
   // chip states
-  document.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on", state[c.dataset.k].includes(c.dataset.v)));
+  document.querySelectorAll(".chip").forEach(c=>{ const st = c.dataset.sec ? secState[c.dataset.sec] : state; c.classList.toggle("on", st[c.dataset.k].includes(c.dataset.v)); });
   document.querySelectorAll(".qp").forEach(b=>b.classList.toggle("on", b.dataset.q===state.quick));
-  $("#ageVal").textContent = state.age ? `Age ${state.age}` : "Any age";
+  $("#ageVal").textContent = state.age ? selectedAgeText() : "Any age";
 
   // summary + removable pills
   const pills = [];
-  if(state.age) pills.push(["age",state.age,`Age ${state.age}`]);
+  if(state.age) pills.push(["age",state.age,selectedAgeText()]);
   ["setup","type","ind","mess","where","tags"].forEach(k=>state[k].forEach(v=>pills.push([k,v,LABEL[v]||v])));
   if(state.q) pills.push(["q","",`“${state.q}”`]);
   $("#summary").innerHTML = `<span>${list.length} of ${ACTIVITIES.length} activities</span>` +
@@ -828,17 +1046,26 @@ function splitTopLevel(text){
   }
   out.push(cur); return out;
 }
-function needsHTML(text){
+function needsHTML(text){ return listHTML(text, "commas"); }
+/* Bullet lists with optional mini-headings. mode "commas" splits an old one-line
+   entry on commas (supply lists); "sentences" splits it into sentences and treats
+   **Heading:** markers as mini-headings (easier/harder ideas). */
+function listHTML(text, mode){
   text = String(text || "").trim();
   if(!text || text === "—") return "<p>—</p>";
   let lines = text.split(/\n+/).map(l=>l.trim()).filter(Boolean);
-  if(lines.length === 1 && !/:$/.test(lines[0])){
+  if(lines.length === 1 && !/:$/.test(lines[0]) && mode === "sentences"){
+    lines = lines[0].split(/\*\*([^*]+?)\*\*/).flatMap((part, i) => {
+      if(i % 2 === 1) return [part.replace(/:?\s*$/, ":")];
+      return part.replace(/^\s*:\s*/, "").split(/(?<=[.!?])\s+(?=[A-Z“"(])/).map(x=>x.trim()).filter(Boolean);
+    });
+  } else if(lines.length === 1 && !/:$/.test(lines[0])){
     lines = lines[0].split(/\.\s+(?=[A-Z])/).flatMap(sentence => {
       const m = sentence.match(/^([A-Z][^:,]{0,40}):\s*(.+)$/);
       return m ? [m[1] + ":", ...splitTopLevel(m[2])] : splitTopLevel(sentence);
     });
   }
-  const clean = l => l.trim().replace(/^[-•*]\s*/, "").replace(/^(and|or)\s+/i, "").replace(/\.$/, "").trim();
+  const clean = l => l.trim().replace(/^(?:[-•]|\*(?=\s))\s*/, "").replace(/^(and|or)\s+/i, "").replace(/\.$/, "").trim();
   const groups = []; let cur = {head:"", items:[]};
   lines.map(clean).filter(Boolean).forEach(l => {
     if(/:$/.test(l)){ if(cur.head || cur.items.length) groups.push(cur); cur = {head:l.slice(0,-1), items:[]}; }
@@ -869,21 +1096,25 @@ function openDetail(id){
         <span class="m time">Play: ${esc(a.time)}</span>
         <span class="m mess">${esc(a.mess)}</span>
       </div>
+      <div class="d-actions top">
+        <button data-fav="${a.id}" id="d-favbtn">${isFav(a)?"⭐ Saved":"☆ Save to favorites"}</button>
+        <button data-done="${a.id}" id="d-donebtn">${isDone(a)?"✅ Completed":"☐ Mark as completed"}</button>
+        ${src}
+      </div>
     </div>
     <div class="d-body">
       <h5>How much help</h5><p>${md(a.indText||a.independence)}</p>
       <h5>What you need</h5>${needsHTML(a.need)}
       <h5>What to do</h5><ol class="steps">${a.steps.map(stepHTML).join("")}</ol>
-      ${a.easier?`<h5>Make it easier</h5><p>${md(a.easier)}</p>`:""}
-      ${a.harder?`<h5>Make it harder</h5><p>${md(a.harder)}</p>`:""}
+      ${a.easier?`<h5>Make it easier</h5>${listHTML(a.easier,"sentences")}`:""}
+      ${a.harder?`<h5>Make it harder</h5>${listHTML(a.harder,"sentences")}`:""}
       ${a.notes?`<h5>Good to know</h5><div class="note">${md(a.notes)}</div>`:""}
       <h5>Tags</h5><div class="types">${uniq([...a.types,...a.where,...a.tags]).map(t=>`<span class="t">${esc(t)}</span>`).join("")}</div>
-      <div class="d-actions">
-        <button data-fav="${a.id}">${isFav(a)?"⭐ Saved":"☆ Save to favorites"}</button>
-        ${src}
-      </div>
+      <h5 class="rv-title">Review this activity</h5>
+      <div id="reviewBox" class="reviews"><p class="rv-muted">Loading reviews…</p></div>
     </div>`;
   if(!d.open) d.showModal();
+  openReviews(a.id);
   d.scrollTop = 0;
   try{ history.replaceState(null,"","#"+a.id); }catch(e){}
 }
@@ -892,6 +1123,7 @@ function openDetail(id){
    "alias" (older favorites were saved that way). */
 function isFav(a){ return favs.has(a.id) || (!!a.alias && favs.has(a.alias)); }
 function migrateFavs(){
+  migrateDone();
   // Swap any title-based favorites over to the activity's permanent ID
   const moves = ACTIVITIES.filter(a => a.alias && favs.has(a.alias) && a.alias !== a.id);
   if(!moves.length) return;
@@ -901,6 +1133,15 @@ function migrateFavs(){
       .then(({error}) => { if(!error) sb.from("favorites").delete().eq("user_id", user.id).in("activity_id", moves.map(a=>a.alias)).then(()=>{}); });
   } else store.set("kwb-favs", [...favs]);
   render();
+}
+function migrateDone(){
+  const moves = ACTIVITIES.filter(a => a.alias && done.has(a.alias) && a.alias !== a.id);
+  if(!moves.length) return;
+  moves.forEach(a => { done.delete(a.alias); done.add(a.id); });
+  if(user){
+    sb.from("completed").upsert(moves.map(a=>({user_id:user.id, activity_id:a.id})), {onConflict:"user_id,activity_id", ignoreDuplicates:true})
+      .then(({error}) => { if(!error) sb.from("completed").delete().eq("user_id", user.id).in("activity_id", moves.map(a=>a.alias)).then(()=>{}); });
+  } else store.set("kwb-done", [...done]);
 }
 function toggleFav(id){
   const a = ACTIVITIES.find(x=>x.id===id) || {id};
@@ -923,7 +1164,12 @@ function toggleFav(id){
 }
 function afterFavChange(id){
   render();
-  if($("#detail").open && id) openDetail(id);
+  // Update just the pop-up's buttons, so a half-written review isn't lost
+  const a = ACTIVITIES.find(x=>x.id===id);
+  if($("#detail").open && a && $("#d-favbtn")){
+    $("#d-favbtn").textContent = isFav(a) ? "⭐ Saved" : "☆ Save to favorites";
+    $("#d-donebtn").textContent = isDone(a) ? "✅ Completed" : "☐ Mark as completed";
+  }
 }
 
 /* ---------- Accounts (Supabase) ---------- */
@@ -940,8 +1186,8 @@ function updateAccountUI(){
   b.classList.toggle("in", !!user);
   b.textContent = user ? `👋 ${displayName(user)}` : "👤 Sign in";
   $("#favNote").innerHTML = user
-    ? "Tap the star on any activity to save it here. Your favorites are saved to your account."
-    : `Tap the star on any activity to save it here. Right now favorites are only saved on this device.<span class="signin-cta">Sign in to keep them on every device <button type="button" data-signin>Sign in</button></span>`;
+    ? "Tap ⭐ to save an activity to your favorites, and ✓ to mark it as completed. Both are saved to your account."
+    : `Tap ⭐ to save an activity to your favorites, and ✓ to mark it as completed. Right now they're only saved on this device.<span class="signin-cta">Sign in to keep them on every device <button type="button" data-signin>Sign in</button></span>`;
 }
 function setAuthMode(m){
   authMode = m;
@@ -976,6 +1222,14 @@ async function loadAccountFavs(){
   const { data, error } = await sb.from("favorites").select("activity_id");
   if(error){ toast("Couldn't load your favorites. Try refreshing."); return; }
   favs = new Set(data.map(r=>r.activity_id));
+  // Completed activities: same idea
+  const localDone = store.get("kwb-done", []);
+  if(localDone.length){
+    const { error: e2 } = await sb.from("completed").upsert(localDone.map(id=>({user_id:user.id, activity_id:id})), {onConflict:"user_id,activity_id", ignoreDuplicates:true});
+    if(!e2) store.set("kwb-done", []);
+  }
+  const res = await sb.from("completed").select("activity_id");
+  if(!res.error) done = new Set(res.data.map(r=>r.activity_id));
   render(); migrateFavs();
 }
 if(sb){
@@ -984,8 +1238,10 @@ if(sb){
     user = session ? session.user : null;
     updateAccountUI();
     if(user && user.id !== was){ setTimeout(()=>{ loadAccountFavs(); loadMyPlaces(); }, 0); }
-    if(!user && was){ favs = new Set(store.get("kwb-favs", [])); render(); myPlaces = []; }
+    if(!user && was){ favs = new Set(store.get("kwb-favs", [])); done = new Set(store.get("kwb-done", [])); render(); myPlaces = []; }
     if(typeof renderMyPlaces === "function") renderMyPlaces();
+    if(typeof openReviews === "function" && $("#detail").open && rv.actId) openReviews(rv.actId);
+    if(typeof checkAdmin === "function" && (user ? user.id : null) !== was) setTimeout(checkAdmin, 0);
   });
   $("#authForm").addEventListener("submit", async e=>{
     e.preventDefault();
@@ -1098,17 +1354,268 @@ $("#myPlaces").addEventListener("submit", async e=>{
 });
 renderMyPlaces();
 
+/* ---------- Reviews (with photos, public or private) ---------- */
+var MAX_PHOTOS = 4;
+var reviewSummary = {};          // activity id -> {n, sum, rated}
+var rv = { actId:null, rows:[], urls:{}, editing:false, rating:0, isPublic:true, keep:[], newFiles:[], busy:false };
+function ratingBadge(a){
+  const s = reviewSummary[a.id]; if(!s || !s.n) return "";
+  return s.rated ? `<span class="m rate">★ ${(s.sum/s.rated).toFixed(1)} (${s.n})</span>` : `<span class="m rate">💬 ${s.n}</span>`;
+}
+async function loadReviewSummary(){
+  if(!sb) return;
+  const { data, error } = await sb.from("reviews").select("activity_id,rating").eq("is_public", true).eq("status", "approved");
+  if(error) return;
+  reviewSummary = {};
+  data.forEach(r => { const s = reviewSummary[r.activity_id] ||= {n:0,sum:0,rated:0}; s.n++; if(r.rating){ s.sum += r.rating; s.rated++; } });
+  render();
+}
+const starsText = n => "★".repeat(n) + "☆".repeat(5-n);
+const fmtDate = d => new Date(d).toLocaleDateString(undefined, {month:"short", day:"numeric", year:"numeric"});
+async function openReviews(actId){
+  Object.assign(rv, { actId, rows:[], urls:{}, editing:false, newFiles:[], keep:[], busy:false });
+  const box = $("#reviewBox"); if(!box) return;
+  if(!sb){ box.innerHTML = `<p class="rv-muted">Reviews aren't available right now.</p>`; return; }
+  const { data, error } = await sb.from("reviews")
+    .select("id,user_id,display_name,rating,body,is_public,status,photos,created_at,updated_at")
+    .eq("activity_id", actId).order("created_at", {ascending:false});
+  if(rv.actId !== actId) return;              // user opened another activity meanwhile
+  if(error){ box.innerHTML = `<p class="rv-muted">Couldn't load reviews. Try again later.</p>`; return; }
+  rv.rows = data;
+  const paths = data.flatMap(r => r.photos || []);
+  if(paths.length){
+    const { data: signed } = await sb.storage.from("review-photos").createSignedUrls(paths, 3600);
+    (signed || []).forEach(x => { if(x.signedUrl) rv.urls[x.path] = x.signedUrl; });
+  }
+  renderReviews();
+}
+function photoHTML(path, removable){
+  const url = rv.urls[path]; if(!url) return "";
+  return `<div class="rv-ph"><a href="${esc(url)}" target="_blank" rel="noopener"><img src="${esc(url)}" alt="Review photo" loading="lazy"></a>${removable?`<button type="button" data-rvrmkeep="${esc(path)}" aria-label="Remove photo">✕</button>`:""}</div>`;
+}
+function reviewCard(r, mine){
+  return `<div class="rv ${mine?"mine":""}">
+    <div class="rv-head">
+      <span class="rv-name">${esc(r.display_name || "A parent")}${mine?" (you)":""}</span>
+      ${r.rating?`<span class="rv-stars" aria-label="${r.rating} out of 5 stars">${starsText(r.rating)}</span>`:""}
+      <span class="rv-date">${fmtDate(r.created_at)}</span>
+      ${mine?(!r.is_public?`<span class="rv-badge priv">🔒 Private: only you can see this</span>`
+        : r.status==="approved"?`<span class="rv-badge">🌎 Public</span>`
+        : r.status==="rejected"?`<span class="rv-badge no">Not approved: only you can see this</span>`
+        : `<span class="rv-badge wait">⏳ Public once approved: only you can see it for now</span>`):""}
+    </div>
+    ${r.body?`<p class="rv-body">${esc(r.body)}</p>`:""}
+    ${(r.photos||[]).length?`<div class="rv-photos">${r.photos.map(p=>photoHTML(p,false)).join("")}</div>`:""}
+    ${mine?`<div class="rv-actions"><button type="button" data-rvedit>✏️ Edit</button><button type="button" data-rvdelete>🗑️ Delete</button></div>`:""}
+  </div>`;
+}
+function formHTML(existing){
+  const photosLeft = MAX_PHOTOS - rv.keep.length - rv.newFiles.length;
+  return `<form class="rv-form" id="rvForm" novalidate>
+    <div><span class="lbl" style="font-weight:800;font-size:14px">${existing?"Edit your review":"How did it go?"}</span>
+      <div class="rv-stars-in" role="radiogroup" aria-label="Rating">${[1,2,3,4,5].map(n=>`<button type="button" data-rvstar="${n}" class="${n<=rv.rating?"on":""}" aria-label="${n} star${n>1?"s":""}">★</button>`).join("")}
+      <span class="rv-muted" style="font-size:13px">${rv.rating?"":"(optional)"}</span></div>
+    </div>
+    <div><label class="lbl" for="rvText">Your review &amp; suggestions</label>
+      <textarea id="rvText" maxlength="4000" placeholder="What did your kids love? Any tips, changes, or ways you made it easier or harder?">${esc(existing ? existing.body : (rv.draft || ""))}</textarea></div>
+    <div><span class="lbl" style="font-weight:800;font-size:14px">Photos <span class="rv-muted" style="font-weight:600">(up to ${MAX_PHOTOS})</span></span>
+      <div class="rv-photos">
+        ${rv.keep.map(p=>photoHTML(p,true)).join("")}
+        ${rv.newFiles.map((f,i)=>`<div class="rv-ph"><img src="${f.preview}" alt="New photo"><button type="button" data-rvrmnew="${i}" aria-label="Remove photo">✕</button></div>`).join("")}
+      </div>
+      ${photosLeft>0?`<label class="rv-add" style="margin-top:8px">📷 Add photos<input type="file" id="rvFiles" accept="image/*" multiple></label>`:""}
+    </div>
+    <div class="rv-vis" role="radiogroup" aria-label="Who can see this review">
+      <label><input type="radio" name="rvVis" value="public" ${rv.isPublic?"checked":""}><span><b>🌎 Public</b><br>Everyone can see this review and its photos after a quick approval.</span></label>
+      <label><input type="radio" name="rvVis" value="private" ${rv.isPublic?"":"checked"}><span><b>🔒 Private</b><br>Only you can see it, like a personal journal.</span></label>
+    </div>
+    ${rv.isPublic && (rv.keep.length || rv.newFiles.length) ? `<p class="rv-warn">Heads up: public photos can be seen by anyone. Choose Private if your photos show your kids' faces and you'd rather keep them to yourself.</p>`:""}
+    <p class="rv-err" id="rvErr" hidden></p>
+    <div class="rv-submit">
+      ${existing?`<button type="button" class="cancel" data-rvcancel>Cancel</button>`:""}
+      <button type="submit" class="post" ${rv.busy?"disabled":""}>${rv.busy?"Saving…":existing?"Save changes":"Post review"}</button>
+    </div>
+  </form>`;
+}
+function renderReviews(){
+  const box = $("#reviewBox"); if(!box) return;
+  const draft = $("#rvText"); if(draft) rv.draft = draft.value;     // keep typing across re-renders
+  const mine = user ? rv.rows.find(r => r.user_id === user.id) : null;
+  const others = rv.rows.filter(r => r !== mine && r.is_public && r.status === "approved");
+  const pub = rv.rows.filter(r => r.is_public && r.status === "approved"), rated = pub.filter(r => r.rating);
+  const avg = rated.length ? rated.reduce((t,r)=>t+r.rating,0)/rated.length : 0;
+  let html = pub.length
+    ? `<div class="rv-summary">${rated.length?`<span class="stars">${starsText(Math.round(avg))}</span> ${avg.toFixed(1)} · `:""}${pub.length} public review${pub.length>1?"s":""}</div>`
+    : `<p class="rv-muted">No public reviews yet.${user?" Be the first!":""}</p>`;
+  if(!user) html += `<div><button class="btn" type="button" data-signin>👤 Sign in to write a review</button></div>`;
+  else if(mine && !rv.editing) html += reviewCard(mine, true);
+  else html += formHTML(rv.editing ? mine : null);
+  html += others.map(r => reviewCard(r, false)).join("");
+  box.innerHTML = html;
+  const ta = $("#rvText"); if(ta && rv.draft !== undefined && !rv.editing) ta.value = rv.draft;
+}
+async function shrinkPhoto(file){
+  // Resize to max 1600px and save as JPEG so uploads stay small
+  try{
+    const bmp = await createImageBitmap(file);
+    const scale = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+    const c = document.createElement("canvas");
+    c.width = Math.round(bmp.width*scale); c.height = Math.round(bmp.height*scale);
+    c.getContext("2d").drawImage(bmp, 0, 0, c.width, c.height);
+    return await new Promise(res => c.toBlob(res, "image/jpeg", 0.82));
+  }catch(e){
+    return /^image\/(jpeg|png|webp)$/.test(file.type) && file.size <= 5*1024*1024 ? file : null;
+  }
+}
+$("#detail").addEventListener("click", async e=>{
+  const t = e.target.closest("button"); if(!t || !$("#reviewBox")) return;
+  if(t.dataset.rvstar){ const n = +t.dataset.rvstar; rv.rating = rv.rating === n ? 0 : n; return renderReviews(); }
+  if(t.hasAttribute("data-rvedit")){
+    const mine = rv.rows.find(r => r.user_id === user.id);
+    Object.assign(rv, { editing:true, rating:mine.rating||0, isPublic:mine.is_public, keep:[...(mine.photos||[])], newFiles:[], draft:undefined });
+    return renderReviews();
+  }
+  if(t.hasAttribute("data-rvcancel")){ rv.editing = false; rv.newFiles = []; return renderReviews(); }
+  if(t.dataset.rvrmkeep){ e.preventDefault(); rv.keep = rv.keep.filter(p => p !== t.dataset.rvrmkeep); return renderReviews(); }
+  if(t.dataset.rvrmnew){ rv.newFiles.splice(+t.dataset.rvrmnew, 1); return renderReviews(); }
+  if(t.hasAttribute("data-rvdelete")){
+    const mine = rv.rows.find(r => r.user_id === user.id);
+    if(!confirm("Delete your review and its photos? This can't be undone.")) return;
+    if(mine.photos?.length) await sb.storage.from("review-photos").remove(mine.photos);
+    const { error } = await sb.from("reviews").delete().eq("id", mine.id);
+    if(error) return toast("Couldn't delete that. Try again.");
+    toast("Review deleted."); rv.rating = 0; rv.draft = ""; await openReviews(rv.actId); loadReviewSummary();
+
+  }
+});
+$("#detail").addEventListener("change", async e=>{
+  const t = e.target;
+  if(t.name === "rvVis"){ rv.isPublic = t.value === "public"; return renderReviews(); }
+  if(t.id === "rvFiles"){
+    const room = MAX_PHOTOS - rv.keep.length - rv.newFiles.length;
+    const files = [...t.files].filter(f => f.type.startsWith("image/")).slice(0, room);
+    if(t.files.length > room) toast(`You can add up to ${MAX_PHOTOS} photos per review.`);
+    files.forEach(f => rv.newFiles.push({ file:f, preview:URL.createObjectURL(f) }));
+    renderReviews();
+  }
+});
+$("#detail").addEventListener("submit", async e=>{
+  if(e.target.id !== "rvForm") return;
+  e.preventDefault();
+  const body = $("#rvText").value.trim(), err = $("#rvErr");
+  const fail = m => { err.textContent = m; err.hidden = false; };
+  if(!body && !rv.rating && !rv.keep.length && !rv.newFiles.length) return fail("Add a few words, a star rating, or a photo first.");
+  rv.draft = body; rv.busy = true; renderReviews();
+  const mine = rv.rows.find(r => r.user_id === user.id);
+  const newId = () => crypto.randomUUID ? crypto.randomUUID() : "10000000-1000-4000-8000-100000000000".replace(/[018]/g, c => (c ^ Math.random()*16 >> c/4).toString(16));
+  const saved = { id: mine ? mine.id : newId() };
+  try{
+    // Upload new photos into this person's own folder first, then save the review in one go
+    const uploaded = [];
+    for(const nf of rv.newFiles){
+      const blob = await shrinkPhoto(nf.file);
+      if(!blob){ toast("One photo couldn't be used. Try a JPG or PNG."); continue; }
+      const path = `${user.id}/${saved.id}/${newId()}.jpg`;
+      const up = await sb.storage.from("review-photos").upload(path, blob, { contentType: blob.type || "image/jpeg", upsert:false });
+      if(up.error) toast("A photo didn't upload. Try a smaller one."); else uploaded.push(path);
+    }
+    const photos = [...(mine ? rv.keep : []), ...uploaded].slice(0, MAX_PHOTOS);
+    const row = { activity_id: rv.actId, user_id: user.id, display_name: displayName(user), rating: rv.rating || null, body, is_public: rv.isPublic, photos };
+    const res = mine
+      ? await sb.from("reviews").update({ ...row, updated_at: new Date().toISOString() }).eq("id", mine.id)
+      : await sb.from("reviews").insert({ id: saved.id, ...row });
+    if(res.error){ if(uploaded.length) sb.storage.from("review-photos").remove(uploaded); throw res.error; }
+    // Remove photos the person took out while editing
+    const removed = (mine?.photos || []).filter(p => !rv.keep.includes(p));
+    if(removed.length) await sb.storage.from("review-photos").remove(removed);
+    toast(rv.isPublic && !isAdmin
+      ? "Thanks! Your review will show publicly once it's approved. 🎉"
+      : mine ? "Review updated." : "Thanks for your review! 🎉");
+    rv.draft = ""; rv.rating = 0;
+    await openReviews(rv.actId); loadReviewSummary();
+  }catch(ex){
+    rv.busy = false; renderReviews();
+    const err2 = $("#rvErr"); if(err2){ err2.textContent = "Couldn't save your review. Check your connection and try again."; err2.hidden = false; }
+  }
+});
+loadReviewSummary();
+
+/* ---------- Approving public reviews (approvers only) ---------- */
+var isAdmin = false;
+async function checkAdmin(){
+  isAdmin = false;
+  if(sb && user){
+    const { data } = await sb.from("admins").select("user_id").eq("user_id", user.id);
+    isAdmin = !!(data && data.length);
+  }
+  $("#approveTab").hidden = !isAdmin;
+  if(isAdmin) refreshPendingCount();
+  if(currentView === "approve") loadApprovals();
+}
+async function refreshPendingCount(){
+  const { count } = await sb.from("reviews").select("id", { count:"exact", head:true }).eq("is_public", true).eq("status", "pending");
+  const b = $("#pendCount"); b.textContent = count || ""; b.hidden = !count;
+}
+const titleFor = id => (ACTIVITIES.find(a => a.id === id || a.alias === id) || {}).title || id;
+async function loadApprovals(){
+  const box = $("#approveList");
+  if(!user){ box.innerHTML = `<div class="panel"><p class="rv-muted">Sign in with an approver account to review submissions.</p><button class="btn" data-signin>👤 Sign in</button></div>`; return; }
+  if(!isAdmin){ box.innerHTML = `<div class="panel"><p class="rv-muted">This page is only for The Bored Board's approvers.</p></div>`; return; }
+  box.innerHTML = `<p class="rv-muted">Loading…</p>`;
+  const [pend, recent] = await Promise.all([
+    sb.from("reviews").select("*").eq("is_public", true).eq("status", "pending").order("created_at"),
+    sb.from("reviews").select("*").eq("is_public", true).neq("status", "pending").order("reviewed_at", { ascending:false, nullsFirst:false }).limit(15),
+  ]);
+  if(pend.error){ box.innerHTML = `<p class="rv-muted">Couldn't load reviews. Try refreshing.</p>`; return; }
+  const all = [...pend.data, ...(recent.data || [])];
+  const paths = all.flatMap(r => r.photos || []);
+  if(paths.length){
+    const { data: signed } = await sb.storage.from("review-photos").createSignedUrls(paths, 3600);
+    (signed || []).forEach(x => { if(x.signedUrl) rv.urls[x.path] = x.signedUrl; });
+  }
+  const card = (r, pending) => `<div class="ap-card">
+    <h3><button type="button" data-open="${esc(r.activity_id)}">${esc(titleFor(r.activity_id))}</button></h3>
+    <div class="rv-head">
+      <span class="rv-name">${esc(r.display_name || "A parent")}</span>
+      ${r.rating?`<span class="rv-stars">${starsText(r.rating)}</span>`:""}
+      <span class="rv-date">${fmtDate(r.updated_at || r.created_at)}</span>
+      ${pending?"":r.status==="approved"?`<span class="rv-badge">✅ Approved</span>`:`<span class="rv-badge no">Not approved</span>`}
+    </div>
+    ${r.body?`<p class="rv-body">${esc(r.body)}</p>`:`<p class="rv-muted">(No written review)</p>`}
+    ${(r.photos||[]).length?`<div class="rv-photos">${r.photos.map(p=>photoHTML(p,false)).join("")}</div>`:""}
+    <div class="ap-btns">
+      ${r.status!=="approved"?`<button type="button" class="yes" data-moderate="approved" data-rid="${r.id}">✅ Approve</button>`:""}
+      ${r.status!=="rejected"?`<button type="button" class="no" data-moderate="rejected" data-rid="${r.id}">${r.status==="approved"?"🙈 Hide from site":"✋ Don't approve"}</button>`:""}
+    </div>
+  </div>`;
+  box.innerHTML = (pend.data.length
+      ? pend.data.map(r => card(r, true)).join("")
+      : `<div class="panel"><p class="rv-muted" style="margin:0">🎉 All caught up. Nothing is waiting for approval.</p></div>`)
+    + (recent.data && recent.data.length ? `<h3 class="ap-sub">Recently reviewed</h3>` + recent.data.map(r => card(r, false)).join("") : "");
+  refreshPendingCount();
+}
+document.addEventListener("click", async e=>{
+  const t = e.target.closest("button[data-moderate]"); if(!t) return;
+  t.disabled = true;
+  const { error } = await sb.from("reviews").update({ status: t.dataset.moderate }).eq("id", t.dataset.rid);
+  if(error){ t.disabled = false; return toast("Couldn't update that review. Try again."); }
+  toast(t.dataset.moderate === "approved" ? "Approved. It's now live on the site." : "Okay, it won't show on the site.");
+  loadApprovals(); loadReviewSummary();
+});
+
 /* ---------- Pages (Activities / Favorites / Places) ---------- */
-const VIEWS = ["activities","favorites","places"];
+const VIEWS = ["activities","yours","places","approve"];
 let currentView = "activities";
 function showView(v){
   if(!VIEWS.includes(v)) v = "activities";
   currentView = v;
   document.querySelectorAll("nav.tabs button[data-view]").forEach(b=>b.classList.toggle("on", b.dataset.view===v));
   VIEWS.forEach(x=>$("#view-"+x).hidden = x!==v);
+  if(v === "approve") loadApprovals();
 }
 function routeFromHash(){
-  const h = decodeURIComponent(location.hash.slice(1));
+  let h = decodeURIComponent(location.hash.slice(1));
+  if(h === "favorites") h = "yours";   // old bookmarks
   if(VIEWS.includes(h)) { showView(h); if($("#detail").open) $("#detail").close(); return; }
   if(h && ACTIVITIES.some(a=>a.id===h)) { openDetail(h); return; }
   showView("activities");
@@ -1122,6 +1629,17 @@ document.addEventListener("click", e=>{
   if(t.dataset.mode) return setAuthMode(t.dataset.mode);
   if(t.hasAttribute("data-authclose")) return $("#authDlg").close();
   if(t.dataset.fav){ e.stopPropagation(); return toggleFav(t.dataset.fav); }
+  if(t.dataset.done){ e.stopPropagation(); return toggleDone(t.dataset.done); }
+  if(t.dataset.sechide){
+    const k = t.dataset.sechide, hide = !$("#body-"+k).hidden;
+    $("#body-"+k).hidden = hide; store.set("kwb-hide-"+k, hide);
+    t.textContent = hide ? "Show ▾" : "Hide ▴"; t.setAttribute("aria-expanded", String(!hide)); return;
+  }
+  if(t.dataset.secfilters){
+    const k = t.dataset.secfilters, p = $("#sf-"+k); p.hidden = !p.hidden;
+    t.setAttribute("aria-expanded", String(!p.hidden)); return;
+  }
+  if(t.dataset.secclear) return clearSection(t.dataset.secclear);
   if(t.dataset.open) return openDetail(t.dataset.open);
   if(t.hasAttribute("data-close")) return $("#detail").close();
   if(t.dataset.fgroup){
@@ -1131,7 +1649,9 @@ document.addEventListener("click", e=>{
     return;
   }
   if(t.classList.contains("chip")){
-    const {k,v} = t.dataset; const arr = state[k];
+    const {k,v,sec} = t.dataset;
+    if(sec){ const st = secState[sec]; st[k] = st[k].includes(v) ? st[k].filter(x=>x!==v) : [...st[k],v]; return renderSections(); }
+    const arr = state[k];
     state[k] = arr.includes(v) ? arr.filter(x=>x!==v) : [...arr,v];
     state.quick = null; return render();
   }
@@ -1170,7 +1690,7 @@ $("#sort").addEventListener("change", e=>{ state.sort=e.target.value; render(); 
 $("#clearAll").addEventListener("click", clearAll);
 $("#toggleFilters").addEventListener("click", ()=>$("#filters").classList.toggle("open-mobile"));
 $("#surprise").addEventListener("click", ()=>{
-  const pool = ACTIVITIES.filter(matches); const list = pool.length?pool:ACTIVITIES;
+  const pool = ACTIVITIES.filter(a=>matches(a)); const list = pool.length?pool:ACTIVITIES;
   openDetail(list[Math.floor(Math.random()*list.length)].id);
 });
 
@@ -1285,7 +1805,7 @@ function rowToActivity(r){
   const setup = pickFrom(r["Setup"], ORDER.setup, "Quick Setup");
   const setupText = r["Setup Time"] || "";
   const firstNum = parseFloat((setupText.match(/[\d.]+/g)||[]).pop());
-  const ageMin = parseFloat(r["Age Min"]) || 1, ageMax = parseFloat(r["Age Max"]) || 12;
+  const ageMin = parseAge(r["Age Min"], 1), ageMax = parseAge(r["Age Max"], 12);
   const steps = (r["What To Do"]||"").split(/\n+/).map(x=>x.trim()).filter(Boolean).map(line=>{
     const sub = line.match(/^["“*]*([^"“”*:]{1,60}):["”*]*$/);
     if(sub) return [sub[1].trim(), ""];
