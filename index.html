@@ -848,6 +848,8 @@ function rowToActivity(r){
   const firstNum = parseFloat((setupText.match(/[\d.]+/g)||[]).pop());
   const ageMin = parseFloat(r["Age Min"]) || 1, ageMax = parseFloat(r["Age Max"]) || 12;
   const steps = (r["What To Do"]||"").split(/\n+/).map(x=>x.trim()).filter(Boolean).map(line=>{
+    const sub = line.match(/^["“*]*([^"“”*:]{1,60}):["”*]*$/);
+    if(sub) return [sub[1].trim(), ""];
     const m = line.match(/^([^:“"*]{1,45}):\s+(.+)$/);
     return (m && m[1].trim().split(/\s+/).length <= 6) ? [m[1].trim(), m[2]] : line;
   });
