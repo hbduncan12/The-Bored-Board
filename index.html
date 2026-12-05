@@ -810,7 +810,7 @@ function fmtAge(y, plain){
 }
 const ageLabel = a => {
   const lo = fmtAge(a.ageMin), hi = fmtAge(a.ageMax);
-  if(a.ageMin < 1) return a.ageMax >= 12 ? `${lo}+` : (a.ageMax < 1 ? `${lo}–${hi}` : `${lo}–${hi} yrs`);
+  if(a.ageMin < 1) return a.ageMax >= 12 ? `${lo}+` : (a.ageMax < 1 ? `${lo}–${hi}` : `${lo}–${hi} ${a.ageMax === 1 ? "yr" : "yrs"}`);
   return a.ageMax >= 12 ? `Ages ${lo}+` : `Ages ${lo}–${hi}`;
 };
 const selectedAge = () => AGE_STOPS[state.age];
@@ -1781,9 +1781,22 @@ function parseCSV(text){
   const head = (rows.shift() || []).map(h=>h.trim());
   return rows.filter(r=>r.some(c=>c.trim())).map(r=>Object.fromEntries(head.map((h,i)=>[h,(r[i]||"").trim()])));
 }
+/* Each tab's ID in the Google Sheet. The direct CSV export keeps every cell
+   exactly as typed (e.g. "9 months"), unlike the older query link, which
+   blanks out text in a column that is mostly numbers. */
+const SHEET_TABS = { "Activities": 0, "Places": 1180488464, "New From Form": 1674140804 };
 async function loadTab(name){
-  const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&headers=1&sheet=${encodeURIComponent(name)}&_=${Date.now()}`;
-  const res = await fetch(url);
+  const base = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/`;
+  if(name in SHEET_TABS){
+    try{
+      const res = await fetch(`${base}export?format=csv&gid=${SHEET_TABS[name]}&_=${Date.now()}`);
+      if(res.ok){
+        const text = await res.text();
+        if(!/^\s*<!doctype|^\s*<html/i.test(text)) return parseCSV(text.replace(/\r\n?/g, "\n"));
+      }
+    }catch(e){ /* fall back below */ }
+  }
+  const res = await fetch(`${base}gviz/tq?tqx=out:csv&headers=1&sheet=${encodeURIComponent(name)}&_=${Date.now()}`);
   if(!res.ok) throw new Error(name+" "+res.status);
   return parseCSV(await res.text());
 }
