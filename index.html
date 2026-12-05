@@ -31,6 +31,66 @@
   h1{margin:0;line-height:0}
   .banner h1 img{height:clamp(96px,15vw,170px);width:auto;max-width:100%;object-fit:contain}
   .tagline{color:var(--muted);margin:8px 0 0;font-weight:600}
+  /* Top bar + menu */
+  header.topbar{position:sticky;top:0;z-index:40;padding:0;background:rgba(251,246,238,.92);backdrop-filter:saturate(1.2) blur(8px);-webkit-backdrop-filter:saturate(1.2) blur(8px);transition:box-shadow .2s}
+  header.topbar.scrolled{box-shadow:0 6px 18px -12px rgba(43,42,51,.35)}
+  .topbar-in{display:grid;grid-template-columns:46px 1fr 46px;align-items:center;gap:12px;padding:10px 0}
+  .brandlink{all:unset;cursor:pointer;display:flex;align-items:center;justify-content:center;height:100%;grid-column:2;justify-self:center}
+  .menubtn{grid-column:3}
+  .brandlink img{height:clamp(76px,10vw,112px);width:auto;max-width:100%;display:block}
+  .brandlink:focus-visible,.menubtn:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:10px}
+  .menubtn{width:46px;height:46px;border-radius:12px;border:1.5px solid var(--line);background:#fff;display:grid;place-content:center;gap:5px;padding:0}
+  .menubtn span{display:block;width:22px;height:2.5px;border-radius:2px;background:var(--ink)}
+  .menubtn:hover{border-color:#d8ccb8}
+  .scrim{position:fixed;inset:0;background:rgba(30,25,20,.38);z-index:60}
+  .menu{position:fixed;top:0;right:0;bottom:0;width:min(320px,86vw);background:#fff;z-index:61;box-shadow:-8px 0 30px rgba(0,0,0,.15);padding:14px 14px 24px;display:flex;flex-direction:column;gap:2px;overflow-y:auto;animation:menuIn .18s ease-out}
+  @keyframes menuIn{from{transform:translateX(30px);opacity:0}to{transform:none;opacity:1}}
+  .menu-head{display:flex;align-items:center;justify-content:space-between;padding:4px 6px 10px;margin-bottom:4px;border-bottom:1px solid var(--line);font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-size:12px}
+  .menuclose{border:0;background:none;font-size:30px;line-height:1;width:40px;height:40px;border-radius:10px;color:var(--ink)}
+  .menuclose:hover{background:var(--bg)}
+  .menu > button[data-view]{border:0;background:none;text-align:left;padding:12px 14px;border-radius:12px;font-size:17px;font-weight:700;display:flex;align-items:center;gap:8px}
+  .menu > button[data-view]:hover{background:var(--bg)}
+  .menu > button[data-view].on{background:var(--teal-soft);color:#13595a}
+  .menu-sep{height:1px;background:var(--line);margin:8px 6px}
+  .menu .acct{margin:6px 6px 0;padding:12px 14px;border-radius:12px;font-weight:800;font-size:15px;border:1.5px solid var(--teal)}
+  /* Pages */
+  main.wrap{padding-top:8px}
+  .pagehead{margin:22px 0 4px}
+  .pagehead h2{font-family:Fraunces,Georgia,serif;font-size:clamp(26px,4vw,34px);margin:0 0 2px;line-height:1.15}
+  .pagehead p{color:var(--muted);margin:0;font-weight:600}
+  .panel.page{max-width:720px;margin:28px auto;padding:28px clamp(20px,4vw,40px)}
+  .panel.page h2{font-size:clamp(26px,4vw,34px);margin-bottom:10px}
+  .panel.page p{font-size:17px;line-height:1.65;margin:0 0 14px}
+  .hero{text-align:center;max-width:720px;margin:clamp(28px,6vw,64px) auto 26px}
+  .eyebrow{margin:0 0 10px;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+  .hero-title{font-family:Fraunces,Georgia,serif;font-size:clamp(32px,6vw,52px);line-height:1.08;margin:0 0 14px;letter-spacing:-.01em}
+  .hero-text{font-size:clamp(17px,2.2vw,19px);line-height:1.6;color:#4a4655;margin:0}
+  .homelinks{max-width:620px;margin:0 auto 56px;display:grid;gap:14px}
+  .homelink{display:flex;align-items:center;gap:16px;text-align:left;width:100%;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px;box-shadow:var(--shadow);transition:transform .15s,box-shadow .15s,border-color .15s}
+  .homelink:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(43,42,51,.1);border-color:#dccfb9}
+  .homelink:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+  .hl-ic{flex:none;width:54px;height:54px;border-radius:14px;display:grid;place-items:center}
+  .hl-a{background:var(--accent-soft);color:var(--accent)} .hl-y{background:var(--sun-soft);color:#a46d00} .hl-p{background:var(--teal-soft);color:var(--teal)}
+  .hl-txt{flex:1;display:flex;flex-direction:column;gap:2px}
+  .hl-txt b{font-size:19px}
+  .hl-txt small{font-size:15px;color:var(--muted);line-height:1.4}
+  .hl-go{font-size:22px;color:var(--muted);transition:transform .15s}
+  .homelink:hover .hl-go{transform:translateX(3px);color:var(--ink)}
+  /* Contact form */
+  .cform{display:grid;gap:16px;margin-top:8px}
+  .frow label{display:block;font-weight:800;font-size:15px;margin-bottom:6px}
+  .frow .opt{font-weight:600;color:var(--muted)}
+  .frow input,.frow textarea{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;font:inherit;background:#fff}
+  .frow textarea{resize:vertical;min-height:150px}
+  .frow input:focus,.frow textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-soft)}
+  .frow .bad{border-color:#c4473a}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .cactions .btn{padding:13px 22px;font-size:15px}
+  .cactions .btn:disabled{opacity:.6}
+  .fine{font-size:14px!important;color:var(--muted);margin:18px 0 0!important}
+  .cdone{text-align:center;padding:18px 0 4px}
+  .cdone-ic{width:56px;height:56px;margin:0 auto 10px;border-radius:50%;background:var(--leaf-soft);color:var(--leaf);display:grid;place-items:center;font-size:28px;font-weight:800}
+  .cdone h3{margin:0 0 6px;font-size:20px}
   nav.tabs{display:flex;gap:6px;margin:20px 0 0;flex-wrap:wrap}
   nav.tabs button{border:1.5px solid var(--line);background:#fff;padding:8px 14px;border-radius:999px;font-weight:700;font-size:14px}
   nav.tabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
@@ -285,28 +345,104 @@
 </head>
 <body>
 
-<div class="banner">
-  <h1><img src="banner.webp" alt="The Bored Board" width="1600" height="508"></h1>
-</div>
-<header class="wrap">
-  <div class="brand">
-    <div>
-      <p class="tagline">Find something to do in under a minute — filter by age, setup, mess and more.</p>
-    </div>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <button type="button" class="brandlink" data-view="home" aria-label="The Bored Board home">
+      <img src="banner.webp" alt="The Bored Board" width="1600" height="508">
+    </button>
+    <button type="button" class="menubtn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+      <span></span><span></span><span></span>
+    </button>
   </div>
-  <nav class="tabs" aria-label="Sections">
-    <button data-view="activities" class="on">🎲 Activities</button>
-    <button data-view="yours">📋 Your Activities</button>
-    <button data-view="places">📍 Cheap Places to Go</button>
-    <button data-view="approve" id="approveTab" hidden>🛡️ Approve Reviews <span class="pend" id="pendCount" hidden></span></button>
-    <button id="acctBtn" class="acct" hidden>👤 Sign in</button>
-  </nav>
 </header>
+<div class="scrim" id="menuScrim" hidden></div>
+<nav class="menu" id="menu" aria-label="Main menu" hidden>
+  <div class="menu-head">
+    <span>Menu</span>
+    <button type="button" class="menuclose" data-menuclose aria-label="Close menu">&times;</button>
+  </div>
+  <button type="button" data-view="home">Home</button>
+  <button type="button" data-view="activities">Activities</button>
+  <button type="button" data-view="yours">Your Activities</button>
+  <button type="button" data-view="places">Cheap Places to Go</button>
+  <div class="menu-sep"></div>
+  <button type="button" data-view="about">About Us</button>
+  <button type="button" data-view="contact">Contact</button>
+  <button type="button" data-view="approve" id="approveTab" hidden>Approve Reviews <span class="pend" id="pendCount" hidden></span></button>
+  <div class="menu-sep"></div>
+  <button type="button" id="acctBtn" class="acct" hidden>Sign in</button>
+</nav>
 
 <main class="wrap">
 
+<!-- ===================== HOME ===================== -->
+<section id="view-home" hidden>
+  <div class="hero">
+    <p class="eyebrow">Kids' activities · Newborn to age 12</p>
+    <h2 class="hero-title">Beat boredom in under a minute.</h2>
+    <p class="hero-text">The Bored Board is a hand-picked collection of simple activities and low-cost outings for kids. Search and filter by age, setup time, mess level and how much help they'll need, and find something that works right now with what you already have at home.</p>
+  </div>
+  <div class="homelinks">
+    <button type="button" class="homelink" data-view="activities">
+      <span class="hl-ic hl-a" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
+      <span class="hl-txt"><b>Activities</b><small><span id="homeCount">Lots of</span> ideas to search and filter by age, setup, mess and more</small></span>
+      <span class="hl-go" aria-hidden="true">&rarr;</span>
+    </button>
+    <button type="button" class="homelink" data-view="yours">
+      <span class="hl-ic hl-y" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg></span>
+      <span class="hl-txt"><b>Your Activities</b><small>Your saved favorites and the activities you've already done</small></span>
+      <span class="hl-go" aria-hidden="true">&rarr;</span>
+    </button>
+    <button type="button" class="homelink" data-view="places">
+      <span class="hl-ic hl-p" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+      <span class="hl-txt"><b>Cheap Places to Go</b><small>Free and low-cost outings, plus a wheel to pick one for you</small></span>
+      <span class="hl-go" aria-hidden="true">&rarr;</span>
+    </button>
+  </div>
+</section>
+
+<!-- ===================== ABOUT ===================== -->
+<section id="view-about" hidden>
+  <article class="panel page">
+    <h2>About Us</h2>
+    <p>We're parents of young kids, and we know the moment well: someone says "I'm bored," and your mind goes completely blank.</p>
+    <p>Over time we started keeping a running list of activities that actually worked in our house. Quick setups, things made from what's already in the cupboard, ideas for a rainy afternoon or a long wait at the doctor's office. The list kept growing, friends and family kept asking for it, and it turned into The Bored Board.</p>
+    <p>Every activity here is something we'd happily do with our own kids. Each one is sorted by age, setup time, how much help kids need, and how big a mess it makes, so you can find the right thing in less than a minute instead of scrolling for an hour.</p>
+    <p>We hope it saves you a little time and gives your family a few more good memories. If you have a favorite activity, an idea, or feedback, we'd love to hear from you.</p>
+    <p><button type="button" class="btn" data-view="contact">Contact us</button></p>
+  </article>
+</section>
+
+<!-- ===================== CONTACT ===================== -->
+<section id="view-contact" hidden>
+  <div class="panel page">
+    <h2>Contact Us</h2>
+    <p class="sub">Questions, ideas for new activities, or something not working? Send us a note and we'll reply by email.</p>
+    <form id="contactForm" class="cform" novalidate>
+      <div class="frow"><label for="cName">Your name <span class="opt">(optional)</span></label><input id="cName" autocomplete="name" maxlength="80"></div>
+      <div class="frow"><label for="cEmail">Your email</label><input id="cEmail" type="email" autocomplete="email" maxlength="200" required></div>
+      <div class="frow"><label for="cSubject">Subject</label><input id="cSubject" maxlength="150" required></div>
+      <div class="frow"><label for="cMsg">Message</label><textarea id="cMsg" rows="7" maxlength="5000" required></textarea></div>
+      <div class="hp" aria-hidden="true"><label>Leave this empty <input id="cWeb" tabindex="-1" autocomplete="off"></label></div>
+      <p class="rv-err" id="cErr" role="alert" hidden></p>
+      <div class="cactions"><button class="btn" type="submit" id="cSend">Send message</button></div>
+    </form>
+    <div class="cdone" id="contactDone" hidden>
+      <div class="cdone-ic" aria-hidden="true">✓</div>
+      <h3>Thanks, your message is on its way.</h3>
+      <p>We'll reply to <b id="cDoneEmail"></b> as soon as we can.</p>
+      <button type="button" class="btn ghost" id="cAgain">Send another message</button>
+    </div>
+    <p class="fine">You can also email us directly at <a href="mailto:support@theboredboard.site">support@theboredboard.site</a>.</p>
+  </div>
+</section>
+
 <!-- ===================== ACTIVITIES VIEW ===================== -->
 <section id="view-activities">
+  <div class="pagehead">
+    <h2>Activities</h2>
+    <p>Find something to do in under a minute. Filter by age, setup, mess and more.</p>
+  </div>
   <div class="quick">
     <div class="quick-head">
       <h2>What should we do?</h2>
@@ -463,7 +599,7 @@
         <p><b>11. Applicability.</b> Some jurisdictions do not allow certain exclusions or limitations of liability; in those jurisdictions, our liability is limited to the smallest extent permitted by law. If any part of this Disclaimer is found unenforceable, the remaining parts remain in full force and effect. Your continued use of the Site constitutes acceptance of this Disclaimer as updated from time to time. If you do not agree, please do not use the Site.</p>
       </div>
     </details>
-    <p class="contact">Questions, ideas, or something not working? Email us at <a href="mailto:support@theboredboard.site">support@theboredboard.site</a></p>
+    <p class="contact">Questions, ideas, or something not working? <a href="#contact" data-golink="contact">Contact us</a> or email <a href="mailto:support@theboredboard.site">support@theboredboard.site</a></p>
     <p class="madewith">Made with love for our kids · © 2026 The Bored Board</p>
   </div>
 </footer>
@@ -1047,6 +1183,7 @@ function render(){
   document.querySelectorAll(".chip").forEach(c=>{ const st = c.dataset.sec ? secState[c.dataset.sec] : state; c.classList.toggle("on", st[c.dataset.k].includes(c.dataset.v)); });
   document.querySelectorAll(".qp").forEach(b=>b.classList.toggle("on", b.dataset.q===state.quick));
   $("#ageVal").textContent = state.age ? selectedAgeText() : "Any age";
+  $("#homeCount").textContent = ACTIVITIES.length;
 
   // summary + removable pills
   const pills = [];
@@ -1212,7 +1349,7 @@ function updateAccountUI(){
   const b = $("#acctBtn"); if(!sb){ b.hidden = true; return; }
   b.hidden = false;
   b.classList.toggle("in", !!user);
-  b.textContent = user ? `👋 ${displayName(user)}` : "👤 Sign in";
+  b.textContent = user ? `Signed in as ${displayName(user)}` : "Sign in or create an account";
   $("#favNote").innerHTML = user
     ? "Tap ⭐ to save an activity to your favorites, and ✓ to mark it as completed. Both are saved to your account."
     : `Tap ⭐ to save an activity to your favorites, and ✓ to mark it as completed. Right now they're only saved on this device.<span class="signin-cta">Sign in to keep them on every device <button type="button" data-signin>Sign in</button></span>`;
@@ -1632,12 +1769,18 @@ document.addEventListener("click", async e=>{
 });
 
 /* ---------- Pages (Activities / Favorites / Places) ---------- */
-const VIEWS = ["activities","yours","places","approve"];
-let currentView = "activities";
+const VIEWS = ["home","activities","yours","places","about","contact","approve"];
+let currentView = "home";
 function showView(v){
-  if(!VIEWS.includes(v)) v = "activities";
+  if(!VIEWS.includes(v)) v = "home";
+  const changed = currentView !== v;
   currentView = v;
-  document.querySelectorAll("nav.tabs button[data-view]").forEach(b=>b.classList.toggle("on", b.dataset.view===v));
+  document.querySelectorAll("#menu button[data-view]").forEach(b=>b.classList.toggle("on", b.dataset.view===v));
+  closeMenu();
+  if(changed) window.scrollTo(0, 0);
+  const titles = { home:"", activities:"Activities", yours:"Your Activities", places:"Cheap Places to Go", about:"About Us", contact:"Contact Us", approve:"Approve Reviews" };
+  document.title = titles[v] ? `${titles[v]} · The Bored Board` : "The Bored Board · Kids' activities for when they're bored";
+  if(v === "contact") prepContact();
   VIEWS.forEach(x=>$("#view-"+x).hidden = x!==v);
   if(v === "approve") loadApprovals();
 }
@@ -1645,15 +1788,73 @@ function routeFromHash(){
   let h = decodeURIComponent(location.hash.slice(1));
   if(h === "favorites") h = "yours";   // old bookmarks
   if(VIEWS.includes(h)) { showView(h); if($("#detail").open) $("#detail").close(); return; }
-  if(h && ACTIVITIES.some(a=>a.id===h)) { openDetail(h); return; }
-  showView("activities");
+  if(h && ACTIVITIES.some(a=>a.id===h)) { showView("activities"); openDetail(h); return; }
+  showView("home");
 }
 window.addEventListener("popstate", routeFromHash);
+
+/* ---------- Menu ---------- */
+function openMenu(){
+  $("#menu").hidden = false; $("#menuScrim").hidden = false;
+  $("#menuBtn").setAttribute("aria-expanded", "true");
+  const on = $("#menu button.on") || $("#menu button[data-view]"); on && on.focus();
+}
+function closeMenu(){
+  if($("#menu").hidden) return;
+  $("#menu").hidden = true; $("#menuScrim").hidden = true;
+  $("#menuBtn").setAttribute("aria-expanded", "false");
+}
+$("#menuScrim").addEventListener("click", closeMenu);
+// A soft shadow under the top bar only once the page is scrolled
+const onScroll = () => $("header.topbar").classList.toggle("scrolled", window.scrollY > 4);
+window.addEventListener("scroll", onScroll, { passive:true }); onScroll();
+document.addEventListener("keydown", e=>{ if(e.key === "Escape" && !$("#menu").hidden){ closeMenu(); $("#menuBtn").focus(); } });
+document.addEventListener("click", e=>{
+  const a = e.target.closest("a[data-golink]"); if(!a) return;
+  e.preventDefault(); showView(a.dataset.golink);
+  try{ history.pushState(null, "", "#" + a.dataset.golink); }catch(err){ location.hash = a.dataset.golink; }
+});
+
+/* ---------- Contact form (sent to support@theboredboard.site) ---------- */
+const CONTACT_URL = "https://bored-board-notify.hunterbduncan.workers.dev/contact";
+let contactOpenedAt = Date.now();
+function prepContact(){
+  contactOpenedAt = Date.now();
+  if(user && !$("#cEmail").value) $("#cEmail").value = user.email || "";
+  if(user && !$("#cName").value) $("#cName").value = (user.user_metadata && user.user_metadata.full_name) || "";
+}
+$("#contactForm").addEventListener("submit", async e=>{
+  e.preventDefault();
+  const f = { name:$("#cName").value.trim(), email:$("#cEmail").value.trim(), subject:$("#cSubject").value.trim(), message:$("#cMsg").value.trim(), website:$("#cWeb").value };
+  const err = $("#cErr");
+  const fail = (m, el) => { err.textContent = m; err.hidden = false; document.querySelectorAll(".cform .bad").forEach(x=>x.classList.remove("bad")); if(el){ el.classList.add("bad"); el.focus(); } };
+  if(!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(f.email)) return fail("Please enter a valid email address so we can reply.", $("#cEmail"));
+  if(!f.subject) return fail("Please add a subject.", $("#cSubject"));
+  if(f.message.length < 5) return fail("Please write a message.", $("#cMsg"));
+  err.hidden = true; document.querySelectorAll(".cform .bad").forEach(x=>x.classList.remove("bad"));
+  const btn = $("#cSend"); btn.disabled = true; btn.textContent = "Sending…";
+  try{
+    const res = await fetch(CONTACT_URL, { method:"POST", headers:{ "Content-Type":"application/json" }, body: JSON.stringify({ ...f, elapsed: Date.now() - contactOpenedAt }) });
+    const data = await res.json().catch(()=>({}));
+    if(!res.ok || !data.ok) throw new Error(data.error || "We couldn't send that right now.");
+    $("#cDoneEmail").textContent = f.email;
+    $("#contactForm").hidden = true; $("#contactDone").hidden = false;
+    $("#cSubject").value = ""; $("#cMsg").value = "";
+  }catch(ex){
+    fail((ex.message || "We couldn't send that right now.") + (/support@/.test(ex.message||"") ? "" : " You can also email support@theboredboard.site."));
+  }finally{
+    btn.disabled = false; btn.textContent = "Send message";
+  }
+});
+$("#cAgain").addEventListener("click", ()=>{ $("#contactDone").hidden = true; $("#contactForm").hidden = false; contactOpenedAt = Date.now(); $("#cSubject").focus(); });
+
 
 /* events */
 document.addEventListener("click", e=>{
   const t = e.target.closest("button"); if(!t) return;
-  if(t.id === "acctBtn" || t.hasAttribute("data-signin")) return openAuth();
+  if(t.id === "acctBtn" || t.hasAttribute("data-signin")){ closeMenu(); return openAuth(); }
+  if(t.id === "menuBtn") return openMenu();
+  if(t.hasAttribute("data-menuclose")) return closeMenu();
   if(t.dataset.mode) return setAuthMode(t.dataset.mode);
   if(t.hasAttribute("data-authclose")) return $("#authDlg").close();
   if(t.dataset.fav){ e.stopPropagation(); return toggleFav(t.dataset.fav); }
@@ -1700,7 +1901,7 @@ document.addEventListener("click", e=>{
   if(t.dataset.view){
     showView(t.dataset.view);
     // Remember the page in the address so a refresh (or the Back button) keeps you here
-    const want = t.dataset.view === "activities" ? "" : "#" + t.dataset.view;
+    const want = t.dataset.view === "home" ? "" : "#" + t.dataset.view;
     if(location.hash !== want){
       try{ history.pushState(null, "", want || location.pathname + location.search); }catch(e){ location.hash = want; }
     }
@@ -1709,7 +1910,7 @@ document.addEventListener("click", e=>{
 $("#authDlg").addEventListener("click", e=>{ if(e.target===e.currentTarget) e.currentTarget.close(); });
 $("#detail").addEventListener("click", e=>{ if(e.target===e.currentTarget) e.currentTarget.close(); });
 $("#detail").addEventListener("close", ()=>{
-  const want = currentView === "activities" ? location.pathname + location.search : "#" + currentView;
+  const want = currentView === "home" ? location.pathname + location.search : "#" + currentView;
   try{ history.replaceState(null, "", want); }catch(e){}
 });
 $("#q").addEventListener("input", e=>{ state.q=e.target.value.trim(); render(); });
