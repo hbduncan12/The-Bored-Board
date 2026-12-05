@@ -35,7 +35,16 @@
 
   /* Quick picks */
   .quick{margin:22px 0 6px}
-  .quick h2{font-family:Fraunces,Georgia,serif;font-size:20px;margin:0 0 10px}
+  .quick h2{font-family:Fraunces,Georgia,serif;font-size:20px;margin:0}
+  .quick-head{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+  .hidebtn{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:4px 12px;font-weight:800;font-size:13px;color:var(--muted)}
+  .hidebtn:hover{border-color:#d3c4ad;color:var(--ink)}
+  .places a{color:inherit;text-decoration:none;display:flex;justify-content:space-between;gap:10px;align-items:center}
+  .places a:after{content:"📍 Map";font-size:12px;font-weight:800;color:var(--teal);white-space:nowrap}
+  .places li:hover{background:var(--teal-soft)}
+  .maplink{display:inline-block;margin-top:10px;background:var(--teal);color:#fff;text-decoration:none;font-family:Nunito,sans-serif;font-weight:800;font-size:15px;padding:10px 18px;border-radius:12px}
+  .maplink:hover{filter:brightness(.95)}
+  .result .pname{color:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
   .quick-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
   .qp{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:12px 12px;text-align:left;display:flex;gap:10px;align-items:center;font-weight:700;font-size:14px;transition:transform .12s,border-color .12s}
   .qp:hover{transform:translateY(-1px);border-color:#d8cbb6}
@@ -181,7 +190,10 @@
 <!-- ===================== ACTIVITIES VIEW ===================== -->
 <section id="view-activities">
   <div class="quick">
-    <h2>What should we do?</h2>
+    <div class="quick-head">
+      <h2>What should we do?</h2>
+      <button class="hidebtn" id="toggleQuick" aria-expanded="true" aria-controls="quickPicks">Hide ▴</button>
+    </div>
     <div class="quick-grid" id="quickPicks"></div>
   </div>
 
@@ -541,23 +553,39 @@ let ACTIVITIES = [
 ACTIVITIES.forEach(a=>a.id=a.title.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""));
 
 let PLACES = [
-  ["Hardware store","The hardware store"],
-  ["Garden center","A local garden center or greenhouse"],
-  ["Pet store","The pet store (basically a free zoo)"],
-  ["Watch airplanes","Somewhere to watch airplanes take off and land"],
-  ["Construction site","That construction site down the road"],
-  ["Nature center","A nature center"],
-  ["New library","A library you've never been to"],
-  ["Sporting event","A local high school or community sporting event"],
-  ["Walking trail","A walking trail or boardwalk"],
-  ["Watch boats","Somewhere to watch boats come and go"],
-  ["Farmers market","A farmers market"],
-  ["College campus","A college campus to walk around"],
-  ["Fire station","A fire station open house"],
-  ["Local museum","A small local museum or historical site"],
-  ["The mall","The mall, with absolutely no intention of buying anything"],
-  ["Throw rocks","A lake or pond to throw rocks in"]
+  ["Hardware store","The hardware store","hardware store"],
+  ["Garden center","A local garden center or greenhouse","garden center"],
+  ["Pet store","The pet store (basically a free zoo)","pet store"],
+  ["Watch airplanes","Somewhere to watch airplanes take off and land","airport viewing area"],
+  ["Construction site","That construction site down the road","construction site"],
+  ["Nature center","A nature center","nature center"],
+  ["New library","A library you've never been to","library"],
+  ["Sporting event","A local high school or community sporting event","high school"],
+  ["Walking trail","A walking trail or boardwalk","walking trail"],
+  ["Watch boats","Somewhere to watch boats come and go","marina"],
+  ["Farmers market","A farmers market","farmers market"],
+  ["College campus","A college campus to walk around","college campus"],
+  ["Fire station","A fire station open house","fire station"],
+  ["Local museum","A small local museum or historical site","museum"],
+  ["The mall","The mall, with absolutely no intention of buying anything","shopping mall"],
+  ["Throw rocks","A lake or pond to throw rocks in","lake"]
 ];
+
+/* Turns a place description into a short Google Maps search,
+   e.g. "The pet store (basically a free zoo)" -> "pet store" */
+function mapsTerm(text){
+  return text
+    .replace(/\(.*?\)/g, " ")
+    .split(/,|;| - | — /)[0]
+    .replace(/^\s*(the|a|an|that|some|any)\s+/i, "")
+    .replace(/^(somewhere|someplace|a place) to (go )?(watch |see )?/i, "")
+    .replace(/^((local|small|nearby|new)\s+)+/i, "")
+    .replace(/\s+(down the road|near(by| us| me)?|around here|you('|’)ve never been to|to walk around|to go to|open house)\b.*$/i, "")
+    .replace(/\s+/g, " ").trim();
+}
+function mapsUrl(p){
+  return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent((p[2] || mapsTerm(p[1])) + " near me");
+}
 
 /* Quick picks: one-tap combos of filters */
 const QUICK = [
@@ -897,7 +925,7 @@ $("#surprise").addEventListener("click", ()=>{
 });
 
 /* extras */
-function renderPlaces(){ $("#placesList").innerHTML = PLACES.map((p,i)=>`<li data-i="${i}">${esc(p[1])}</li>`).join(""); }
+function renderPlaces(){ $("#placesList").innerHTML = PLACES.map((p,i)=>`<li data-i="${i}"><a href="${mapsUrl(p)}" target="_blank" rel="noopener" title="Find one near you on Google Maps">${esc(p[1])}</a></li>`).join(""); }
 renderPlaces();
 
 /* ---------- Spin wheel ---------- */
@@ -944,7 +972,8 @@ function spinWheel(){
     if(t<1) return requestAnimationFrame(frame);
     wheelAngle = end % (2*Math.PI);
     spinning = false; $("#spin").disabled = false;
-    res.className = "result win"; res.innerHTML = `🎉 ${esc(PLACES[pick][1])}!`;
+    res.className = "result win"; const url = mapsUrl(PLACES[pick]);
+    res.innerHTML = `🎉 <a class="pname" href="${url}" target="_blank" rel="noopener">${esc(PLACES[pick][1])}</a>!<br><a class="maplink" href="${url}" target="_blank" rel="noopener">📍 Find one near us</a>`;
     document.querySelector(`#placesList li[data-i="${pick}"]`).classList.add("picked");
   })(t0);
 }
@@ -954,6 +983,15 @@ if(document.fonts) document.fonts.ready.then(drawWheel);
 
 initFilters();
 render();
+/* Show/hide the "What should we do?" buttons (remembered on this device) */
+function setQuickHidden(h){
+  $("#quickPicks").hidden = h;
+  $("#toggleQuick").textContent = h ? "Show ▾" : "Hide ▴";
+  $("#toggleQuick").setAttribute("aria-expanded", String(!h));
+  store.set("kwb-quick-hidden", h);
+}
+setQuickHidden(store.get("kwb-quick-hidden", false));
+$("#toggleQuick").addEventListener("click", ()=>setQuickHidden(!$("#quickPicks").hidden));
 if(location.hash.length>1) openDetail(location.hash.slice(1));
 
 /* ---------- Load from Google Sheet ---------- */
@@ -1033,7 +1071,8 @@ async function loadFromSheet(){
     });
     const newPlaces = [...places, ...formPlaces].filter(r=>r["Place"]).map(r=>[
       r["Short Label"] || r["Place"].replace(/^(the|a|an|that|somewhere to)\s+/i,"").split(/\s+/).slice(0,2).join(" ").replace(/[(),]/g,"").replace(/^./,c=>c.toUpperCase()),
-      r["Place"]
+      r["Place"],
+      r["Maps Search"] || ""
     ]);
     if(newActs.length) ACTIVITIES = newActs;
     if(newPlaces.length) PLACES = newPlaces;
