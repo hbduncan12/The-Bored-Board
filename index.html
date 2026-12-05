@@ -878,6 +878,23 @@ if(sb){
 }
 updateAccountUI();
 
+/* ---------- Pages (Activities / Favorites / Places) ---------- */
+const VIEWS = ["activities","favorites","places"];
+let currentView = "activities";
+function showView(v){
+  if(!VIEWS.includes(v)) v = "activities";
+  currentView = v;
+  document.querySelectorAll("nav.tabs button[data-view]").forEach(b=>b.classList.toggle("on", b.dataset.view===v));
+  VIEWS.forEach(x=>$("#view-"+x).hidden = x!==v);
+}
+function routeFromHash(){
+  const h = decodeURIComponent(location.hash.slice(1));
+  if(VIEWS.includes(h)) { showView(h); if($("#detail").open) $("#detail").close(); return; }
+  if(h && ACTIVITIES.some(a=>a.id===h)) { openDetail(h); return; }
+  showView("activities");
+}
+window.addEventListener("popstate", routeFromHash);
+
 /* events */
 document.addEventListener("click", e=>{
   const t = e.target.closest("button"); if(!t) return;
@@ -907,13 +924,20 @@ document.addEventListener("click", e=>{
     state.quick=null; return render();
   }
   if(t.dataset.view){
-    document.querySelectorAll("nav.tabs button").forEach(b=>b.classList.toggle("on",b===t));
-    ["activities","favorites","places"].forEach(v=>$("#view-"+v).hidden = v!==t.dataset.view);
+    showView(t.dataset.view);
+    // Remember the page in the address so a refresh (or the Back button) keeps you here
+    const want = t.dataset.view === "activities" ? "" : "#" + t.dataset.view;
+    if(location.hash !== want){
+      try{ history.pushState(null, "", want || location.pathname + location.search); }catch(e){ location.hash = want; }
+    }
   }
 });
 $("#authDlg").addEventListener("click", e=>{ if(e.target===e.currentTarget) e.currentTarget.close(); });
 $("#detail").addEventListener("click", e=>{ if(e.target===e.currentTarget) e.currentTarget.close(); });
-$("#detail").addEventListener("close", ()=>{ try{ history.replaceState(null,"",location.pathname+location.search); }catch(e){} });
+$("#detail").addEventListener("close", ()=>{
+  const want = currentView === "activities" ? location.pathname + location.search : "#" + currentView;
+  try{ history.replaceState(null, "", want); }catch(e){}
+});
 $("#q").addEventListener("input", e=>{ state.q=e.target.value.trim(); render(); });
 $("#age").addEventListener("input", e=>{ state.age=+e.target.value; state.quick=null; render(); });
 $("#sort").addEventListener("change", e=>{ state.sort=e.target.value; render(); });
@@ -992,7 +1016,7 @@ function setQuickHidden(h){
 }
 setQuickHidden(store.get("kwb-quick-hidden", false));
 $("#toggleQuick").addEventListener("click", ()=>setQuickHidden(!$("#quickPicks").hidden));
-if(location.hash.length>1) openDetail(location.hash.slice(1));
+routeFromHash();
 
 /* ---------- Load from Google Sheet ---------- */
 function parseCSV(text){
@@ -1077,7 +1101,7 @@ async function loadFromSheet(){
     if(newActs.length) ACTIVITIES = newActs;
     if(newPlaces.length) PLACES = newPlaces;
     initFilters(); render(); renderPlaces(); drawWheel(); migrateFavs();
-    if(location.hash.length>1 && !$("#detail").open) openDetail(location.hash.slice(1));
+    if(!$("#detail").open) routeFromHash();
   }catch(e){
     console.warn("Couldn't load the Google Sheet, using the backup list.", e);
   }
