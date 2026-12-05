@@ -69,6 +69,7 @@
   .panel.page{max-width:720px;margin:28px auto;padding:28px clamp(20px,4vw,40px)}
   .panel.page h2{font-size:clamp(26px,4vw,34px);margin-bottom:10px}
   .panel.page p{font-size:17px;line-height:1.65;margin:0 0 14px}
+  .about-h{font-family:Fraunces,Georgia,serif;font-size:22px;margin:22px 0 8px}
   .hero{text-align:center;max-width:720px;margin:clamp(28px,6vw,64px) auto 26px}
   .eyebrow{margin:0 0 10px;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
   .hero-title{font-family:Fraunces,Georgia,serif;font-size:clamp(32px,6vw,52px);line-height:1.08;margin:0 0 14px;letter-spacing:-.01em}
@@ -411,7 +412,7 @@
 
 <!-- ===================== ABOUT ===================== -->
 <section id="view-about" hidden>
-  <article class="panel page">
+  <article class="panel page" id="aboutBody">
     <h2>About Us</h2>
     <p>We're parents of young kids, and we know the moment well: someone says "I'm bored," and your mind goes completely blank.</p>
     <p>Over time we started keeping a running list of activities that actually worked in our house. Quick setups, things made from what's already in the cupboard, ideas for a rainy afternoon or a long wait at the doctor's office. The list kept growing, friends and family kept asking for it, and it turned into The Bored Board.</p>
@@ -1801,6 +1802,22 @@ function routeFromHash(){
 }
 window.addEventListener("popstate", routeFromHash);
 
+/* ---------- About Us page, written in the Google Sheet's "About Us" tab ---------- */
+function renderAbout(rows){
+  const html = rows.map(r => {
+    const type = (r["Type"] || "").trim().toLowerCase(), text = (r["Text"] || "").trim();
+    if(!text) return "";
+    const body = md(text).replace(/\n/g, "<br>");
+    if(type === "title") return `<h2>${body}</h2>`;
+    if(type === "heading") return `<h3 class="about-h">${body}</h3>`;
+    if(type === "button") return `<p><button type="button" class="btn" data-view="contact">${body}</button></p>`;
+    return `<p>${body}</p>`;
+  }).join("");
+  if(html.trim()) $("#aboutBody").innerHTML = html;    // if the tab is empty, keep the built-in text
+}
+setTimeout(()=>loadTab("About Us").then(renderAbout).catch(()=>{}), 0);   // after the rest of the page is set up
+
+
 /* ---------- Menu ---------- */
 function openMenu(){
   $("#menu").hidden = false; $("#menuScrim").hidden = false;
@@ -2022,7 +2039,7 @@ function parseCSV(text){
 /* Each tab's ID in the Google Sheet. The direct CSV export keeps every cell
    exactly as typed (e.g. "9 months"), unlike the older query link, which
    blanks out text in a column that is mostly numbers. */
-const SHEET_TABS = { "Activities": 0, "Places": 1180488464, "New From Form": 1674140804 };
+const SHEET_TABS = { "Activities": 0, "Places": 1180488464, "New From Form": 1674140804, "About Us": 443305237 };
 async function loadTab(name){
   const base = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/`;
   if(name in SHEET_TABS){
