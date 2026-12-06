@@ -237,6 +237,12 @@
   .placeform .cancel{background:#fff;border:1.5px solid var(--line)!important}
   .placeform .perr{color:#b3261e;font-weight:700;font-size:13.5px;margin:0}
   .d-actions.top{margin-top:12px}
+  .m.lock{background:#2b2a33;color:#fff}
+  .card.is-locked h4{opacity:.85}
+  .lockbox{background:var(--bg);border:1.5px dashed #d8ccb8;border-radius:16px;padding:22px;text-align:center;margin:8px 0 18px}
+  .lockbox .lock-ic{font-size:34px;line-height:1;margin-bottom:6px}
+  .lockbox h3{margin:0 0 6px;font-size:19px}
+  .lockbox p{margin:0 0 12px;color:var(--muted)}
   .contact{text-align:center;margin:18px 0 4px;font-size:15px;color:var(--ink)}
   .contact a{color:var(--teal);font-weight:800;text-decoration:underline;word-break:break-all}
   .pend{display:inline-block;min-width:20px;padding:1px 6px;margin-left:4px;border-radius:999px;background:var(--accent);color:#fff;font-size:12px;font-weight:800}
@@ -642,234 +648,10 @@ const SUPABASE_KEY = "sb_publishable_6vZ8Mm6jreCVBoVVBGW7hQ_r9Emjz8K";
 
 const SHEET_ID = "1pXj8_WMcgu9WGZQ7bkc0usU2Df_34OBEScauW31RGmo";
 
-/* Backup copy of the activities, used only if the sheet can't be reached. */
-let ACTIVITIES = [
-  {
-    id:"cup-catch", title:"Cup Catch", emoji:"🥤",
-    ageMin:2, ageMax:6, setup:"No Prep", setupMin:2, setupText:"1–2 min", time:"5–15 min",
-    independence:"Adult-led", indText:"Needs an adult or older sibling to roll the balls and call colors",
-    mess:"Low Mess", types:["Fine Motor","Educational"], where:["Indoor"],
-    tags:["Fine Motor","Colors","Hand-Eye Coordination","Concentration"],
-    blurb:"Roll colorful balls across the table and have them trap only the color you call under a clear cup.",
-    need:"Colorful ball pit balls\nA clear plastic cup\nA table",
-    steps:[
-      "Sit across the table from your child.",
-      "Roll a few balls toward them and call out one color.",
-      "They catch only that ball by trapping it under the upside-down cup, then lift the cup and set the ball aside.",
-      "Keep going until they've caught them all.",
-      "For younger toddlers, start with the balls sitting still, then try one slow roll at a time."
-    ],
-    harder:"Roll more balls at once, or roll them faster\nCall out two colors in a row (“Catch red, then blue!”)\nHave them use their non-dominant hand\nUse a smaller cup, or swap the balls for marbles or pom-poms (older kids only)\nLet your child be the roller and caller while you catch",
-    notes:"It builds hand-eye coordination, visual tracking, motor planning, spatial awareness, fine motor control, concentration, and color recognition. A clear cup helps because kids can see the ball they caught. If the balls keep flying off the table, put a towel or pillows around the edges, or play on the floor. Ball pit balls are a choking-safe size for toddlers, but don't swap in smaller items for the under-3 crowd.",
-    source:"https://www.instagram.com/reel/Df7OnYSR_ZU/"
-  },
-  {
-    id:"brain-games", title:"Brain Games on the Go", emoji:"🧠",
-    ageMin:4, ageMax:10, setup:"No Prep", setupMin:0, setupText:"0 min", time:"2–20 min",
-    independence:"Adult-led", indText:"Needs an adult or sibling",
-    mess:"No Mess", types:["Educational","Language & Reading","Quiet"], where:["On the Go","Indoor"],
-    tags:["Car","Waiting","Restaurant","Dinner Table","Self-Control","Memory","Language","All Ages"],
-    blurb:"Six no-supply word and thinking games for car rides, waiting rooms and the dinner table.",
-    need:"Nothing!",
-    steps:[
-      ["Edible or Not?","Say a word. If you can eat it, your child claps. If not, they stay quiet. (Apple = clap, Boot = quiet.) *Builds: pausing before reacting.*"],
-      ["Three in Five","“Name three red fruits!” Count to five while they answer. *Builds: quick thinking and vocabulary.*"],
-      ["The Suitcase Game","“I'm packing a ball.” The next person repeats the list and adds one: “A ball and a bunny.” Forget one and you're out. *Builds: memory.*"],
-      ["Wrong Answers Only","Ask an easy question, and they have to give a wrong answer. (“What color is the sky?” “Green!”) *Builds: self-control.*"],
-      ["No Yes or No","Ask quick questions. They can't say “yes” or “no.” (“Do you like ice cream?” “Absolutely!”) *Builds: thinking before speaking.*"],
-      ["Take-Turns Story","Each person adds one sentence to a silly story. *Builds: imagination and storytelling.*"]
-    ],
-    harder:"Edible or Not:\nSpeed up\nSwitch the rule (clap for animals instead)\nThree in Five:\nUse trickier categories (“three things that are cold”)\nCount to three instead of five\nSuitcase Game:\nGo in ABC order (apple, ball, cat…)\nWrong Answers Only / No Yes or No:\nAsk faster\nAsk questions that make “yes” really tempting\nTake-Turns Story:\nAdd a rule, like every sentence has to include a color",
-    easier:"Give younger kids more time\nLet them name just one or two things\nIn the Suitcase Game, stop at 3–4 items",
-    notes:"These games build impulse control, memory, quick thinking, and language — the “executive function” skills kids use to pay attention, follow rules, and plan. Take turns being the one asking. Kids love catching grown-ups saying “yes” by accident. The quick ones (Edible or Not, Three in Five) work for short waits; Suitcase and Story are good for long car rides.",
-    source:"https://www.instagram.com/reel/Df8fW33AslL/"
-  },
-  {
-    id:"grass-haircut", title:"Give the Grass a Haircut", emoji:"✂️",
-    ageMin:3, ageMax:8, setup:"No Prep", setupMin:1, setupText:"1 min", time:"10–20 min",
-    independence:"Some help", indText:"Close supervision for younger kids, independent for 6+",
-    mess:"Low Mess", types:["Fine Motor","Pretend Play","Quiet"], where:["Outdoor"],
-    tags:["Fine Motor","Pretend Play","Calm-Down","Scissor Skills"],
-    blurb:"Your child is the barber and the lawn is the customer — snip, comb and tidy a patch of grass.",
-    need:"Kid-safe scissors (blunt tip)\nA patch of lawn\nOptional:\nA small bowl or bag for the clippings\nA toy comb",
-    steps:[
-      "Pick a small “customer” patch of grass, and mark it with a hula hoop or sticks if you want.",
-      "Tell your child the grass needs a haircut and they're the barber.",
-      "Show them how to hold a few blades together and snip.",
-      "Let them trim, “comb,” and tidy the patch however they like, and collect the clippings in a bowl if they want.",
-      "Or just let them go at the whole lawn until they get bored."
-    ],
-    harder:"Give a specific “style” request, like “Just a trim on the sides,” “Short on top,” or “Cut it all to one finger tall”\nHave them cut a shape or letter into the grass\nUse a ruler and have them measure and cut to an exact height\nHave them sort the clippings by length or make a picture with them",
-    notes:"Practice scissor safety rules first: cut away from your body, walk with scissors pointing down, and only cut the grass. Use old or cheap scissors, because grass dulls blades. This works well while you garden or do yard work, and doubles as a calm-down activity since snipping is repetitive and soothing. Best on dry grass. Some kids get itchy skin from grass, so a blanket to kneel on helps.",
-    source:"Instagram"
-  },
-  {
-    id:"floating-tball", title:"Floating Ball T-Ball", emoji:"⚾",
-    ageMin:3, ageMax:8, setup:"No Prep", setupMin:2, setupText:"2 min", time:"5–15 min",
-    independence:"Adult-led", indText:"Adult runs the hair dryer the whole time",
-    mess:"Low Mess", types:["Gross Motor","Science"], where:["Indoor"],
-    tags:["Active","Hand-Eye Coordination","Gross Motor","Rainy Day","Science"],
-    blurb:"Float a ball on a hair dryer's airstream and let them knock it out of the park.",
-    need:"A hair dryer\nBall pit balls (or ping pong balls)\nSomething to swing (any of these):\nPool noodle\nPaper towel tube\nRolled-up newspaper\nPlastic toy bat",
-    steps:[
-      "Turn the hair dryer to the cool setting and point it straight up.",
-      "Set a ball in the airstream so it floats a few inches above the nozzle.",
-      "Hold the dryer at your child's chest or waist height.",
-      "Your child swings and tries to knock the floating ball away.",
-      "Grab the ball, float it again, and repeat."
-    ],
-    harder:"Slowly move the dryer side to side or up and down so the ball becomes a moving target\nUse a thinner bat, like a wooden spoon or a ruler\nAim for a target, like a laundry basket or a spot on the wall\nSwitch to a ping pong ball, which is smaller and bobs around more\nHave them call out the ball's color or count their hits as they go",
-    notes:"It builds hand-eye coordination, visual tracking, timing, and gross motor skills. Use the cool setting so nobody gets burned and the dryer doesn't overheat. Keep the cord out of the swing path and tripping zone, and stand to the side so the bat can't hit your hand. Clear breakables from the area. Older kids get a mini science lesson: fast-moving air holds the ball in place (the Bernoulli principle). Let them try floating the ball themselves, too.",
-    source:"https://www.facebook.com/share/r/1A8e6hk1Bj/"
-  },
-  {
-    id:"k-moves", title:"Ready for Kindergarten Moves", emoji:"🤸",
-    ageMin:3, ageMax:6, setup:"No Prep", setupMin:0, setupText:"0 min", time:"10–15 min",
-    independence:"Adult-led", indText:"Copy an adult",
-    mess:"No Mess", types:["Gross Motor","Fine Motor"], where:["Indoor","Outdoor"],
-    tags:["Active","Crossing Midline","Coordination","Kindergarten Readiness","Brain Break","Rainy Day"],
-    blurb:"13 copy-me moves that build coordination, crossing the midline and body awareness.",
-    need:"Open space",
-    steps:[
-      "Do each move together for about 30 seconds, or 5–10 reps.",
-      ["Windmills","Feet wide. Touch your hand to the opposite toe, then switch sides. Look up, then down."],
-      ["Knee Knockers","Hands on your head. Lift a knee and bring the opposite elbow down to touch it. Switch sides."],
-      ["Cross Country Skis","Swing your opposite arm and leg forward at the same time, like skiing."],
-      ["Duck Walk","Toes point out. Arms stay still at your sides."],
-      ["Pigeon Walk","Toes point in. Arms stay still at your sides."],
-      ["Skipping","Step-hop, step-hop, switching feet."],
-      ["Galloping","Gallop with one foot in front, then switch so the other foot leads."],
-      ["Finger Touches","Touch your thumb to each finger in order, then go back. Do it with both hands."],
-      ["Push and Pull","Push hard against a wall, then clasp hands and play tug-of-war with your hands."],
-      ["Tongue Clicks","Click your tongue like a horse trotting."],
-      ["Tongue in Cheek","Push your tongue into one cheek, then the other."],
-      ["Cheek Puffs","Puff up your cheeks, then move the air from one side to the other."],
-      ["Infinity Loops","Trace a sideways 8 in the air and follow your finger with your eyes. Do it with each hand, then both together, going both directions."]
-    ],
-    harder:"Go faster, or move to music\nCall the moves in a random order\nHave your child lead and call out the moves\nDo the infinity loops without moving your head, only your eyes",
-    notes:"It builds crossing the midline, coordination, balance, body awareness, hand strength, and mouth muscle control (which helps with speech and eating). Kids don't need to do every move every time — pick 4–5 for a quick brain break. Notice any move your child finds really hard and give it extra practice.",
-    source:"https://www.instagram.com/reel/DgOyp6VxS7O/"
-  },
-  {
-    id:"sound-spy", title:"Sound Spy (I Spy for Phonemic Awareness)", emoji:"👂",
-    ageMin:4, ageMax:5, setup:"No Prep", setupMin:0, setupText:"0 min", time:"5–15 min",
-    independence:"Adult-led", indText:"Played with an adult or older sibling",
-    mess:"No Mess", types:["Educational","Language & Reading","Quiet"], where:["On the Go","Indoor"],
-    tags:["Car","Waiting","Dinner Table","Phonemic Awareness","Kindergarten Readiness","Pre-Reading"],
-    blurb:"“I spy” with sounds instead of colors — rhyming, first sounds and blending.",
-    need:"Nothing!",
-    steps:[
-      "Pick an object you can both see and say, “I spy with my little eye…” Then use one of these versions:",
-      ["Rhyming","“…something that rhymes with hat.” If they guess, stretch out the ending sounds together to check. If they say *car*: “Ooh, let's check! Hat — at, at. Car — ar, ar. Do those have the same sounds at the end? Nope! They don't rhyme.” If they say *cat*: “Yes! That rhymes! Hat — at, at. Cat — at, at.”"],
-      ["First Sound","“…something that starts with the sound /c/.” Use the letter's sound, not its name. They look for things like a car, cup, or comb."],
-      ["Blending","“…a c-a-t. What do I see?” Say each sound slowly, and they put the sounds together to say “Cat!”"]
-    ],
-    harder:"Rhyming:\nWhen they find a correct rhyme, say “Yes, that rhymes, but it's not the one I'm thinking of,” so they keep looking\nFirst Sound:\nUse the ending sound instead (“…something that ends with /t/”)\nBlending:\nUse longer words (l-a-m-p, s-o-ck)\nAny version:\nLet your child be the spy and give the clues",
-    easier:"Blending:\nBreak the word into two parts instead of three (c-at instead of c-a-t)\nFirst Sound:\nChoose sounds that are easy to hear and hold, like /m/, /s/, or /f/",
-    notes:"Phonemic awareness is the ability to hear and play with the sounds in words, and it's one of the strongest building blocks for learning to read. Focus on the sounds, not the spelling — *car* and *kite* both start with /k/, even though they start with different letters. Keep it light and stop while it's still fun.",
-    source:"https://www.instagram.com/reel/DgBU7r4hHdk/"
-  },
-  {
-    id:"sensory-snow", title:"Sensory Snow", emoji:"⛄",
-    ageMin:2, ageMax:8, setup:"Quick Setup", setupMin:5, setupText:"5 min", time:"15–20 min",
-    independence:"Independent", indText:"Supervise closely for 3 and under, otherwise mostly independent",
-    mess:"Messy", types:["Sensory","Pretend Play","Fine Motor"], where:["Indoor","Outdoor"],
-    tags:["Winter","Make Together","Rainy Day","Creative"],
-    blurb:"Two-ingredient fluffy, moldable “snow” for building snowmen, plowing roads and digging out toys.",
-    need:"2 cups shaving cream (plain white foam, not gel)\n2 cups baking soda\nSomething to play in (any of these):\nLarge bin\nTray\nBaking sheet",
-    steps:[
-      "Mix the shaving cream and baking soda with your hands until it feels like fluffy, moldable snow. Then let your child play. Ideas using things you already have:",
-      ["Build a snowman","Use buttons, beans, or bits of paper for the face."],
-      ["Snow construction site","Push toy cars and trucks through the snow, plow roads, and make piles."],
-      ["Arctic rescue","Hide small toys or animals in the snow and have them dig them out."],
-      ["Snow bakery","Scoop it with cups and measuring spoons, and press it into muffin tins or cookie cutters."],
-      ["Footprints","Press toy animals' feet or blocks into it to make tracks and shapes."],
-      ["Snowball count","Make snowballs and count them, or line them up from smallest to biggest."]
-    ],
-    harder:"Give them instructions to follow (“Build a snowman with 3 balls and 2 buttons”)\nHave them practice writing letters or numbers in a flattened layer of snow\nMake a volcano by adding a little vinegar at the end and watching it fizz (it doubles as the cleanup trick)\nLet them measure and mix the snow themselves",
-    notes:"It builds sensory exploration, fine motor skills, creativity, and pretend play. Chill the baking soda in the fridge first and the snow feels cold. Shaving cream stings if it gets in the eyes, so remind kids to keep their hands away from their faces, and watch little ones who put things in their mouths. Wash hands when you're done. Put a towel or a cheap shower curtain under the bin for easy cleanup. Add more baking soda if it's too sticky, or more shaving cream if it's crumbly.",
-    source:"https://www.instagram.com/reel/Dfq3S9pRn1z/"
-  },
-  {
-    id:"sight-word-lights", title:"Sight Word String Lights", emoji:"🎄",
-    ageMin:4, ageMax:6, setup:"Quick Setup", setupMin:10, setupText:"5–10 min", time:"10–15 min",
-    independence:"Independent", indText:"Mostly independent once the code is explained",
-    mess:"Low Mess", types:["Educational","Language & Reading","Fine Motor","Quiet"], where:["Indoor"],
-    tags:["Sight Words","Reading","Kindergarten Readiness","Christmas","Holiday","Colors"],
-    blurb:"Read each word on a strand of paper Christmas lights and dot the bulb with its color code.",
-    need:"Paper\nA black marker\nFor dotting (any of these):\nDot markers\nCrayons or markers\nSee-through stickers",
-    steps:[
-      "At the top of the paper, write “Read the word and dot by code,” then list each sight word with a color next to it (for example: *and* = yellow, *you* = green, *are* = blue, *she* = red).",
-      "Draw a long curly line across the page like a strand of Christmas lights, with small light-bulb caps along it.",
-      "Write one of the sight words below each cap, mixing them up.",
-      "Your child reads each word, checks the code, and dots the bulb with the matching color.",
-      ["Sight word ideas (pick 3–6 per page)","**Starter:** a, I, the, and, is, it, in, to, at, see · **People:** he, she, we, me, you, my, they · **Action:** go, can, run, look, play, said, like, come, make, help · **Describing:** big, little, red, blue, up, down, here, there · **Next level:** are, was, have, for, with, this, what, where, said, all · **Christmas “challenge words”:** red, green, Santa, snow, tree, gift, star, elf"]
-    ],
-    harder:"Use more words and colors on one page\nUse similar-looking words (*was/saw*, *on/no*, *the/she*)\nHave them say a sentence using each word after they dot it\nHave them write the word below the bulb after dotting it",
-    easier:"Use only 2–3 words\nWrite each word on the code in its matching color",
-    notes:"It builds sight word recognition, reading, color matching, and fine motor skills. Match the words to what your child is learning at school, or the list their teacher sends home. Dot markers can bleed through thin paper, so put a scrap sheet underneath. Make it year-round by changing the theme: balloons on a string for birthdays, eggs for Easter, or pumpkins on a vine for fall.",
-    source:"https://www.instagram.com/reel/Dgcr39VRDq0/"
-  },
-  {
-    id:"tape-trapeze", title:"Tape Trapeze", emoji:"🎪",
-    ageMin:3, ageMax:7, setup:"Quick Setup", setupMin:2, setupText:"2 min", time:"5–15 min",
-    independence:"Independent", indText:"Independent once they know the moves",
-    mess:"No Mess", types:["Gross Motor"], where:["Indoor","Outdoor"],
-    tags:["Active","Balance","Coordination","Crossing Midline","Brain Break","Rainy Day","Reusable"],
-    blurb:"One line of painter's tape becomes a circus tightrope with four balance “tricks.”",
-    need:"Painter's tape (won't damage floors)\nA long stretch of floor",
-    steps:[
-      "Put down a long straight line of painter's tape. Your child does each “trick” down the line and back:",
-      ["Tightrope Walk","Walk heel-to-toe on the line like a circus tightrope walker."],
-      ["Criss-Cross Walk","Walk back, crossing each foot over the line so your legs make an X with every step."],
-      ["Zigzag Jumps","With feet together, jump side to side over the line, moving forward to the end."],
-      ["Crab Slide","Slide sideways along the tape without lifting your feet, arms out for balance. Then slide back so the other leg leads, with hands up like crab claws."]
-    ],
-    harder:"Go backward on the tightrope walk\nBalance a beanbag or stuffed animal on their head\nHold a one-foot balance for 5 seconds at the end of each trick\nMake the line curvy or zigzag instead of straight\nCall out the tricks in a random order",
-    notes:"It builds balance, coordination, crossing the midline, body awareness, and leg strength. Socks can slide on wood floors, so go barefoot or wear grippy socks. For younger kids, hold their hand at first or use two parallel lines to make a wider “bridge.” Painter's tape peels off cleanly, so you can leave the line down for a few days to repeat it.",
-    source:"https://www.instagram.com/reel/DgdGFJDSrvQ/"
-  },
-  {
-    id:"water-slime", title:"Water Slime Rescue", emoji:"🐠",
-    ageMin:3, ageMax:8, setup:"Quick Setup", setupMin:10, setupText:"10 min", time:"15–30 min",
-    independence:"Independent", indText:"Supervise closely at 3–4, otherwise mostly independent",
-    mess:"Messy", types:["Sensory","Science","Pretend Play","Fine Motor"], where:["Indoor","Outdoor"],
-    tags:["Animals","Make Together","Ocean"],
-    blurb:"Make a bin of stretchy colored water slime and rescue sea shells and sea animals from it.",
-    need:"For the slime:\n3 cups warm water\nFood coloring\n1½ tsp guar gum\n1½ tsp baking soda\n1 tbsp saline solution\nA strainer\nFor playing:\nA large bin or bowl\nSea shells or toy water animals",
-    steps:[
-      "Mix food coloring into 3 cups of warm water.",
-      "Add 1½ tsp guar gum and mix quickly. Strain out any lumps.",
-      "Mix in 1½ tsp baking soda.",
-      "Add 1 tbsp saline solution and mix until it's as thick as you want.",
-      "Drop in the shells or animals, then let your child reach in and rescue them."
-    ],
-    harder:"Have them use tongs, a scoop, or a slotted spoon instead of their hands\nCall out which animal to rescue next, by color or name\nHave them sort the rescued items into groups (shells vs. animals, or by color)\nLet your child measure, pour, and mix the slime themselves\nTalk about the science, since the saline makes the slime thicken and stretch",
-    notes:"It builds sensory exploration, fine motor skills, and pretend play, and kids practice measuring when they help make it. Saline solution contains boric acid or sodium borate, so watch little ones who put things in their mouths, and have everyone wash hands afterward. Skip tiny shells if you're worried about choking. Food coloring can stain hands and clothes, so use a smock, set a towel under the bin, or play outside. Store the slime in a sealed container for a few days, and toss it if it smells or gets moldy.",
-    source:"https://www.instagram.com/reel/DfHwLWYK_Rb/"
-  },
-  {
-    id:"bead-board", title:"Color Match Bead Board", emoji:"🟣",
-    ageMin:2.5, ageMax:5, setup:"Bigger Setup", setupMin:15, setupText:"10–15 min + glue drying (reusable)", time:"10–20 min",
-    independence:"Independent", indText:"Mostly independent once they get it",
-    mess:"Low Mess", types:["Fine Motor","Educational","Quiet"], where:["Indoor"],
-    tags:["Reusable","Colors","Matching","Problem Solving","Pre-Writing","Kindergarten Readiness"],
-    blurb:"Thread matching pipe cleaners through beads glued to cardboard — make once, grab anytime.",
-    need:"Large-hole beads\nPipe cleaners in the same colors as the beads\nCardboard\nStrong glue (hot glue or tacky glue)",
-    steps:[
-      "Glue the beads in a straight line on the cardboard, with the holes facing sideways so a pipe cleaner can slide through. Use a color pattern or random colors.",
-      "Let the glue dry completely.",
-      "Give your child the pipe cleaners. They match each pipe cleaner to a bead of the same color and thread it through the hole.",
-      "Pull the pipe cleaners out and play again."
-    ],
-    harder:"Use smaller beads or thinner pipe cleaners\nGlue the beads in more than one row, or in a zigzag or curve\nCall out the order of colors to thread (“red, then blue, then yellow”)\nHave them say the color pattern out loud, then figure out what comes next\nHave them thread one pipe cleaner through several beads of the same color",
-    notes:"It builds fine motor skills, color matching, problem solving, and hand-eye coordination. Threading strengthens the small hand muscles and pincer grasp kids need before holding a pencil. Fold over the sharp ends of the pipe cleaners. Check that every bead is glued down tight, since loose beads are a choking hazard for little ones. Store the board and pipe cleaners in a zip bag so it's ready to grab anytime.",
-    source:"https://www.instagram.com/reel/DgOrxPwxa_U/"
-  }
-];
-
-// IDs come from the title (same rule the sheet loader uses), so favorites match either way
-ACTIVITIES.forEach(a=>a.id=a.title.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""));
+/* Activities come from the website's database (copied there from the private Google Sheet).
+   The last copy this browser loaded is kept so repeat visits show up instantly. */
+let ACTIVITIES = [];
+let contentLoaded = false, contentError = false;
 
 let PLACES = [
   ["Hardware store","The hardware store","hardware store"],
@@ -1019,7 +801,7 @@ function sorted(list, st){
 }
 
 function cardHTML(a){
-  return `<article class="card ${isDone(a)?"is-done":""}">
+  return `<article class="card ${isDone(a)?"is-done":""} ${a.locked?"is-locked":""}">
     <div class="card-top">
       <h4>${a.emoji||""} ${esc(a.title)}</h4>
       <div class="card-btns">
@@ -1033,7 +815,7 @@ function cardHTML(a){
       <span class="m time">${esc(a.time)}</span>
       <span class="m ind">${esc(a.independence)}</span>
       <span class="m mess">${esc(a.mess)}</span>
-      ${ratingBadge(a)}
+      ${a.locked ? `<span class="m lock">🔒 Premium</span>` : ratingBadge(a)}
     </div>
     <p class="blurb">${md(a.blurb)}</p>
     <div class="types">${a.types.map(t=>`<span class="t">${esc(t)}</span>`).join("")}${a.where.map(t=>`<span class="t">${esc(t)}</span>`).join("")}</div>
@@ -1182,6 +964,7 @@ function toggleDone(id){
 function render(){
   const list = sorted(ACTIVITIES.filter(a=>matches(a)));
   $("#grid").innerHTML = list.length ? list.map(cardHTML).join("") :
+    !contentLoaded && !ACTIVITIES.length ? `<div class="empty" style="grid-column:1/-1"><p class="rv-muted">${contentError ? "We couldn't load activities right now. Check your connection and refresh the page." : "Loading activities…"}</p></div>` :
     `<div class="empty" style="grid-column:1/-1"><div style="font-size:34px">🤷</div><p><b>No activities match all of those.</b><br>Try removing a filter or two.</p><button class="btn" onclick="clearAll()">Clear filters</button></div>`;
 
   renderSections();
@@ -1258,6 +1041,7 @@ function stepHTML(s){
 
 function openDetail(id){
   const a = ACTIVITIES.find(x=>x.id===id); if(!a) return;
+  if(a.locked) return openLocked(a);
   const src = /^https?:/.test(a.source) ? `<a href="${esc(a.source)}" target="_blank" rel="noopener">▶ Watch the original video</a>` : (a.source?`<span style="color:var(--muted);align-self:center">Source: ${esc(a.source)}</span>`:"");
   const d = $("#detail");
   d.innerHTML = `
@@ -1416,6 +1200,7 @@ if(sb){
     if(typeof renderMyPlaces === "function") renderMyPlaces();
     if(typeof openReviews === "function" && $("#detail").open && rv.actId) openReviews(rv.actId);
     if(typeof checkAdmin === "function" && (user ? user.id : null) !== was) setTimeout(checkAdmin, 0);
+    if((user ? user.id : null) !== was && event !== "INITIAL_SESSION" && typeof loadContent === "function") setTimeout(loadContent, 0);
   });
   $("#authForm").addEventListener("submit", async e=>{
     e.preventDefault();
@@ -1815,7 +1600,7 @@ function renderAbout(rows){
   }).join("");
   if(html.trim()) $("#aboutBody").innerHTML = html;    // if the tab is empty, keep the built-in text
 }
-setTimeout(()=>loadTab("About Us").then(renderAbout).catch(()=>{}), 0);   // after the rest of the page is set up
+
 
 
 /* ---------- Menu ---------- */
@@ -2093,34 +1878,89 @@ function rowToActivity(r){
     easier: r["Make It Easier"], harder: r["Make It Harder"], notes: r["Notes"], source: r["Source Link"]
   };
 }
-async function loadFromSheet(){
-  if(!SHEET_ID) return;
+
+/* A Premium activity seen by someone without Premium: show a preview only.
+   (The database never sends the supplies, steps or tips for these.) */
+function openLocked(a){
+  const d = $("#detail");
+  d.innerHTML = `
+    <div class="d-head">
+      <button class="close" aria-label="Close" data-close>✕</button>
+      <h2 id="dTitle">${a.emoji||""} ${esc(a.title)}</h2>
+      <div class="meta">
+        <span class="m age">${ageLabel(a)}</span>
+        <span class="m setup">⏱ Setup: ${esc(a.setupText)}</span>
+        <span class="m time">Play: ${esc(a.time)}</span>
+        <span class="m mess">${esc(a.mess)}</span>
+      </div>
+    </div>
+    <div class="d-body">
+      ${a.blurbGiven ? `<p class="d-desc">${md(a.blurb)}</p>` : ""}
+      <div class="lockbox">
+        <div class="lock-ic" aria-hidden="true">🔒</div>
+        <h3>This is a Premium activity</h3>
+        <p>The supplies list, step-by-step directions and tips are part of The Bored Board Premium, which is coming soon.</p>
+        ${user ? "" : `<button class="btn" type="button" data-signin>Sign in</button>`}
+      </div>
+      <h5>Tags</h5><div class="types">${uniq([...a.types,...a.where,...a.tags]).map(t=>`<span class="t">${esc(t)}</span>`).join("")}</div>
+    </div>`;
+  if(!d.open) d.showModal();
+  const want = "#" + a.id;
+  if(location.hash !== want) history.replaceState(null, "", want);
+}
+
+/* ---------- Load activities, places and the About Us page from the database ---------- */
+const CONTENT_CACHE = "kwb-content-v1";
+function applyContent(c){
+  const seen = new Set();
+  const acts = (c.activities || []).map(row => {
+    const a = rowToActivity(row.data || {});
+    if(!a) return null;
+    a.tier = row.tier || "free"; a.locked = !!row.locked;
+    a.blurbGiven = !!(row.data && row.data["Short Description"]);
+    if(a.locked){ a.steps = ["—"]; a.need = "—"; }
+    while(seen.has(a.id)) a.id += "-2";
+    seen.add(a.id);
+    return a;
+  }).filter(Boolean);
+  const places = (c.places || []).filter(r => r && r["Place"]).map(r => [
+    r["Short Label"] || r["Place"].replace(/^(the|a|an|that|somewhere to)\s+/i,"").split(/\s+/).slice(0,2).join(" ").replace(/[(),]/g,"").replace(/^./,ch=>ch.toUpperCase()),
+    r["Place"],
+    r["Maps Search"] || ""
+  ]);
+  if(acts.length) ACTIVITIES = acts;
+  if(places.length) PLACES = places;
+  if(c.about && c.about.length) renderAbout(c.about);
+  initFilters(); render(); renderPlaces(); drawWheel(); migrateFavs();
+}
+async function loadContent(){
+  if(!sb){ contentError = true; render(); return; }
   try{
-    const [acts, places, form] = await Promise.all([
-      loadTab("Activities"), loadTab("Places"), loadTab("New From Form").catch(()=>[])
-    ]);
-    const formActs = form.filter(r=>(r["What are you adding?"]||"").startsWith("Activity"));
-    const formPlaces = form.filter(r=>(r["What are you adding?"]||"").startsWith("Place"));
-    const seen = new Set();
-    const newActs = [...acts, ...formActs].map(rowToActivity).filter(a=>{
-      if(!a) return false;
-      while(seen.has(a.id)) a.id += "-2";
-      seen.add(a.id); return true;
-    });
-    const newPlaces = [...places, ...formPlaces].filter(r=>r["Place"]).map(r=>[
-      r["Short Label"] || r["Place"].replace(/^(the|a|an|that|somewhere to)\s+/i,"").split(/\s+/).slice(0,2).join(" ").replace(/[(),]/g,"").replace(/^./,c=>c.toUpperCase()),
-      r["Place"],
-      r["Maps Search"] || ""
-    ]);
-    if(newActs.length) ACTIVITIES = newActs;
-    if(newPlaces.length) PLACES = newPlaces;
-    initFilters(); render(); renderPlaces(); drawWheel(); migrateFavs();
+    const timeout = new Promise((_, no) => setTimeout(() => no(new Error("timed out")), 12000));
+    const [acts, places, about] = await Promise.race([Promise.all([
+      sb.rpc("get_activities"),
+      sb.from("places").select("data").order("position"),
+      sb.from("site_pages").select("rows").eq("page", "about").maybeSingle(),
+    ]), timeout]);
+    if(acts.error) throw acts.error;
+    const c = {
+      activities: acts.data || [],
+      places: places.error ? [] : (places.data || []).map(x => x.data),
+      about: about.error || !about.data ? [] : about.data.rows,
+    };
+    contentLoaded = true; contentError = false;
+    applyContent(c);
+    try{ localStorage.setItem(CONTENT_CACHE, JSON.stringify(c)); }catch(e){}
     if(!$("#detail").open) routeFromHash();
+    else { const id = decodeURIComponent(location.hash.slice(1)); if(ACTIVITIES.some(a=>a.id===id)) openDetail(id); }
   }catch(e){
-    console.warn("Couldn't load the Google Sheet, using the backup list.", e);
+    console.warn("Couldn't load activities from the database.", e);
+    contentError = true; if(!ACTIVITIES.length) render();
   }
 }
-loadFromSheet();
+// Show the last copy right away, then refresh from the database
+try{ const cached = JSON.parse(localStorage.getItem(CONTENT_CACHE) || "null"); if(cached){ applyContent(cached); } }catch(e){}
+loadContent();
 </script>
 </body>
 </html>
