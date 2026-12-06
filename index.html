@@ -238,6 +238,8 @@
   .placeform .perr{color:#b3261e;font-weight:700;font-size:13.5px;margin:0}
   .d-actions.top{margin-top:12px}
   .m.lock{background:#2b2a33;color:#fff}
+  .m.prem{background:#efe4ff;color:#5b2fa8}
+  .m.free{background:#eceae6;color:#555}
   .card.is-locked h4{opacity:.85}
   .lockbox{background:var(--bg);border:1.5px dashed #d8ccb8;border-radius:16px;padding:22px;text-align:center;margin:8px 0 18px}
   .lockbox .lock-ic{font-size:34px;line-height:1;margin-bottom:6px}
@@ -815,7 +817,7 @@ function cardHTML(a){
       <span class="m time">${esc(a.time)}</span>
       <span class="m ind">${esc(a.independence)}</span>
       <span class="m mess">${esc(a.mess)}</span>
-      ${a.locked ? `<span class="m lock">🔒 Premium</span>` : ratingBadge(a)}
+      ${a.locked ? `<span class="m lock">🔒 Premium</span>` : (isAdmin && a.tier === "premium" ? `<span class="m prem" title="Only approvers see this label">★ Premium</span>` : "") + ratingBadge(a)}
     </div>
     <p class="blurb">${md(a.blurb)}</p>
     <div class="types">${a.types.map(t=>`<span class="t">${esc(t)}</span>`).join("")}${a.where.map(t=>`<span class="t">${esc(t)}</span>`).join("")}</div>
@@ -1053,6 +1055,7 @@ function openDetail(id){
         <span class="m setup">⏱ Setup: ${esc(a.setupText)}</span>
         <span class="m time">Play: ${esc(a.time)}</span>
         <span class="m mess">${esc(a.mess)}</span>
+        ${isAdmin ? `<span class="m ${a.tier === "premium" ? "prem" : "free"}" title="Only approvers see this label">${a.tier === "premium" ? "★ Premium" : "Free tier"}</span>` : ""}
       </div>
       <div class="d-actions top">
         <button data-fav="${a.id}" id="d-favbtn">${isFav(a)?"⭐ Saved":"☆ Save to favorites"}</button>
@@ -1508,6 +1511,7 @@ async function checkAdmin(){
     isAdmin = !!(data && data.length);
   }
   $("#approveTab").hidden = !isAdmin;
+  render();   // approvers see Free/Premium labels
   if(isAdmin) refreshPendingCount();
   if(currentView === "approve") loadApprovals();
 }
